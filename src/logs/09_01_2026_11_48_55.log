@@ -1,0 +1,152 @@
+[2026-09-01 11:48:57,010] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.schemas
+[2026-09-01 11:48:57,010] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.tables
+[2026-09-01 11:48:57,010] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.types
+[2026-09-01 11:48:57,010] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.constraints
+[2026-09-01 11:48:57,010] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.defaults
+[2026-09-01 11:48:57,010] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.comments
+[2026-09-01 11:48:57,010] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.checkconstraint_byname
+[2026-09-01 11:48:58,843] 268 flwr - WARNING - DEPRECATED FEATURE: flwr.simulation.start_simulation() is deprecated.
+	Instead, use the `flwr run` CLI command to start a local simulation in your Flower app, as shown for example below:
+
+		$ flwr new  # Create a new Flower app from a template
+
+		$ flwr run  # Run the Flower app in Simulation Mode
+
+	Using `start_simulation()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 11:48:58,843] 215 flwr - INFO - Starting Flower simulation, config: num_rounds=30, no round_timeout
+[2026-09-01 11:49:11,868] 238 flwr - INFO - Flower VCE: Ray initialized with resources: {'node:127.0.0.1': 1.0, 'GPU': 1.0, 'memory': 5128772813.0, 'node:__internal_head__': 1.0, 'accelerator_type:G': 1.0, 'object_store_memory': 2198045491.0, 'CPU': 16.0}
+[2026-09-01 11:49:11,868] 244 flwr - INFO - Optimize your simulation with Flower VCE: https://flower.ai/docs/framework/how-to-run-simulations.html
+[2026-09-01 11:49:11,868] 267 flwr - INFO - Flower VCE: Resources for each Virtual Client: {'num_cpus': 1, 'num_gpus': 0.0}
+[2026-09-01 11:49:11,884] 313 flwr - INFO - Flower VCE: Creating VirtualClientEngineActorPool with 16 actors
+[2026-09-01 11:49:11,885] 91 flwr - INFO - [INIT]
+[2026-09-01 11:49:11,885] 272 flwr - INFO - Using initial global parameters provided by strategy
+[2026-09-01 11:49:11,885] 93 flwr - INFO - Starting evaluation of initial global parameters
+[2026-09-01 11:49:11,885] 105 flwr - INFO - Evaluation returned no results (`None`)
+[2026-09-01 11:49:11,885] 111 flwr - INFO - 
+[2026-09-01 11:49:11,885] 112 flwr - INFO - [ROUND 1]
+[2026-09-01 11:49:11,885] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 11:50:27,298] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 11:50:27,323] 251 flwr - WARNING - No fit_metrics_aggregation_fn provided
+[2026-09-01 11:50:27,323] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 11:50:30,625] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 11:50:30,625] 111 flwr - INFO - 
+[2026-09-01 11:50:30,625] 112 flwr - INFO - [ROUND 2]
+[2026-09-01 11:50:30,625] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 11:52:58,072] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 11:52:58,092] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 11:53:03,126] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 11:53:03,126] 111 flwr - INFO - 
+[2026-09-01 11:53:03,126] 112 flwr - INFO - [ROUND 3]
+[2026-09-01 11:53:03,126] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 11:55:20,580] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 11:55:20,591] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 11:55:28,086] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 11:55:28,086] 111 flwr - INFO - 
+[2026-09-01 11:55:28,086] 112 flwr - INFO - [ROUND 4]
+[2026-09-01 11:55:28,086] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 11:57:49,333] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 11:57:49,335] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 11:57:53,513] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 11:57:53,513] 111 flwr - INFO - 
+[2026-09-01 11:57:53,513] 112 flwr - INFO - [ROUND 5]
+[2026-09-01 11:57:53,513] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 11:59:28,653] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 11:59:28,668] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 11:59:34,515] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 11:59:34,515] 111 flwr - INFO - 
+[2026-09-01 11:59:34,515] 112 flwr - INFO - [ROUND 6]
+[2026-09-01 11:59:34,515] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:00:33,861] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:00:33,877] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:00:39,508] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:00:39,508] 111 flwr - INFO - 
+[2026-09-01 12:00:39,508] 112 flwr - INFO - [ROUND 7]
+[2026-09-01 12:00:39,508] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:01:42,903] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:01:42,915] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:01:46,130] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:01:46,130] 111 flwr - INFO - 
+[2026-09-01 12:01:46,130] 112 flwr - INFO - [ROUND 8]
+[2026-09-01 12:01:46,131] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:03:30,497] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:03:30,526] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:03:33,804] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:03:33,804] 111 flwr - INFO - 
+[2026-09-01 12:03:33,804] 112 flwr - INFO - [ROUND 9]
+[2026-09-01 12:03:33,804] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:05:57,027] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:05:57,041] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:06:00,135] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:06:00,135] 111 flwr - INFO - 
+[2026-09-01 12:06:00,135] 112 flwr - INFO - [ROUND 10]
+[2026-09-01 12:06:00,135] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:08:17,319] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:08:17,331] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:08:23,235] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:08:23,235] 111 flwr - INFO - 
+[2026-09-01 12:08:23,235] 112 flwr - INFO - [ROUND 11]
+[2026-09-01 12:08:23,235] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:10:45,342] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:10:45,357] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:10:52,269] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:10:52,269] 111 flwr - INFO - 
+[2026-09-01 12:10:52,269] 112 flwr - INFO - [ROUND 12]
+[2026-09-01 12:10:52,269] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:11:54,323] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:11:54,346] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:12:00,309] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:12:00,309] 111 flwr - INFO - 
+[2026-09-01 12:12:00,309] 112 flwr - INFO - [ROUND 13]
+[2026-09-01 12:12:00,318] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:13:51,731] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:13:51,747] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:13:58,386] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:13:58,386] 111 flwr - INFO - 
+[2026-09-01 12:13:58,386] 112 flwr - INFO - [ROUND 14]
+[2026-09-01 12:13:58,386] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:14:57,765] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:14:57,791] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:15:00,605] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:15:00,605] 111 flwr - INFO - 
+[2026-09-01 12:15:00,605] 112 flwr - INFO - [ROUND 15]
+[2026-09-01 12:15:00,605] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:17:52,422] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:17:52,460] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:18:04,304] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:18:04,304] 111 flwr - INFO - 
+[2026-09-01 12:18:04,304] 112 flwr - INFO - [ROUND 16]
+[2026-09-01 12:18:04,304] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:19:29,626] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:19:29,673] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:19:42,504] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:19:42,506] 111 flwr - INFO - 
+[2026-09-01 12:19:42,506] 112 flwr - INFO - [ROUND 17]
+[2026-09-01 12:19:42,506] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:21:12,008] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:21:12,050] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:21:23,598] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:21:23,598] 111 flwr - INFO - 
+[2026-09-01 12:21:23,598] 112 flwr - INFO - [ROUND 18]
+[2026-09-01 12:21:23,598] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:23:12,785] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:23:12,832] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:23:22,360] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:23:22,360] 111 flwr - INFO - 
+[2026-09-01 12:23:22,360] 112 flwr - INFO - [ROUND 19]
+[2026-09-01 12:23:22,363] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:27:39,329] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:27:39,369] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:27:44,035] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:27:44,035] 111 flwr - INFO - 
+[2026-09-01 12:27:44,035] 112 flwr - INFO - [ROUND 20]
+[2026-09-01 12:27:44,035] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:29:30,511] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 12:29:30,556] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 12:29:39,467] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 12:29:39,469] 111 flwr - INFO - 
+[2026-09-01 12:29:39,469] 112 flwr - INFO - [ROUND 21]
+[2026-09-01 12:29:39,477] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)

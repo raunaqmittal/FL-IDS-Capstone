@@ -1,0 +1,1822 @@
+[2026-09-01 09:57:21,334] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 09:58:45,952] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 09:58:51,686] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 09:58:52,551] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,586] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,611] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,635] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,659] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,683] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,707] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,744] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,789] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,818] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,841] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,868] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,898] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,930] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,959] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:52,986] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,013] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,038] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,065] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,093] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,120] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,146] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,174] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,204] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,232] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,259] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,286] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,318] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,345] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,372] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,404] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,433] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,459] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,483] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,511] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,538] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,565] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,590] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,615] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,645] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,673] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,701] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,726] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,752] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,778] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,815] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,850] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,896] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:53,944] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,000] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,047] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,099] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,152] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,210] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,257] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,303] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,348] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,388] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,426] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,463] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,496] 39 root - INFO - [Attacker] Label flip: 5 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,528] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,583] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,606] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,628] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,655] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,684] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,710] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,733] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,756] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,777] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,804] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,827] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,850] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,873] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,895] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,920] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,942] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,966] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:54,988] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,013] 39 root - INFO - [Attacker] Label flip: 5 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,035] 39 root - INFO - [Attacker] Label flip: 5 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,059] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,080] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,102] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,127] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,153] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,180] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,207] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,231] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,257] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,283] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,310] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,336] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,362] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,388] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,413] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,440] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,467] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,492] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,516] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,542] 39 root - INFO - [Attacker] Label flip: 5 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,568] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,604] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,631] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,656] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,683] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,710] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,737] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,762] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,788] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,815] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,841] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,866] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,892] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,918] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,942] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,968] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:55,994] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,022] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,055] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,085] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,115] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,144] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,174] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,205] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,233] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,264] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,296] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,327] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,358] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,388] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,424] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,455] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,483] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,511] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,536] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,563] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,591] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,622] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,649] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,679] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,705] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,731] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,757] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,783] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,809] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,835] 39 root - INFO - [Attacker] Label flip: 7 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,861] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,889] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,914] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,937] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,964] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:56,990] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,017] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,043] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,071] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,099] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,126] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,156] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,184] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,211] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,240] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,269] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,298] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,327] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,356] 39 root - INFO - [Attacker] Label flip: 8 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,387] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,417] 39 root - INFO - [Attacker] Label flip: 4 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,448] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,476] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,505] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,535] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,562] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,591] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,618] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,647] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,674] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,701] 39 root - INFO - [Attacker] Label flip: 5 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,729] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,758] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,788] 39 root - INFO - [Attacker] Label flip: 3 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,816] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,848] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,877] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,905] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,932] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,959] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:57,987] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:58,016] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:58,044] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:58,071] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:58,100] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:58,129] 39 root - INFO - [Attacker] Label flip: 2 samples class 4 \u2192 class 0
+[2026-09-01 09:58:58,157] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:58,186] 39 root - INFO - [Attacker] Label flip: 1 samples class 4 \u2192 class 0
+[2026-09-01 09:58:58,214] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:58,242] 39 root - INFO - [Attacker] Label flip: 0 samples class 4 \u2192 class 0
+[2026-09-01 09:58:58,262] 486 root - INFO - [Client 4] Round 2: label flip 4->0, flipped=359, source_seen=359.
+[2026-09-01 09:58:58,287] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:00:38,468] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:00:44,219] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:02:25,175] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:02:31,392] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:02:37,577] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:04:57,087] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:04:57,741] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:05:00,182] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:06:16,549] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:06:18,856] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:08:11,012] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:08:18,593] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:09:23,988] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:09:27,760] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:11:55,519] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:11:58,997] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:14:18,373] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:14:25,180] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:14:31,072] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:15:29,861] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:15:33,508] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:16:28,043] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:16:33,851] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:18:53,460] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:19:00,712] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:20:06,145] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:20:10,802] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:20:16,777] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:22:29,006] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:22:33,952] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:22:42,878] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:23:36,551] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:23:43,074] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:24:59,059] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:25:06,187] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:26:53,096] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:26:53,534] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:26:59,082] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:27:00,736] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:00,782] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:00,831] 39 root - INFO - [Attacker] Label flip: 51 samples class 4 \u2192 class 0
+[2026-09-01 10:27:00,871] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:00,906] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:00,935] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:00,963] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:00,993] 39 root - INFO - [Attacker] Label flip: 65 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,022] 39 root - INFO - [Attacker] Label flip: 70 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,053] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,087] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,117] 39 root - INFO - [Attacker] Label flip: 48 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,147] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,180] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,209] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,242] 39 root - INFO - [Attacker] Label flip: 46 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,279] 39 root - INFO - [Attacker] Label flip: 67 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,315] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,349] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,389] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,416] 39 root - INFO - [Attacker] Label flip: 68 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,452] 39 root - INFO - [Attacker] Label flip: 44 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,484] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,529] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,582] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,631] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,671] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,702] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,736] 39 root - INFO - [Attacker] Label flip: 43 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,768] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,807] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,838] 39 root - INFO - [Attacker] Label flip: 64 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,870] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,899] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,935] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:01,969] 39 root - INFO - [Attacker] Label flip: 47 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,001] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,040] 39 root - INFO - [Attacker] Label flip: 43 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,072] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,103] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,130] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,158] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,187] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,219] 39 root - INFO - [Attacker] Label flip: 41 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,257] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,294] 39 root - INFO - [Attacker] Label flip: 41 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,337] 39 root - INFO - [Attacker] Label flip: 49 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,374] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,406] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,448] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,481] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,519] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,555] 39 root - INFO - [Attacker] Label flip: 67 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,595] 39 root - INFO - [Attacker] Label flip: 67 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,632] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,671] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,710] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,736] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,764] 39 root - INFO - [Attacker] Label flip: 46 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,797] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,829] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,861] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,888] 39 root - INFO - [Attacker] Label flip: 63 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,921] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,952] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:02,986] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,013] 39 root - INFO - [Attacker] Label flip: 44 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,048] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,077] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,105] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,131] 39 root - INFO - [Attacker] Label flip: 66 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,158] 39 root - INFO - [Attacker] Label flip: 76 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,192] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,216] 39 root - INFO - [Attacker] Label flip: 65 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,245] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,272] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,306] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,333] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,363] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,392] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,425] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,458] 39 root - INFO - [Attacker] Label flip: 68 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,489] 39 root - INFO - [Attacker] Label flip: 71 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,521] 39 root - INFO - [Attacker] Label flip: 64 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,554] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,584] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,613] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,641] 39 root - INFO - [Attacker] Label flip: 74 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,675] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,706] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,736] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,766] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,802] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,833] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,862] 39 root - INFO - [Attacker] Label flip: 48 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,891] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,927] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,958] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:03,992] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,027] 39 root - INFO - [Attacker] Label flip: 65 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,069] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,100] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,129] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,157] 39 root - INFO - [Attacker] Label flip: 64 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,198] 39 root - INFO - [Attacker] Label flip: 71 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,230] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,264] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,302] 39 root - INFO - [Attacker] Label flip: 71 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,332] 39 root - INFO - [Attacker] Label flip: 63 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,362] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,399] 39 root - INFO - [Attacker] Label flip: 49 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,453] 39 root - INFO - [Attacker] Label flip: 66 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,495] 39 root - INFO - [Attacker] Label flip: 46 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,539] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,585] 39 root - INFO - [Attacker] Label flip: 51 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,615] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,651] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,687] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,730] 39 root - INFO - [Attacker] Label flip: 63 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,764] 39 root - INFO - [Attacker] Label flip: 46 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,796] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,850] 39 root - INFO - [Attacker] Label flip: 44 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,887] 39 root - INFO - [Attacker] Label flip: 65 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,924] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,950] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:04,978] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,004] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,028] 39 root - INFO - [Attacker] Label flip: 41 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,056] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,082] 39 root - INFO - [Attacker] Label flip: 67 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,110] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,138] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,168] 39 root - INFO - [Attacker] Label flip: 64 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,196] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,226] 39 root - INFO - [Attacker] Label flip: 65 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,258] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,284] 39 root - INFO - [Attacker] Label flip: 65 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,313] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,341] 39 root - INFO - [Attacker] Label flip: 76 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,370] 39 root - INFO - [Attacker] Label flip: 74 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,399] 39 root - INFO - [Attacker] Label flip: 69 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,429] 39 root - INFO - [Attacker] Label flip: 48 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,458] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,488] 39 root - INFO - [Attacker] Label flip: 44 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,518] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,543] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,572] 39 root - INFO - [Attacker] Label flip: 69 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,600] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,631] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,657] 39 root - INFO - [Attacker] Label flip: 63 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,682] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,719] 39 root - INFO - [Attacker] Label flip: 63 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,750] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,782] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,818] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,857] 39 root - INFO - [Attacker] Label flip: 51 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,892] 39 root - INFO - [Attacker] Label flip: 49 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,929] 39 root - INFO - [Attacker] Label flip: 46 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,963] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:05,995] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,030] 39 root - INFO - [Attacker] Label flip: 42 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,070] 39 root - INFO - [Attacker] Label flip: 51 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,102] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,138] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,167] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,194] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,218] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,248] 39 root - INFO - [Attacker] Label flip: 66 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,273] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,301] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,330] 39 root - INFO - [Attacker] Label flip: 44 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,354] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,381] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,405] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,433] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,462] 39 root - INFO - [Attacker] Label flip: 71 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,488] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,519] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,551] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,585] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,614] 39 root - INFO - [Attacker] Label flip: 66 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,644] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,671] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,698] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,728] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,756] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,785] 39 root - INFO - [Attacker] Label flip: 48 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,809] 39 root - INFO - [Attacker] Label flip: 42 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,836] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,868] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,894] 39 root - INFO - [Attacker] Label flip: 66 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,923] 39 root - INFO - [Attacker] Label flip: 48 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,954] 39 root - INFO - [Attacker] Label flip: 47 samples class 4 \u2192 class 0
+[2026-09-01 10:27:06,982] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,008] 39 root - INFO - [Attacker] Label flip: 70 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,036] 39 root - INFO - [Attacker] Label flip: 69 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,064] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,092] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,118] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,147] 39 root - INFO - [Attacker] Label flip: 66 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,177] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,208] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,239] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,266] 39 root - INFO - [Attacker] Label flip: 63 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,292] 39 root - INFO - [Attacker] Label flip: 42 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,321] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,349] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,377] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,403] 39 root - INFO - [Attacker] Label flip: 67 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,432] 39 root - INFO - [Attacker] Label flip: 63 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,462] 39 root - INFO - [Attacker] Label flip: 42 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,490] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,521] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,546] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,580] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,608] 39 root - INFO - [Attacker] Label flip: 73 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,636] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,663] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,688] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,720] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,747] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,775] 39 root - INFO - [Attacker] Label flip: 48 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,803] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,830] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,859] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,886] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,917] 39 root - INFO - [Attacker] Label flip: 45 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,944] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:07,975] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,000] 39 root - INFO - [Attacker] Label flip: 63 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,027] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,055] 39 root - INFO - [Attacker] Label flip: 42 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,082] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,110] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,136] 39 root - INFO - [Attacker] Label flip: 42 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,164] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,190] 39 root - INFO - [Attacker] Label flip: 66 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,217] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,247] 39 root - INFO - [Attacker] Label flip: 66 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,273] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,300] 39 root - INFO - [Attacker] Label flip: 66 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,329] 39 root - INFO - [Attacker] Label flip: 72 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,365] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,396] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,427] 39 root - INFO - [Attacker] Label flip: 64 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,454] 39 root - INFO - [Attacker] Label flip: 65 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,479] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,511] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,537] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,564] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,593] 39 root - INFO - [Attacker] Label flip: 68 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,618] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,644] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,673] 39 root - INFO - [Attacker] Label flip: 45 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,700] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,727] 39 root - INFO - [Attacker] Label flip: 70 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,754] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,782] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,814] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,844] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,872] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,902] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,929] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,954] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:08,983] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,011] 39 root - INFO - [Attacker] Label flip: 73 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,040] 39 root - INFO - [Attacker] Label flip: 63 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,073] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,111] 39 root - INFO - [Attacker] Label flip: 69 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,142] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,170] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,198] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,226] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,258] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,284] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,310] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,333] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,361] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,396] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,422] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,448] 39 root - INFO - [Attacker] Label flip: 71 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,473] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,499] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,531] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,558] 39 root - INFO - [Attacker] Label flip: 51 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,603] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,647] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,680] 39 root - INFO - [Attacker] Label flip: 65 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,720] 39 root - INFO - [Attacker] Label flip: 66 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,746] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,775] 39 root - INFO - [Attacker] Label flip: 69 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,803] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,832] 39 root - INFO - [Attacker] Label flip: 66 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,861] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,889] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,919] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,946] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:09,978] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,009] 39 root - INFO - [Attacker] Label flip: 65 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,046] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,082] 39 root - INFO - [Attacker] Label flip: 67 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,115] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,147] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,175] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,210] 39 root - INFO - [Attacker] Label flip: 49 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,240] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,267] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,308] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,367] 39 root - INFO - [Attacker] Label flip: 70 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,399] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,431] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,462] 39 root - INFO - [Attacker] Label flip: 46 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,492] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,523] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,551] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,582] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,614] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,645] 39 root - INFO - [Attacker] Label flip: 64 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,676] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,707] 39 root - INFO - [Attacker] Label flip: 71 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,735] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,765] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,796] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,824] 39 root - INFO - [Attacker] Label flip: 51 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,853] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,880] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,909] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,939] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:10,966] 39 root - INFO - [Attacker] Label flip: 63 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,000] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,035] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,067] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,095] 39 root - INFO - [Attacker] Label flip: 50 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,125] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,150] 39 root - INFO - [Attacker] Label flip: 48 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,184] 39 root - INFO - [Attacker] Label flip: 60 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,213] 39 root - INFO - [Attacker] Label flip: 73 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,246] 39 root - INFO - [Attacker] Label flip: 63 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,276] 39 root - INFO - [Attacker] Label flip: 47 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,308] 39 root - INFO - [Attacker] Label flip: 65 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,334] 39 root - INFO - [Attacker] Label flip: 48 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,363] 39 root - INFO - [Attacker] Label flip: 62 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,395] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,423] 39 root - INFO - [Attacker] Label flip: 59 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,456] 39 root - INFO - [Attacker] Label flip: 52 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,482] 39 root - INFO - [Attacker] Label flip: 64 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,513] 39 root - INFO - [Attacker] Label flip: 61 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,538] 39 root - INFO - [Attacker] Label flip: 47 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,569] 39 root - INFO - [Attacker] Label flip: 42 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,601] 39 root - INFO - [Attacker] Label flip: 44 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,631] 39 root - INFO - [Attacker] Label flip: 56 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,657] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,685] 39 root - INFO - [Attacker] Label flip: 49 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,718] 39 root - INFO - [Attacker] Label flip: 58 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,745] 39 root - INFO - [Attacker] Label flip: 51 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,774] 39 root - INFO - [Attacker] Label flip: 64 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,802] 39 root - INFO - [Attacker] Label flip: 53 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,829] 39 root - INFO - [Attacker] Label flip: 51 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,857] 39 root - INFO - [Attacker] Label flip: 57 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,892] 39 root - INFO - [Attacker] Label flip: 55 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,927] 39 root - INFO - [Attacker] Label flip: 74 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,958] 39 root - INFO - [Attacker] Label flip: 54 samples class 4 \u2192 class 0
+[2026-09-01 10:27:11,994] 39 root - INFO - [Attacker] Label flip: 67 samples class 4 \u2192 class 0
+[2026-09-01 10:27:12,025] 486 root - INFO - [Client 1] Round 18: label flip 4->0, flipped=20777, source_seen=20777.
+[2026-09-01 10:29:36,167] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:29:40,868] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:31:01,417] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:31:07,499] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:33:21,320] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:33:26,115] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:35:18,143] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:35:21,344] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:37:49,503] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:37:54,403] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:39:40,478] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:39:47,284] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:39:48,544] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:39:51,798] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:51,836] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:51,870] 39 root - INFO - [Attacker] Label flip: 40 samples class 4 \u2192 class 0
+[2026-09-01 10:39:51,902] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:39:51,933] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:51,972] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,015] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,060] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,101] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,135] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,177] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,229] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,271] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,302] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,334] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,370] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,406] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,436] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,473] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,514] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,547] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,579] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,615] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,649] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,686] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,717] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,750] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,778] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,807] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,836] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,865] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,898] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,925] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,950] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:52,977] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,008] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,035] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,061] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,089] 39 root - INFO - [Attacker] Label flip: 42 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,122] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,150] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,179] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,207] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,236] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,271] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,300] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,342] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,377] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,406] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,435] 39 root - INFO - [Attacker] Label flip: 35 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,464] 39 root - INFO - [Attacker] Label flip: 16 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,499] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,533] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,566] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,597] 39 root - INFO - [Attacker] Label flip: 15 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,632] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,659] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,690] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,720] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,753] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,792] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,821] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,850] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,885] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,914] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,942] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,969] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:53,996] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,026] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,052] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,081] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,108] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,140] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,167] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,195] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,222] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,252] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,279] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,303] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,330] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,356] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,384] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,410] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,438] 39 root - INFO - [Attacker] Label flip: 14 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,466] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,495] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,522] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,548] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,574] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,599] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,627] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,653] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,678] 39 root - INFO - [Attacker] Label flip: 16 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,697] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,718] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,745] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,773] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,797] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,823] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,847] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,873] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,897] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,922] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,950] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:54,977] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,008] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,035] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,055] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,093] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,128] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,155] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,184] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,216] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,251] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,279] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,308] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,337] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,363] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,392] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,420] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,449] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,477] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,507] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,540] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,571] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,600] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,630] 39 root - INFO - [Attacker] Label flip: 16 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,660] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,690] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,720] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,754] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,781] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,807] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,833] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,861] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,890] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,914] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,945] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:39:55,972] 39 root - INFO - [Attacker] Label flip: 36 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,003] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,034] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,064] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,095] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,126] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,154] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,181] 39 root - INFO - [Attacker] Label flip: 36 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,212] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,241] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,270] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,297] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,325] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,353] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,381] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,409] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,436] 39 root - INFO - [Attacker] Label flip: 37 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,466] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,495] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,523] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,553] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,581] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,614] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,647] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,676] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,705] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,736] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,770] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,799] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,830] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,860] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,890] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,919] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,948] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:56,977] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,002] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,025] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,052] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,070] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,099] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,127] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,155] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,181] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,201] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,227] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,255] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,285] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,312] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,344] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,372] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,402] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,428] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,456] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,501] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,531] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,553] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,576] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,605] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,633] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,653] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,685] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,713] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,741] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,766] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,794] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,821] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,848] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,875] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,905] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,934] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,960] 39 root - INFO - [Attacker] Label flip: 16 samples class 4 \u2192 class 0
+[2026-09-01 10:39:57,989] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,012] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,037] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,066] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,082] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,120] 39 root - INFO - [Attacker] Label flip: 15 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,145] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,172] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,202] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,230] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,254] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,286] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,313] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,340] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,354] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,391] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,419] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,445] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,470] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,495] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,519] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,546] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,571] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,596] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,614] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,637] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,655] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,686] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,712] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,738] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,760] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,788] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,813] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,838] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,862] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,879] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,912] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,937] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,955] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:39:58,988] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,007] 39 root - INFO - [Attacker] Label flip: 35 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,031] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,055] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,081] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,100] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,116] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,140] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,154] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,187] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,212] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,235] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,254] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,283] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,307] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,331] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,353] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,377] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,396] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,416] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,437] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,454] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,479] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,504] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,529] 39 root - INFO - [Attacker] Label flip: 13 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,555] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,579] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,603] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,625] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,649] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,673] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,696] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,719] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,738] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,753] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,783] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,806] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,824] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,847] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,870] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,894] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,904] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,929] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,959] 39 root - INFO - [Attacker] Label flip: 16 samples class 4 \u2192 class 0
+[2026-09-01 10:39:59,988] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,014] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,037] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,054] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,081] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,104] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,127] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,150] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,171] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,211] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,234] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,258] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,284] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,308] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,333] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,354] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,382] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,406] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,427] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,429] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,454] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,488] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,509] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,534] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,554] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,584] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,607] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,631] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,649] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,672] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,691] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,716] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,738] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,760] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,780] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,803] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,826] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,848] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,873] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,898] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,920] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,942] 39 root - INFO - [Attacker] Label flip: 14 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,954] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:00,989] 39 root - INFO - [Attacker] Label flip: 38 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,012] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,036] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,054] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,081] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,103] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,119] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,145] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,168] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,191] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,216] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,239] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,254] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,283] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,308] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,332] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,354] 39 root - INFO - [Attacker] Label flip: 37 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,375] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,398] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,415] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,433] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,454] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,477] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,500] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,525] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,549] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,572] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,595] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,617] 39 root - INFO - [Attacker] Label flip: 37 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,640] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,664] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,686] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,706] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,721] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,744] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,754] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,777] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,797] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,822] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,846] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,854] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,884] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,906] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,929] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,951] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:01,975] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,002] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,024] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,045] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,069] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,095] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,118] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,138] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,163] 39 root - INFO - [Attacker] Label flip: 37 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,186] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,204] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,234] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,254] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,274] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,290] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,310] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,325] 39 root - INFO - [Attacker] Label flip: 16 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,341] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,354] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,378] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,394] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,418] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,442] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,454] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,483] 39 root - INFO - [Attacker] Label flip: 14 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,505] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,526] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,547] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,570] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,593] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,615] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,634] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,655] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,674] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,679] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,713] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,736] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,757] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,780] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,803] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,826] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,848] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,870] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,893] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,917] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,940] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,958] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:02,984] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,006] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,029] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,052] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,076] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,096] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,117] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,139] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,154] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,185] 39 root - INFO - [Attacker] Label flip: 16 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,201] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,224] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,247] 39 root - INFO - [Attacker] Label flip: 35 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,271] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,296] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,320] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,344] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,354] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,870] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,878] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,905] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,929] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,952] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,974] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:03,995] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,017] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,033] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,053] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,074] 39 root - INFO - [Attacker] Label flip: 15 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,094] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,117] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,129] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,158] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,185] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,199] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,220] 39 root - INFO - [Attacker] Label flip: 35 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,240] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,254] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,283] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,305] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,326] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,348] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,359] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,379] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,395] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,408] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,425] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,445] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,465] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,482] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,497] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,504] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,525] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,538] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,552] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,557] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,579] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,598] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,617] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,639] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,654] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,680] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,700] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,720] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,740] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,754] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,780] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,801] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,821] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,841] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,857] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,875] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,880] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,906] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,920] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,930] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,948] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,970] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:04,989] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,005] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,021] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,036] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,049] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,071] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,094] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,112] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,126] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,141] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,153] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,171] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,188] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,203] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,218] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,233] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,247] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,254] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,274] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,287] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,301] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,314] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,327] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,345] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,367] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,389] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,411] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,432] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,452] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,473] 39 root - INFO - [Attacker] Label flip: 37 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,494] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,515] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,536] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,553] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,575] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,594] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,609] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,622] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,636] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,651] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,671] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,689] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,709] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,729] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,749] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,754] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,788] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,807] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,825] 39 root - INFO - [Attacker] Label flip: 35 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,841] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,854] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,876] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,895] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,914] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,932] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,945] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,954] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,981] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:05,997] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,010] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,023] 39 root - INFO - [Attacker] Label flip: 36 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,037] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,053] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,071] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,084] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,097] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,113] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,133] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,151] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,173] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,179] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,213] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,232] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,252] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,272] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,293] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,314] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,332] 39 root - INFO - [Attacker] Label flip: 16 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,350] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,369] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,383] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,402] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,423] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,444] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,465] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,486] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,505] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,526] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,545] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,555] 39 root - INFO - [Attacker] Label flip: 37 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,587] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,601] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,621] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,630] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,647] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,654] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,681] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,706] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,723] 39 root - INFO - [Attacker] Label flip: 41 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,730] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,752] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,771] 39 root - INFO - [Attacker] Label flip: 35 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,793] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,809] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,823] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,836] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,849] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,854] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,873] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,887] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,899] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,912] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,925] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,938] 39 root - INFO - [Attacker] Label flip: 16 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,951] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,953] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,976] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:06,992] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,013] 39 root - INFO - [Attacker] Label flip: 16 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,029] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,047] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,059] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,076] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,089] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,101] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,113] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,125] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,136] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,148] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,154] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,174] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,191] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,210] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,228] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,247] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,253] 39 root - INFO - [Attacker] Label flip: 37 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,280] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,292] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,304] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,317] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,331] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,344] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,354] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,361] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,382] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,395] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,408] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,425] 39 root - INFO - [Attacker] Label flip: 15 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,441] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,454] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,478] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,493] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,509] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,528] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,541] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,553] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,554] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,578] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,591] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,604] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,617] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,631] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,648] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,653] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,672] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,683] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,697] 39 root - INFO - [Attacker] Label flip: 38 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,716] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,729] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,751] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,754] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,786] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,803] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,821] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,841] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,859] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,878] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,896] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,914] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,933] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,952] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,971] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,987] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:07,999] 39 root - INFO - [Attacker] Label flip: 15 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,011] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,025] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,039] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,053] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,053] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,079] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,091] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,102] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,113] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,125] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,138] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,149] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,154] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,172] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,185] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,196] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,208] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,220] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,232] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,245] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,254] 39 root - INFO - [Attacker] Label flip: 14 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,269] 39 root - INFO - [Attacker] Label flip: 38 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,282] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,299] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,315] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,331] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,344] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,353] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,371] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,383] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,401] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,413] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,425] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,437] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,450] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,454] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,475] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,482] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,500] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,514] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,527] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,541] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,553] 39 root - INFO - [Attacker] Label flip: 11 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,553] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,584] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,602] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,614] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,626] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,637] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,655] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,659] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,678] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,689] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,701] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,713] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,724] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,735] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,747] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,761] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,779] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,803] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,822] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,841] 39 root - INFO - [Attacker] Label flip: 39 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,860] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,881] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,903] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,919] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,933] 39 root - INFO - [Attacker] Label flip: 16 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,945] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,954] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,978] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:08,990] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,002] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,014] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,028] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,042] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,052] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,054] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,075] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,086] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,097] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,113] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,132] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,144] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,154] 39 root - INFO - [Attacker] Label flip: 40 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,154] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,183] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,202] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,215] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,233] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,249] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,258] 39 root - INFO - [Attacker] Label flip: 15 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,276] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,299] 39 root - INFO - [Attacker] Label flip: 35 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,321] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,342] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,360] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,384] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,405] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,425] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,445] 39 root - INFO - [Attacker] Label flip: 14 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,466] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,486] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,506] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,524] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,532] 39 root - INFO - [Attacker] Label flip: 38 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,554] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,574] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,591] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,610] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,628] 39 root - INFO - [Attacker] Label flip: 16 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,647] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,654] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,680] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,699] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,717] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,735] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,753] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,771] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,784] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,796] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,803] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,820] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,831] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,843] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,853] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,853] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,879] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,891] 39 root - INFO - [Attacker] Label flip: 35 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,904] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,916] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,927] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,939] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,951] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,953] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,977] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:09,992] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,004] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,017] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,030] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,043] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,053] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,074] 39 root - INFO - [Attacker] Label flip: 38 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,089] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,107] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,123] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,139] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,153] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,174] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,191] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,209] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,225] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,244] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,255] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,278] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,295] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,311] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,327] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,344] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,354] 39 root - INFO - [Attacker] Label flip: 35 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,381] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,399] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,418] 39 root - INFO - [Attacker] Label flip: 30 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,437] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,454] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,476] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,495] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,512] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,531] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,550] 39 root - INFO - [Attacker] Label flip: 13 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,553] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,579] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,600] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,613] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,626] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,639] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,653] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,669] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,688] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,707] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,726] 39 root - INFO - [Attacker] Label flip: 28 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,741] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,754] 39 root - INFO - [Attacker] Label flip: 32 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,775] 39 root - INFO - [Attacker] Label flip: 26 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,794] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,813] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,831] 39 root - INFO - [Attacker] Label flip: 17 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,848] 39 root - INFO - [Attacker] Label flip: 33 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,865] 39 root - INFO - [Attacker] Label flip: 31 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,883] 39 root - INFO - [Attacker] Label flip: 18 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,901] 39 root - INFO - [Attacker] Label flip: 35 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,915] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,927] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,939] 39 root - INFO - [Attacker] Label flip: 14 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,951] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,954] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,976] 39 root - INFO - [Attacker] Label flip: 34 samples class 4 \u2192 class 0
+[2026-09-01 10:40:10,990] 39 root - INFO - [Attacker] Label flip: 25 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,004] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,005] 39 root - INFO - [Attacker] Label flip: 29 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,030] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,043] 39 root - INFO - [Attacker] Label flip: 21 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,053] 39 root - INFO - [Attacker] Label flip: 19 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,059] 39 root - INFO - [Attacker] Label flip: 22 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,081] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,098] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,117] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,136] 39 root - INFO - [Attacker] Label flip: 12 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,155] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,173] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,190] 39 root - INFO - [Attacker] Label flip: 20 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,203] 39 root - INFO - [Attacker] Label flip: 24 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,216] 39 root - INFO - [Attacker] Label flip: 23 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,229] 39 root - INFO - [Attacker] Label flip: 27 samples class 4 \u2192 class 0
+[2026-09-01 10:40:11,248] 486 root - INFO - [Client 0] Round 24: label flip 4->0, flipped=22775, source_seen=22775.
+[2026-09-01 10:40:37,407] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:40:41,838] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:42:01,138] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:42:07,483] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:43:45,090] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:43:50,593] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:44:55,830] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:44:56,204] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:45:00,571] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:45:09,765] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:46:01,079] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:46:05,783] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:46:07,212] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:48:30,529] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:48:35,954] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 10:51:17,270] 268 flwr - WARNING - DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: str">}. You can import the `Context` like this: `from flwr.app import Context`
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        

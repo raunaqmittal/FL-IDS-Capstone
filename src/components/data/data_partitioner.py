@@ -1,35 +1,29 @@
-# data_partitioner.py — Dirichlet-based Non-IID data partitioning for CIC-IDS2017.
+# data_partitioner.py — Dirichlet-based Non-IID data partitioning for CSE-CIC-IDS2018.
 #
-# Splits the preprocessed CIC-IDS2017 dataset across N simulated IoT clients
-# in a Non-IID fashion, replicating realistic heterogeneous IoT traffic environments.
-#
-# ═══════════════════════════════════════════════════════
-# PREPROCESSING STEPS (before partitioning):
-# ═══════════════════════════════════════════════════════
-#   1. Load raw CIC-IDS2017 CSV files (all days)
-#   2. Drop constant / near-zero-variance features (Variance Filtering)
-#   3. Drop highly correlated feature pairs (Pearson Correlation |r| > 0.95)
-#      → reduces ~78 features to ~40–50 discriminative features
-#   4. Apply Z-score standardization (StandardScaler) for gradient stability
-#   5. Handle class imbalance — log class distribution, apply SMOTE or
-#      class-weighted loss (decision driven by config.yaml)
-#   6. Encode categorical labels to integer indices
-#
-# ═══════════════════════════════════════════════════════
+# Splits the preprocessed CSE-CIC-IDS2018 dataset across N simulated IoT clients
+# in IID or Dirichlet-based Non-IID fashion.
 
 import sys
+from pathlib import Path
+from typing import List, Tuple, Optional, Union
+
 import numpy as np
 import torch
 from torch.utils.data import TensorDataset, DataLoader
-from typing import List, Tuple
+
 from src.logging.logger import logging
 from src.exception.exception import FLIDSException
 from src.configs.config import CONFIG
 from src.configs.paths import DATA_DIR
 
 
+PathLike = Union[str, Path]
+
+
 def partition_iid(
-    X: np.ndarray, y: np.ndarray, num_clients: int
+    X: np.ndarray,
+    y: np.ndarray,
+    num_clients: int,
 ) -> List[Tuple[np.ndarray, np.ndarray]]:
     try:
         indices = np.random.permutation(len(X))
@@ -40,44 +34,87 @@ def partition_iid(
 
 
 def partition_non_iid(
-    X: np.ndarray, y: np.ndarray, num_clients: int, alpha: float = 0.5
+    X: np.ndarray,
+    y: np.ndarray,
+    num_clients: int,
+    alpha: float = 0.5,
 ) -> List[Tuple[np.ndarray, np.ndarray]]:
     try:
+        if alpha <= 0:
+            raise ValueError("Dirichlet alpha must be > 0.")
+
         classes = np.unique(y)
         client_indices = [[] for _ in range(num_clients)]
 
         for c in classes:
             class_idx = np.where(y == c)[0]
             np.random.shuffle(class_idx)
-            proportions = np.random.dirichlet([alpha] * num_clients)
-            proportions = (proportions * len(class_idx)).astype(int)
-            proportions[-1] = len(class_idx) - proportions[:-1].sum()
-            splits = np.split(class_idx, np.cumsum(proportions)[:-1])
+
+            proportions = np.random.dirichlet(
+                [alpha] * num_clients
+            )
+            proportions = (
+                proportions * len(class_idx)
+            ).astype(int)
+
+            proportions[-1] = (
+                len(class_idx)
+                - proportions[:-1].sum()
+            )
+
+            splits = np.split(
+                class_idx,
+                np.cumsum(proportions)[:-1],
+            )
+
             for i, split in enumerate(splits):
-                client_indices[i].extend(split.tolist())
+                client_indices[i].extend(
+                    split.tolist()
+                )
 
         partitions = []
+
         for idx in client_indices:
-            idx = np.array(idx)
+            idx = np.asarray(idx, dtype=np.int64)
             np.random.shuffle(idx)
             partitions.append((X[idx], y[idx]))
 
-        logging.info(f"Non-IID partitioning done: {num_clients} clients, alpha={alpha}")
+        logging.info(
+            "Non-IID partitioning done: "
+            f"{num_clients} clients, alpha={alpha}"
+        )
+
         return partitions
+
     except Exception as e:
         raise FLIDSException(e, sys)
 
 
-def save_partitions(partitions: List[Tuple[np.ndarray, np.ndarray]], output_dir) -> None:
+def save_partitions(
+    partitions: List[Tuple[np.ndarray, np.ndarray]],
+    output_dir: Optional[PathLike] = None,
+) -> None:
     try:
-        output_dir = DATA_DIR if output_dir is None else output_dir
-        output_dir.mkdir(parents=True, exist_ok=True)
+        output_dir = (
+            DATA_DIR
+            if output_dir is None
+            else Path(output_dir)
+        )
+        output_dir.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
 
-        val_split_ratio = CONFIG["data"].get("val_split_ratio", 0.2)
+        val_split_ratio = CONFIG["data"].get(
+            "val_split_ratio",
+            0.2,
+        )
 
         for i, (X, y) in enumerate(partitions):
             indices = np.random.permutation(len(X))
-            val_size = int(len(X) * val_split_ratio)
+            val_size = int(
+                len(X) * val_split_ratio
+            )
 
             val_idx = indices[:val_size]
             train_idx = indices[val_size:]
@@ -90,44 +127,100 @@ def save_partitions(partitions: List[Tuple[np.ndarray, np.ndarray]], output_dir)
                 y_val=y[val_idx],
             )
 
-        logging.info(f"Saved {len(partitions)} train/val partitions to {output_dir}")
+        logging.info(
+            f"Saved {len(partitions)} train/val "
+            f"partitions to {output_dir}"
+        )
 
     except Exception as e:
         raise FLIDSException(e, sys)
 
 
-def load_partition(client_id: int):
+def load_partition(
+    client_id: int,
+    data_dir: Optional[PathLike] = None,
+):
     try:
-        data = np.load(DATA_DIR / f"client_{client_id:04d}.npz")
+        data_dir = (
+            DATA_DIR
+            if data_dir is None
+            else Path(data_dir)
+        )
+
+        data = np.load(
+            data_dir / f"client_{client_id:04d}.npz"
+        )
         keys = list(data.keys())
 
         if "X_train" in keys:
-            return (data["X_train"], data["y_train"], data["X_val"], data["y_val"])
+            return (
+                data["X_train"],
+                data["y_train"],
+                data["X_val"],
+                data["y_val"],
+            )
 
-        # Old format: only X and y — split inline
-        X, y = data["X"], data["y"]
-        val_ratio = CONFIG["data"].get("val_split_ratio", 0.2)
+        # Backward compatibility for old shards containing only X/y.
+        X = data["X"]
+        y = data["y"]
+
+        val_ratio = CONFIG["data"].get(
+            "val_split_ratio",
+            0.2,
+        )
+
         indices = np.random.permutation(len(X))
-        val_size = int(len(X) * val_ratio)
-        val_idx, train_idx = indices[:val_size], indices[val_size:]
-        return (X[train_idx], y[train_idx], X[val_idx], y[val_idx])
+        val_size = int(
+            len(X) * val_ratio
+        )
+
+        val_idx = indices[:val_size]
+        train_idx = indices[val_size:]
+
+        return (
+            X[train_idx],
+            y[train_idx],
+            X[val_idx],
+            y[val_idx],
+        )
 
     except Exception as e:
         raise FLIDSException(e, sys)
 
 
-def load_partition_dataloaders(client_id: int, batch_size: int = 64):
+def load_partition_dataloaders(
+    client_id: int,
+    batch_size: int = 64,
+    data_dir: Optional[PathLike] = None,
+):
     try:
-        X_train, y_train, X_val, y_val = load_partition(client_id)
+        X_train, y_train, X_val, y_val = (
+            load_partition(
+                client_id,
+                data_dir=data_dir,
+            )
+        )
 
         train_dataset = TensorDataset(
-            torch.tensor(X_train, dtype=torch.float32),
-            torch.tensor(y_train, dtype=torch.long),
+            torch.tensor(
+                X_train,
+                dtype=torch.float32,
+            ),
+            torch.tensor(
+                y_train,
+                dtype=torch.long,
+            ),
         )
 
         val_dataset = TensorDataset(
-            torch.tensor(X_val, dtype=torch.float32),
-            torch.tensor(y_val, dtype=torch.long),
+            torch.tensor(
+                X_val,
+                dtype=torch.float32,
+            ),
+            torch.tensor(
+                y_val,
+                dtype=torch.long,
+            ),
         )
 
         train_loader = DataLoader(
@@ -150,29 +243,84 @@ def load_partition_dataloaders(client_id: int, batch_size: int = 64):
         raise FLIDSException(e, sys)
 
 
-
-def run_partitioning(X: np.ndarray, y: np.ndarray) -> None:
+def run_partitioning(
+    X: np.ndarray,
+    y: np.ndarray,
+    output_dir: Optional[PathLike] = None,
+    alpha: Optional[float] = None,
+    seed: Optional[int] = None,
+    mode: Optional[str] = None,
+) -> None:
     try:
         cfg_data = CONFIG["data"]
         cfg_fl = CONFIG["federated"]
 
-        num_clients = cfg_fl["num_clients"]
-        mode = cfg_data["partition_mode"]
-        alpha = cfg_data["alpha_dirichlet"]
-        seed = cfg_data["random_seed"]
+        num_clients = int(
+            cfg_fl["num_clients"]
+        )
+
+        if mode is None:
+            mode = str(
+                cfg_data["partition_mode"]
+            ).lower()
+        else:
+            mode = str(mode).lower()
+
+        if alpha is None:
+            alpha = float(
+                cfg_data["alpha_dirichlet"]
+            )
+
+        if seed is None:
+            seed = int(
+                cfg_data["random_seed"]
+            )
+
+        output_dir = (
+            DATA_DIR
+            if output_dir is None
+            else Path(output_dir)
+        )
 
         np.random.seed(seed)
 
         if mode == "iid":
-            partitions = partition_iid(X, y, num_clients)
+            partitions = partition_iid(
+                X,
+                y,
+                num_clients,
+            )
+        elif mode == "non_iid":
+            partitions = partition_non_iid(
+                X,
+                y,
+                num_clients,
+                alpha,
+            )
         else:
-            partitions = partition_non_iid(X, y, num_clients, alpha)
+            raise ValueError(
+                "partition mode must be 'iid' "
+                "or 'non_iid'."
+            )
 
-        save_partitions(partitions, DATA_DIR)
+        save_partitions(
+            partitions,
+            output_dir,
+        )
+
+        logging.info(
+            "Partition generation complete: "
+            f"mode={mode}, alpha={alpha}, "
+            f"seed={seed}, output={output_dir}"
+        )
+
     except Exception as e:
         raise FLIDSException(e, sys)
 
 
 # CONFIG KEYS USED (from config.yaml):
-#   num_clients, alpha_dirichlet, partition_mode (iid | non_iid),
-#   val_split_ratio, random_seed
+#   federated.num_clients
+#   data.alpha_dirichlet
+#   data.partition_mode   (iid | non_iid)
+#   data.val_split_ratio
+#   data.random_seed

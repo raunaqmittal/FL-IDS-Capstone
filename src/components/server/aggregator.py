@@ -1,4 +1,7 @@
+import csv
 import sys
+import time
+from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple, Union
 
 import flwr as fl
@@ -201,6 +204,15 @@ class RobustFLIDSStrategy(
         evaluate_metrics_aggregation_fn: Optional[
             EvaluateMetricsAggregationFn
         ] = None,
+        ema_momentum: Optional[float] = None,
+        temperature: Optional[float] = None,
+        mad_threshold: Optional[float] = None,
+        max_byzantine_fraction: Optional[float] = None,
+        local_epochs: Optional[int] = None,
+        lr: Optional[float] = None,
+        batch_size: Optional[int] = None,
+        clients_per_round: Optional[int] = None,
+        telemetry_dir: Optional[str] = None,
     ):
         super().__init__()
 
@@ -217,14 +229,20 @@ class RobustFLIDSStrategy(
 
         self.ema_momentum = float(
             defense["ema_momentum"]
+            if ema_momentum is None
+            else ema_momentum
         )
 
         self.temperature = float(
             defense["temperature"]
+            if temperature is None
+            else temperature
         )
 
         self.mad_threshold = float(
             defense["mad_threshold"]
+            if mad_threshold is None
+            else mad_threshold
         )
 
         self.initial_reputation = float(
@@ -233,10 +251,14 @@ class RobustFLIDSStrategy(
 
         self.max_byzantine_fraction = float(
             defense["max_byzantine_fraction"]
+            if max_byzantine_fraction is None
+            else max_byzantine_fraction
         )
 
         self.clients_per_round = int(
             federated["clients_per_round"]
+            if clients_per_round is None
+            else clients_per_round
         )
 
         self.num_rounds = int(
@@ -245,14 +267,20 @@ class RobustFLIDSStrategy(
 
         self.local_epochs = int(
             federated["local_epochs"]
+            if local_epochs is None
+            else local_epochs
         )
 
         self.lr = float(
             federated["learning_rate"]
+            if lr is None
+            else lr
         )
 
         self.batch_size = int(
             federated["batch_size"]
+            if batch_size is None
+            else batch_size
         )
 
         effective_clients = (
@@ -274,6 +302,23 @@ class RobustFLIDSStrategy(
             str,
             float,
         ] = {}
+
+        self.telemetry_dir = (
+            Path(telemetry_dir) if telemetry_dir else None
+        )
+        if self.telemetry_dir is not None:
+            self.telemetry_dir.mkdir(parents=True, exist_ok=True)
+            self.telemetry_file = self.telemetry_dir / "client_detection.csv"
+            if not self.telemetry_file.exists():
+                with self.telemetry_file.open("w", newline="", encoding="utf-8") as handle:
+                    writer = csv.writer(handle)
+                    writer.writerow([
+                        "round", "client_id", "is_malicious", "flagged",
+                        "mad_score", "ema_reputation", "softmax_weight",
+                        "aggregation_weight",
+                    ])
+        else:
+            self.telemetry_file = None
 
         logging.info(
             "[Aggregator] AL-CMT initialized — "
@@ -406,6 +451,8 @@ class RobustFLIDSStrategy(
         Dict[str, Scalar],
     ]:
         try:
+            aggregation_start = time.perf_counter()
+
             if not results:
                 logging.warning(
                     "[Aggregator] "
@@ -519,6 +566,31 @@ class RobustFLIDSStrategy(
                 f"{int((final_weights == 0).sum())}"
             )
 
+            malicious_flags = np.array([
+                bool(float(fit_result.metrics.get("is_poisoned", 0.0)))
+                for _, fit_result in results
+            ], dtype=bool)
+            flagged_flags = mad_scores < self.mad_threshold
+            detection_tp = int(np.logical_and(malicious_flags, flagged_flags).sum())
+            detection_fp = int(np.logical_and(~malicious_flags, flagged_flags).sum())
+            detection_fn = int(np.logical_and(malicious_flags, ~flagged_flags).sum())
+            detection_tn = int(np.logical_and(~malicious_flags, ~flagged_flags).sum())
+
+            if self.telemetry_file is not None:
+                with self.telemetry_file.open("a", newline="", encoding="utf-8") as handle:
+                    writer = csv.writer(handle)
+                    for idx, client_id in enumerate(client_ids):
+                        writer.writerow([
+                            server_round,
+                            client_id,
+                            int(malicious_flags[idx]),
+                            int(flagged_flags[idx]),
+                            float(mad_scores[idx]),
+                            float(reputation_scores[idx]),
+                            float(trust_weights[idx]),
+                            float(final_weights[idx]),
+                        ])
+
             global_parameters = [
                 np.average(
                     np.stack(
@@ -556,6 +628,13 @@ class RobustFLIDSStrategy(
                 ),
                 "max_trust": float(
                     final_weights.max()
+                ),
+                "detection_tp": detection_tp,
+                "detection_fp": detection_fp,
+                "detection_fn": detection_fn,
+                "detection_tn": detection_tn,
+                "aggregation_time_seconds": float(
+                    time.perf_counter() - aggregation_start
                 ),
             }
 
