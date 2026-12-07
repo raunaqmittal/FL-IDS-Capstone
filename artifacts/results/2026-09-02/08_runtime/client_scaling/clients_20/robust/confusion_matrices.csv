@@ -1,0 +1,2251 @@
+round,true_class_id,true_class,pred_class_id,pred_class,count
+1,0,Benign,0,Benign,923231
+1,0,Benign,1,Bot,0
+1,0,Benign,2,Brute Force -Web,0
+1,0,Benign,3,Brute Force -XSS,0
+1,0,Benign,4,DDOS attack-HOIC,18
+1,0,Benign,5,DDOS attack-LOIC-UDP,0
+1,0,Benign,6,DDoS attacks-LOIC-HTTP,349
+1,0,Benign,7,DoS attacks-GoldenEye,1
+1,0,Benign,8,DoS attacks-Hulk,51
+1,0,Benign,9,DoS attacks-SlowHTTPTest,0
+1,0,Benign,10,DoS attacks-Slowloris,0
+1,0,Benign,11,FTP-BruteForce,8
+1,0,Benign,12,Infilteration,0
+1,0,Benign,13,SQL Injection,0
+1,0,Benign,14,SSH-Bruteforce,109
+1,1,Bot,0,Benign,10505
+1,1,Bot,1,Bot,8604
+1,1,Bot,2,Brute Force -Web,0
+1,1,Bot,3,Brute Force -XSS,0
+1,1,Bot,4,DDOS attack-HOIC,0
+1,1,Bot,5,DDOS attack-LOIC-UDP,0
+1,1,Bot,6,DDoS attacks-LOIC-HTTP,0
+1,1,Bot,7,DoS attacks-GoldenEye,0
+1,1,Bot,8,DoS attacks-Hulk,0
+1,1,Bot,9,DoS attacks-SlowHTTPTest,0
+1,1,Bot,10,DoS attacks-Slowloris,0
+1,1,Bot,11,FTP-BruteForce,0
+1,1,Bot,12,Infilteration,0
+1,1,Bot,13,SQL Injection,0
+1,1,Bot,14,SSH-Bruteforce,0
+1,2,Brute Force -Web,0,Benign,32
+1,2,Brute Force -Web,1,Bot,0
+1,2,Brute Force -Web,2,Brute Force -Web,0
+1,2,Brute Force -Web,3,Brute Force -XSS,0
+1,2,Brute Force -Web,4,DDOS attack-HOIC,0
+1,2,Brute Force -Web,5,DDOS attack-LOIC-UDP,0
+1,2,Brute Force -Web,6,DDoS attacks-LOIC-HTTP,0
+1,2,Brute Force -Web,7,DoS attacks-GoldenEye,0
+1,2,Brute Force -Web,8,DoS attacks-Hulk,0
+1,2,Brute Force -Web,9,DoS attacks-SlowHTTPTest,0
+1,2,Brute Force -Web,10,DoS attacks-Slowloris,0
+1,2,Brute Force -Web,11,FTP-BruteForce,0
+1,2,Brute Force -Web,12,Infilteration,0
+1,2,Brute Force -Web,13,SQL Injection,0
+1,2,Brute Force -Web,14,SSH-Bruteforce,0
+1,3,Brute Force -XSS,0,Benign,15
+1,3,Brute Force -XSS,1,Bot,0
+1,3,Brute Force -XSS,2,Brute Force -Web,0
+1,3,Brute Force -XSS,3,Brute Force -XSS,0
+1,3,Brute Force -XSS,4,DDOS attack-HOIC,0
+1,3,Brute Force -XSS,5,DDOS attack-LOIC-UDP,0
+1,3,Brute Force -XSS,6,DDoS attacks-LOIC-HTTP,0
+1,3,Brute Force -XSS,7,DoS attacks-GoldenEye,0
+1,3,Brute Force -XSS,8,DoS attacks-Hulk,0
+1,3,Brute Force -XSS,9,DoS attacks-SlowHTTPTest,0
+1,3,Brute Force -XSS,10,DoS attacks-Slowloris,0
+1,3,Brute Force -XSS,11,FTP-BruteForce,0
+1,3,Brute Force -XSS,12,Infilteration,0
+1,3,Brute Force -XSS,13,SQL Injection,0
+1,3,Brute Force -XSS,14,SSH-Bruteforce,0
+1,4,DDOS attack-HOIC,0,Benign,11
+1,4,DDOS attack-HOIC,1,Bot,0
+1,4,DDOS attack-HOIC,2,Brute Force -Web,0
+1,4,DDOS attack-HOIC,3,Brute Force -XSS,0
+1,4,DDOS attack-HOIC,4,DDOS attack-HOIC,49684
+1,4,DDOS attack-HOIC,5,DDOS attack-LOIC-UDP,0
+1,4,DDOS attack-HOIC,6,DDoS attacks-LOIC-HTTP,0
+1,4,DDOS attack-HOIC,7,DoS attacks-GoldenEye,0
+1,4,DDOS attack-HOIC,8,DoS attacks-Hulk,0
+1,4,DDOS attack-HOIC,9,DoS attacks-SlowHTTPTest,0
+1,4,DDOS attack-HOIC,10,DoS attacks-Slowloris,0
+1,4,DDOS attack-HOIC,11,FTP-BruteForce,0
+1,4,DDOS attack-HOIC,12,Infilteration,0
+1,4,DDOS attack-HOIC,13,SQL Injection,0
+1,4,DDOS attack-HOIC,14,SSH-Bruteforce,0
+1,5,DDOS attack-LOIC-UDP,0,Benign,2
+1,5,DDOS attack-LOIC-UDP,1,Bot,0
+1,5,DDOS attack-LOIC-UDP,2,Brute Force -Web,0
+1,5,DDOS attack-LOIC-UDP,3,Brute Force -XSS,0
+1,5,DDOS attack-LOIC-UDP,4,DDOS attack-HOIC,0
+1,5,DDOS attack-LOIC-UDP,5,DDOS attack-LOIC-UDP,0
+1,5,DDOS attack-LOIC-UDP,6,DDoS attacks-LOIC-HTTP,65
+1,5,DDOS attack-LOIC-UDP,7,DoS attacks-GoldenEye,0
+1,5,DDOS attack-LOIC-UDP,8,DoS attacks-Hulk,0
+1,5,DDOS attack-LOIC-UDP,9,DoS attacks-SlowHTTPTest,0
+1,5,DDOS attack-LOIC-UDP,10,DoS attacks-Slowloris,0
+1,5,DDOS attack-LOIC-UDP,11,FTP-BruteForce,0
+1,5,DDOS attack-LOIC-UDP,12,Infilteration,0
+1,5,DDOS attack-LOIC-UDP,13,SQL Injection,0
+1,5,DDOS attack-LOIC-UDP,14,SSH-Bruteforce,0
+1,6,DDoS attacks-LOIC-HTTP,0,Benign,508
+1,6,DDoS attacks-LOIC-HTTP,1,Bot,0
+1,6,DDoS attacks-LOIC-HTTP,2,Brute Force -Web,0
+1,6,DDoS attacks-LOIC-HTTP,3,Brute Force -XSS,0
+1,6,DDoS attacks-LOIC-HTTP,4,DDOS attack-HOIC,0
+1,6,DDoS attacks-LOIC-HTTP,5,DDOS attack-LOIC-UDP,0
+1,6,DDoS attacks-LOIC-HTTP,6,DDoS attacks-LOIC-HTTP,30032
+1,6,DDoS attacks-LOIC-HTTP,7,DoS attacks-GoldenEye,0
+1,6,DDoS attacks-LOIC-HTTP,8,DoS attacks-Hulk,0
+1,6,DDoS attacks-LOIC-HTTP,9,DoS attacks-SlowHTTPTest,0
+1,6,DDoS attacks-LOIC-HTTP,10,DoS attacks-Slowloris,0
+1,6,DDoS attacks-LOIC-HTTP,11,FTP-BruteForce,0
+1,6,DDoS attacks-LOIC-HTTP,12,Infilteration,0
+1,6,DDoS attacks-LOIC-HTTP,13,SQL Injection,0
+1,6,DDoS attacks-LOIC-HTTP,14,SSH-Bruteforce,0
+1,7,DoS attacks-GoldenEye,0,Benign,130
+1,7,DoS attacks-GoldenEye,1,Bot,0
+1,7,DoS attacks-GoldenEye,2,Brute Force -Web,0
+1,7,DoS attacks-GoldenEye,3,Brute Force -XSS,0
+1,7,DoS attacks-GoldenEye,4,DDOS attack-HOIC,0
+1,7,DoS attacks-GoldenEye,5,DDOS attack-LOIC-UDP,0
+1,7,DoS attacks-GoldenEye,6,DDoS attacks-LOIC-HTTP,0
+1,7,DoS attacks-GoldenEye,7,DoS attacks-GoldenEye,928
+1,7,DoS attacks-GoldenEye,8,DoS attacks-Hulk,1291
+1,7,DoS attacks-GoldenEye,9,DoS attacks-SlowHTTPTest,0
+1,7,DoS attacks-GoldenEye,10,DoS attacks-Slowloris,0
+1,7,DoS attacks-GoldenEye,11,FTP-BruteForce,0
+1,7,DoS attacks-GoldenEye,12,Infilteration,0
+1,7,DoS attacks-GoldenEye,13,SQL Injection,0
+1,7,DoS attacks-GoldenEye,14,SSH-Bruteforce,0
+1,8,DoS attacks-Hulk,0,Benign,121
+1,8,DoS attacks-Hulk,1,Bot,0
+1,8,DoS attacks-Hulk,2,Brute Force -Web,0
+1,8,DoS attacks-Hulk,3,Brute Force -XSS,0
+1,8,DoS attacks-Hulk,4,DDOS attack-HOIC,0
+1,8,DoS attacks-Hulk,5,DDOS attack-LOIC-UDP,0
+1,8,DoS attacks-Hulk,6,DDoS attacks-LOIC-HTTP,0
+1,8,DoS attacks-Hulk,7,DoS attacks-GoldenEye,6
+1,8,DoS attacks-Hulk,8,DoS attacks-Hulk,23512
+1,8,DoS attacks-Hulk,9,DoS attacks-SlowHTTPTest,0
+1,8,DoS attacks-Hulk,10,DoS attacks-Slowloris,0
+1,8,DoS attacks-Hulk,11,FTP-BruteForce,0
+1,8,DoS attacks-Hulk,12,Infilteration,0
+1,8,DoS attacks-Hulk,13,SQL Injection,0
+1,8,DoS attacks-Hulk,14,SSH-Bruteforce,0
+1,9,DoS attacks-SlowHTTPTest,0,Benign,0
+1,9,DoS attacks-SlowHTTPTest,1,Bot,0
+1,9,DoS attacks-SlowHTTPTest,2,Brute Force -Web,0
+1,9,DoS attacks-SlowHTTPTest,3,Brute Force -XSS,0
+1,9,DoS attacks-SlowHTTPTest,4,DDOS attack-HOIC,0
+1,9,DoS attacks-SlowHTTPTest,5,DDOS attack-LOIC-UDP,0
+1,9,DoS attacks-SlowHTTPTest,6,DDoS attacks-LOIC-HTTP,0
+1,9,DoS attacks-SlowHTTPTest,7,DoS attacks-GoldenEye,0
+1,9,DoS attacks-SlowHTTPTest,8,DoS attacks-Hulk,0
+1,9,DoS attacks-SlowHTTPTest,9,DoS attacks-SlowHTTPTest,0
+1,9,DoS attacks-SlowHTTPTest,10,DoS attacks-Slowloris,0
+1,9,DoS attacks-SlowHTTPTest,11,FTP-BruteForce,6396
+1,9,DoS attacks-SlowHTTPTest,12,Infilteration,0
+1,9,DoS attacks-SlowHTTPTest,13,SQL Injection,0
+1,9,DoS attacks-SlowHTTPTest,14,SSH-Bruteforce,0
+1,10,DoS attacks-Slowloris,0,Benign,686
+1,10,DoS attacks-Slowloris,1,Bot,0
+1,10,DoS attacks-Slowloris,2,Brute Force -Web,0
+1,10,DoS attacks-Slowloris,3,Brute Force -XSS,0
+1,10,DoS attacks-Slowloris,4,DDOS attack-HOIC,0
+1,10,DoS attacks-Slowloris,5,DDOS attack-LOIC-UDP,0
+1,10,DoS attacks-Slowloris,6,DDoS attacks-LOIC-HTTP,0
+1,10,DoS attacks-Slowloris,7,DoS attacks-GoldenEye,0
+1,10,DoS attacks-Slowloris,8,DoS attacks-Hulk,4
+1,10,DoS attacks-Slowloris,9,DoS attacks-SlowHTTPTest,0
+1,10,DoS attacks-Slowloris,10,DoS attacks-Slowloris,0
+1,10,DoS attacks-Slowloris,11,FTP-BruteForce,0
+1,10,DoS attacks-Slowloris,12,Infilteration,0
+1,10,DoS attacks-Slowloris,13,SQL Injection,0
+1,10,DoS attacks-Slowloris,14,SSH-Bruteforce,0
+1,11,FTP-BruteForce,0,Benign,0
+1,11,FTP-BruteForce,1,Bot,0
+1,11,FTP-BruteForce,2,Brute Force -Web,0
+1,11,FTP-BruteForce,3,Brute Force -XSS,0
+1,11,FTP-BruteForce,4,DDOS attack-HOIC,0
+1,11,FTP-BruteForce,5,DDOS attack-LOIC-UDP,0
+1,11,FTP-BruteForce,6,DDoS attacks-LOIC-HTTP,0
+1,11,FTP-BruteForce,7,DoS attacks-GoldenEye,0
+1,11,FTP-BruteForce,8,DoS attacks-Hulk,0
+1,11,FTP-BruteForce,9,DoS attacks-SlowHTTPTest,0
+1,11,FTP-BruteForce,10,DoS attacks-Slowloris,0
+1,11,FTP-BruteForce,11,FTP-BruteForce,15517
+1,11,FTP-BruteForce,12,Infilteration,0
+1,11,FTP-BruteForce,13,SQL Injection,0
+1,11,FTP-BruteForce,14,SSH-Bruteforce,0
+1,12,Infilteration,0,Benign,5661
+1,12,Infilteration,1,Bot,0
+1,12,Infilteration,2,Brute Force -Web,0
+1,12,Infilteration,3,Brute Force -XSS,0
+1,12,Infilteration,4,DDOS attack-HOIC,0
+1,12,Infilteration,5,DDOS attack-LOIC-UDP,0
+1,12,Infilteration,6,DDoS attacks-LOIC-HTTP,1
+1,12,Infilteration,7,DoS attacks-GoldenEye,0
+1,12,Infilteration,8,DoS attacks-Hulk,5
+1,12,Infilteration,9,DoS attacks-SlowHTTPTest,0
+1,12,Infilteration,10,DoS attacks-Slowloris,0
+1,12,Infilteration,11,FTP-BruteForce,1
+1,12,Infilteration,12,Infilteration,0
+1,12,Infilteration,13,SQL Injection,0
+1,12,Infilteration,14,SSH-Bruteforce,5
+1,13,SQL Injection,0,Benign,2
+1,13,SQL Injection,1,Bot,0
+1,13,SQL Injection,2,Brute Force -Web,0
+1,13,SQL Injection,3,Brute Force -XSS,0
+1,13,SQL Injection,4,DDOS attack-HOIC,0
+1,13,SQL Injection,5,DDOS attack-LOIC-UDP,0
+1,13,SQL Injection,6,DDoS attacks-LOIC-HTTP,0
+1,13,SQL Injection,7,DoS attacks-GoldenEye,0
+1,13,SQL Injection,8,DoS attacks-Hulk,0
+1,13,SQL Injection,9,DoS attacks-SlowHTTPTest,0
+1,13,SQL Injection,10,DoS attacks-Slowloris,0
+1,13,SQL Injection,11,FTP-BruteForce,0
+1,13,SQL Injection,12,Infilteration,0
+1,13,SQL Injection,13,SQL Injection,0
+1,13,SQL Injection,14,SSH-Bruteforce,0
+1,14,SSH-Bruteforce,0,Benign,0
+1,14,SSH-Bruteforce,1,Bot,0
+1,14,SSH-Bruteforce,2,Brute Force -Web,0
+1,14,SSH-Bruteforce,3,Brute Force -XSS,0
+1,14,SSH-Bruteforce,4,DDOS attack-HOIC,0
+1,14,SSH-Bruteforce,5,DDOS attack-LOIC-UDP,0
+1,14,SSH-Bruteforce,6,DDoS attacks-LOIC-HTTP,0
+1,14,SSH-Bruteforce,7,DoS attacks-GoldenEye,0
+1,14,SSH-Bruteforce,8,DoS attacks-Hulk,3
+1,14,SSH-Bruteforce,9,DoS attacks-SlowHTTPTest,0
+1,14,SSH-Bruteforce,10,DoS attacks-Slowloris,0
+1,14,SSH-Bruteforce,11,FTP-BruteForce,2
+1,14,SSH-Bruteforce,12,Infilteration,0
+1,14,SSH-Bruteforce,13,SQL Injection,0
+1,14,SSH-Bruteforce,14,SSH-Bruteforce,17908
+2,0,Benign,0,Benign,997105
+2,0,Benign,1,Bot,348
+2,0,Benign,2,Brute Force -Web,0
+2,0,Benign,3,Brute Force -XSS,0
+2,0,Benign,4,DDOS attack-HOIC,26
+2,0,Benign,5,DDOS attack-LOIC-UDP,0
+2,0,Benign,6,DDoS attacks-LOIC-HTTP,1370
+2,0,Benign,7,DoS attacks-GoldenEye,128
+2,0,Benign,8,DoS attacks-Hulk,43
+2,0,Benign,9,DoS attacks-SlowHTTPTest,21
+2,0,Benign,10,DoS attacks-Slowloris,2
+2,0,Benign,11,FTP-BruteForce,14
+2,0,Benign,12,Infilteration,0
+2,0,Benign,13,SQL Injection,0
+2,0,Benign,14,SSH-Bruteforce,130
+2,1,Bot,0,Benign,61
+2,1,Bot,1,Bot,14755
+2,1,Bot,2,Brute Force -Web,0
+2,1,Bot,3,Brute Force -XSS,0
+2,1,Bot,4,DDOS attack-HOIC,0
+2,1,Bot,5,DDOS attack-LOIC-UDP,0
+2,1,Bot,6,DDoS attacks-LOIC-HTTP,0
+2,1,Bot,7,DoS attacks-GoldenEye,0
+2,1,Bot,8,DoS attacks-Hulk,0
+2,1,Bot,9,DoS attacks-SlowHTTPTest,0
+2,1,Bot,10,DoS attacks-Slowloris,0
+2,1,Bot,11,FTP-BruteForce,0
+2,1,Bot,12,Infilteration,0
+2,1,Bot,13,SQL Injection,0
+2,1,Bot,14,SSH-Bruteforce,0
+2,2,Brute Force -Web,0,Benign,47
+2,2,Brute Force -Web,1,Bot,0
+2,2,Brute Force -Web,2,Brute Force -Web,0
+2,2,Brute Force -Web,3,Brute Force -XSS,0
+2,2,Brute Force -Web,4,DDOS attack-HOIC,0
+2,2,Brute Force -Web,5,DDOS attack-LOIC-UDP,0
+2,2,Brute Force -Web,6,DDoS attacks-LOIC-HTTP,7
+2,2,Brute Force -Web,7,DoS attacks-GoldenEye,0
+2,2,Brute Force -Web,8,DoS attacks-Hulk,0
+2,2,Brute Force -Web,9,DoS attacks-SlowHTTPTest,0
+2,2,Brute Force -Web,10,DoS attacks-Slowloris,0
+2,2,Brute Force -Web,11,FTP-BruteForce,0
+2,2,Brute Force -Web,12,Infilteration,0
+2,2,Brute Force -Web,13,SQL Injection,0
+2,2,Brute Force -Web,14,SSH-Bruteforce,0
+2,3,Brute Force -XSS,0,Benign,19
+2,3,Brute Force -XSS,1,Bot,0
+2,3,Brute Force -XSS,2,Brute Force -Web,0
+2,3,Brute Force -XSS,3,Brute Force -XSS,0
+2,3,Brute Force -XSS,4,DDOS attack-HOIC,0
+2,3,Brute Force -XSS,5,DDOS attack-LOIC-UDP,0
+2,3,Brute Force -XSS,6,DDoS attacks-LOIC-HTTP,3
+2,3,Brute Force -XSS,7,DoS attacks-GoldenEye,0
+2,3,Brute Force -XSS,8,DoS attacks-Hulk,0
+2,3,Brute Force -XSS,9,DoS attacks-SlowHTTPTest,0
+2,3,Brute Force -XSS,10,DoS attacks-Slowloris,0
+2,3,Brute Force -XSS,11,FTP-BruteForce,0
+2,3,Brute Force -XSS,12,Infilteration,0
+2,3,Brute Force -XSS,13,SQL Injection,0
+2,3,Brute Force -XSS,14,SSH-Bruteforce,0
+2,4,DDOS attack-HOIC,0,Benign,4
+2,4,DDOS attack-HOIC,1,Bot,0
+2,4,DDOS attack-HOIC,2,Brute Force -Web,0
+2,4,DDOS attack-HOIC,3,Brute Force -XSS,0
+2,4,DDOS attack-HOIC,4,DDOS attack-HOIC,42323
+2,4,DDOS attack-HOIC,5,DDOS attack-LOIC-UDP,0
+2,4,DDOS attack-HOIC,6,DDoS attacks-LOIC-HTTP,0
+2,4,DDOS attack-HOIC,7,DoS attacks-GoldenEye,0
+2,4,DDOS attack-HOIC,8,DoS attacks-Hulk,0
+2,4,DDOS attack-HOIC,9,DoS attacks-SlowHTTPTest,0
+2,4,DDOS attack-HOIC,10,DoS attacks-Slowloris,0
+2,4,DDOS attack-HOIC,11,FTP-BruteForce,0
+2,4,DDOS attack-HOIC,12,Infilteration,0
+2,4,DDOS attack-HOIC,13,SQL Injection,0
+2,4,DDOS attack-HOIC,14,SSH-Bruteforce,0
+2,5,DDOS attack-LOIC-UDP,0,Benign,4
+2,5,DDOS attack-LOIC-UDP,1,Bot,0
+2,5,DDOS attack-LOIC-UDP,2,Brute Force -Web,0
+2,5,DDOS attack-LOIC-UDP,3,Brute Force -XSS,0
+2,5,DDOS attack-LOIC-UDP,4,DDOS attack-HOIC,0
+2,5,DDOS attack-LOIC-UDP,5,DDOS attack-LOIC-UDP,0
+2,5,DDOS attack-LOIC-UDP,6,DDoS attacks-LOIC-HTTP,97
+2,5,DDOS attack-LOIC-UDP,7,DoS attacks-GoldenEye,0
+2,5,DDOS attack-LOIC-UDP,8,DoS attacks-Hulk,0
+2,5,DDOS attack-LOIC-UDP,9,DoS attacks-SlowHTTPTest,0
+2,5,DDOS attack-LOIC-UDP,10,DoS attacks-Slowloris,0
+2,5,DDOS attack-LOIC-UDP,11,FTP-BruteForce,0
+2,5,DDOS attack-LOIC-UDP,12,Infilteration,0
+2,5,DDOS attack-LOIC-UDP,13,SQL Injection,0
+2,5,DDOS attack-LOIC-UDP,14,SSH-Bruteforce,0
+2,6,DDoS attacks-LOIC-HTTP,0,Benign,161
+2,6,DDoS attacks-LOIC-HTTP,1,Bot,0
+2,6,DDoS attacks-LOIC-HTTP,2,Brute Force -Web,0
+2,6,DDoS attacks-LOIC-HTTP,3,Brute Force -XSS,0
+2,6,DDoS attacks-LOIC-HTTP,4,DDOS attack-HOIC,0
+2,6,DDoS attacks-LOIC-HTTP,5,DDOS attack-LOIC-UDP,0
+2,6,DDoS attacks-LOIC-HTTP,6,DDoS attacks-LOIC-HTTP,54659
+2,6,DDoS attacks-LOIC-HTTP,7,DoS attacks-GoldenEye,0
+2,6,DDoS attacks-LOIC-HTTP,8,DoS attacks-Hulk,0
+2,6,DDoS attacks-LOIC-HTTP,9,DoS attacks-SlowHTTPTest,0
+2,6,DDoS attacks-LOIC-HTTP,10,DoS attacks-Slowloris,0
+2,6,DDoS attacks-LOIC-HTTP,11,FTP-BruteForce,0
+2,6,DDoS attacks-LOIC-HTTP,12,Infilteration,0
+2,6,DDoS attacks-LOIC-HTTP,13,SQL Injection,0
+2,6,DDoS attacks-LOIC-HTTP,14,SSH-Bruteforce,0
+2,7,DoS attacks-GoldenEye,0,Benign,9
+2,7,DoS attacks-GoldenEye,1,Bot,0
+2,7,DoS attacks-GoldenEye,2,Brute Force -Web,0
+2,7,DoS attacks-GoldenEye,3,Brute Force -XSS,0
+2,7,DoS attacks-GoldenEye,4,DDOS attack-HOIC,0
+2,7,DoS attacks-GoldenEye,5,DDOS attack-LOIC-UDP,0
+2,7,DoS attacks-GoldenEye,6,DDoS attacks-LOIC-HTTP,0
+2,7,DoS attacks-GoldenEye,7,DoS attacks-GoldenEye,1646
+2,7,DoS attacks-GoldenEye,8,DoS attacks-Hulk,543
+2,7,DoS attacks-GoldenEye,9,DoS attacks-SlowHTTPTest,0
+2,7,DoS attacks-GoldenEye,10,DoS attacks-Slowloris,4
+2,7,DoS attacks-GoldenEye,11,FTP-BruteForce,0
+2,7,DoS attacks-GoldenEye,12,Infilteration,0
+2,7,DoS attacks-GoldenEye,13,SQL Injection,0
+2,7,DoS attacks-GoldenEye,14,SSH-Bruteforce,0
+2,8,DoS attacks-Hulk,0,Benign,120
+2,8,DoS attacks-Hulk,1,Bot,0
+2,8,DoS attacks-Hulk,2,Brute Force -Web,0
+2,8,DoS attacks-Hulk,3,Brute Force -XSS,0
+2,8,DoS attacks-Hulk,4,DDOS attack-HOIC,0
+2,8,DoS attacks-Hulk,5,DDOS attack-LOIC-UDP,0
+2,8,DoS attacks-Hulk,6,DDoS attacks-LOIC-HTTP,0
+2,8,DoS attacks-Hulk,7,DoS attacks-GoldenEye,13
+2,8,DoS attacks-Hulk,8,DoS attacks-Hulk,41283
+2,8,DoS attacks-Hulk,9,DoS attacks-SlowHTTPTest,0
+2,8,DoS attacks-Hulk,10,DoS attacks-Slowloris,0
+2,8,DoS attacks-Hulk,11,FTP-BruteForce,0
+2,8,DoS attacks-Hulk,12,Infilteration,0
+2,8,DoS attacks-Hulk,13,SQL Injection,0
+2,8,DoS attacks-Hulk,14,SSH-Bruteforce,0
+2,9,DoS attacks-SlowHTTPTest,0,Benign,0
+2,9,DoS attacks-SlowHTTPTest,1,Bot,0
+2,9,DoS attacks-SlowHTTPTest,2,Brute Force -Web,0
+2,9,DoS attacks-SlowHTTPTest,3,Brute Force -XSS,0
+2,9,DoS attacks-SlowHTTPTest,4,DDOS attack-HOIC,0
+2,9,DoS attacks-SlowHTTPTest,5,DDOS attack-LOIC-UDP,0
+2,9,DoS attacks-SlowHTTPTest,6,DDoS attacks-LOIC-HTTP,0
+2,9,DoS attacks-SlowHTTPTest,7,DoS attacks-GoldenEye,0
+2,9,DoS attacks-SlowHTTPTest,8,DoS attacks-Hulk,0
+2,9,DoS attacks-SlowHTTPTest,9,DoS attacks-SlowHTTPTest,11581
+2,9,DoS attacks-SlowHTTPTest,10,DoS attacks-Slowloris,0
+2,9,DoS attacks-SlowHTTPTest,11,FTP-BruteForce,140
+2,9,DoS attacks-SlowHTTPTest,12,Infilteration,0
+2,9,DoS attacks-SlowHTTPTest,13,SQL Injection,0
+2,9,DoS attacks-SlowHTTPTest,14,SSH-Bruteforce,0
+2,10,DoS attacks-Slowloris,0,Benign,503
+2,10,DoS attacks-Slowloris,1,Bot,0
+2,10,DoS attacks-Slowloris,2,Brute Force -Web,0
+2,10,DoS attacks-Slowloris,3,Brute Force -XSS,0
+2,10,DoS attacks-Slowloris,4,DDOS attack-HOIC,0
+2,10,DoS attacks-Slowloris,5,DDOS attack-LOIC-UDP,0
+2,10,DoS attacks-Slowloris,6,DDoS attacks-LOIC-HTTP,0
+2,10,DoS attacks-Slowloris,7,DoS attacks-GoldenEye,1
+2,10,DoS attacks-Slowloris,8,DoS attacks-Hulk,2
+2,10,DoS attacks-Slowloris,9,DoS attacks-SlowHTTPTest,0
+2,10,DoS attacks-Slowloris,10,DoS attacks-Slowloris,375
+2,10,DoS attacks-Slowloris,11,FTP-BruteForce,0
+2,10,DoS attacks-Slowloris,12,Infilteration,0
+2,10,DoS attacks-Slowloris,13,SQL Injection,0
+2,10,DoS attacks-Slowloris,14,SSH-Bruteforce,0
+2,11,FTP-BruteForce,0,Benign,0
+2,11,FTP-BruteForce,1,Bot,0
+2,11,FTP-BruteForce,2,Brute Force -Web,0
+2,11,FTP-BruteForce,3,Brute Force -XSS,0
+2,11,FTP-BruteForce,4,DDOS attack-HOIC,0
+2,11,FTP-BruteForce,5,DDOS attack-LOIC-UDP,0
+2,11,FTP-BruteForce,6,DDoS attacks-LOIC-HTTP,0
+2,11,FTP-BruteForce,7,DoS attacks-GoldenEye,0
+2,11,FTP-BruteForce,8,DoS attacks-Hulk,0
+2,11,FTP-BruteForce,9,DoS attacks-SlowHTTPTest,10478
+2,11,FTP-BruteForce,10,DoS attacks-Slowloris,0
+2,11,FTP-BruteForce,11,FTP-BruteForce,5080
+2,11,FTP-BruteForce,12,Infilteration,0
+2,11,FTP-BruteForce,13,SQL Injection,0
+2,11,FTP-BruteForce,14,SSH-Bruteforce,0
+2,12,Infilteration,0,Benign,7861
+2,12,Infilteration,1,Bot,0
+2,12,Infilteration,2,Brute Force -Web,0
+2,12,Infilteration,3,Brute Force -XSS,0
+2,12,Infilteration,4,DDOS attack-HOIC,0
+2,12,Infilteration,5,DDOS attack-LOIC-UDP,0
+2,12,Infilteration,6,DDoS attacks-LOIC-HTTP,13
+2,12,Infilteration,7,DoS attacks-GoldenEye,0
+2,12,Infilteration,8,DoS attacks-Hulk,10
+2,12,Infilteration,9,DoS attacks-SlowHTTPTest,2
+2,12,Infilteration,10,DoS attacks-Slowloris,0
+2,12,Infilteration,11,FTP-BruteForce,2
+2,12,Infilteration,12,Infilteration,0
+2,12,Infilteration,13,SQL Injection,0
+2,12,Infilteration,14,SSH-Bruteforce,2
+2,13,SQL Injection,0,Benign,5
+2,13,SQL Injection,1,Bot,0
+2,13,SQL Injection,2,Brute Force -Web,0
+2,13,SQL Injection,3,Brute Force -XSS,0
+2,13,SQL Injection,4,DDOS attack-HOIC,0
+2,13,SQL Injection,5,DDOS attack-LOIC-UDP,0
+2,13,SQL Injection,6,DDoS attacks-LOIC-HTTP,0
+2,13,SQL Injection,7,DoS attacks-GoldenEye,0
+2,13,SQL Injection,8,DoS attacks-Hulk,0
+2,13,SQL Injection,9,DoS attacks-SlowHTTPTest,0
+2,13,SQL Injection,10,DoS attacks-Slowloris,0
+2,13,SQL Injection,11,FTP-BruteForce,0
+2,13,SQL Injection,12,Infilteration,0
+2,13,SQL Injection,13,SQL Injection,0
+2,13,SQL Injection,14,SSH-Bruteforce,0
+2,14,SSH-Bruteforce,0,Benign,0
+2,14,SSH-Bruteforce,1,Bot,0
+2,14,SSH-Bruteforce,2,Brute Force -Web,0
+2,14,SSH-Bruteforce,3,Brute Force -XSS,0
+2,14,SSH-Bruteforce,4,DDOS attack-HOIC,0
+2,14,SSH-Bruteforce,5,DDOS attack-LOIC-UDP,0
+2,14,SSH-Bruteforce,6,DDoS attacks-LOIC-HTTP,0
+2,14,SSH-Bruteforce,7,DoS attacks-GoldenEye,0
+2,14,SSH-Bruteforce,8,DoS attacks-Hulk,0
+2,14,SSH-Bruteforce,9,DoS attacks-SlowHTTPTest,1
+2,14,SSH-Bruteforce,10,DoS attacks-Slowloris,0
+2,14,SSH-Bruteforce,11,FTP-BruteForce,0
+2,14,SSH-Bruteforce,12,Infilteration,0
+2,14,SSH-Bruteforce,13,SQL Injection,0
+2,14,SSH-Bruteforce,14,SSH-Bruteforce,10940
+3,0,Benign,0,Benign,1322648
+3,0,Benign,1,Bot,312
+3,0,Benign,2,Brute Force -Web,0
+3,0,Benign,3,Brute Force -XSS,0
+3,0,Benign,4,DDOS attack-HOIC,37
+3,0,Benign,5,DDOS attack-LOIC-UDP,0
+3,0,Benign,6,DDoS attacks-LOIC-HTTP,1330
+3,0,Benign,7,DoS attacks-GoldenEye,169
+3,0,Benign,8,DoS attacks-Hulk,55
+3,0,Benign,9,DoS attacks-SlowHTTPTest,12
+3,0,Benign,10,DoS attacks-Slowloris,6
+3,0,Benign,11,FTP-BruteForce,18
+3,0,Benign,12,Infilteration,983
+3,0,Benign,13,SQL Injection,0
+3,0,Benign,14,SSH-Bruteforce,161
+3,1,Bot,0,Benign,64
+3,1,Bot,1,Bot,16524
+3,1,Bot,2,Brute Force -Web,0
+3,1,Bot,3,Brute Force -XSS,0
+3,1,Bot,4,DDOS attack-HOIC,0
+3,1,Bot,5,DDOS attack-LOIC-UDP,0
+3,1,Bot,6,DDoS attacks-LOIC-HTTP,0
+3,1,Bot,7,DoS attacks-GoldenEye,0
+3,1,Bot,8,DoS attacks-Hulk,0
+3,1,Bot,9,DoS attacks-SlowHTTPTest,0
+3,1,Bot,10,DoS attacks-Slowloris,0
+3,1,Bot,11,FTP-BruteForce,0
+3,1,Bot,12,Infilteration,0
+3,1,Bot,13,SQL Injection,0
+3,1,Bot,14,SSH-Bruteforce,0
+3,2,Brute Force -Web,0,Benign,26
+3,2,Brute Force -Web,1,Bot,0
+3,2,Brute Force -Web,2,Brute Force -Web,0
+3,2,Brute Force -Web,3,Brute Force -XSS,0
+3,2,Brute Force -Web,4,DDOS attack-HOIC,0
+3,2,Brute Force -Web,5,DDOS attack-LOIC-UDP,0
+3,2,Brute Force -Web,6,DDoS attacks-LOIC-HTTP,4
+3,2,Brute Force -Web,7,DoS attacks-GoldenEye,0
+3,2,Brute Force -Web,8,DoS attacks-Hulk,0
+3,2,Brute Force -Web,9,DoS attacks-SlowHTTPTest,0
+3,2,Brute Force -Web,10,DoS attacks-Slowloris,0
+3,2,Brute Force -Web,11,FTP-BruteForce,0
+3,2,Brute Force -Web,12,Infilteration,0
+3,2,Brute Force -Web,13,SQL Injection,0
+3,2,Brute Force -Web,14,SSH-Bruteforce,0
+3,3,Brute Force -XSS,0,Benign,13
+3,3,Brute Force -XSS,1,Bot,0
+3,3,Brute Force -XSS,2,Brute Force -Web,0
+3,3,Brute Force -XSS,3,Brute Force -XSS,0
+3,3,Brute Force -XSS,4,DDOS attack-HOIC,0
+3,3,Brute Force -XSS,5,DDOS attack-LOIC-UDP,0
+3,3,Brute Force -XSS,6,DDoS attacks-LOIC-HTTP,1
+3,3,Brute Force -XSS,7,DoS attacks-GoldenEye,0
+3,3,Brute Force -XSS,8,DoS attacks-Hulk,0
+3,3,Brute Force -XSS,9,DoS attacks-SlowHTTPTest,0
+3,3,Brute Force -XSS,10,DoS attacks-Slowloris,0
+3,3,Brute Force -XSS,11,FTP-BruteForce,0
+3,3,Brute Force -XSS,12,Infilteration,0
+3,3,Brute Force -XSS,13,SQL Injection,0
+3,3,Brute Force -XSS,14,SSH-Bruteforce,0
+3,4,DDOS attack-HOIC,0,Benign,9
+3,4,DDOS attack-HOIC,1,Bot,0
+3,4,DDOS attack-HOIC,2,Brute Force -Web,0
+3,4,DDOS attack-HOIC,3,Brute Force -XSS,0
+3,4,DDOS attack-HOIC,4,DDOS attack-HOIC,59661
+3,4,DDOS attack-HOIC,5,DDOS attack-LOIC-UDP,0
+3,4,DDOS attack-HOIC,6,DDoS attacks-LOIC-HTTP,0
+3,4,DDOS attack-HOIC,7,DoS attacks-GoldenEye,0
+3,4,DDOS attack-HOIC,8,DoS attacks-Hulk,0
+3,4,DDOS attack-HOIC,9,DoS attacks-SlowHTTPTest,0
+3,4,DDOS attack-HOIC,10,DoS attacks-Slowloris,0
+3,4,DDOS attack-HOIC,11,FTP-BruteForce,0
+3,4,DDOS attack-HOIC,12,Infilteration,0
+3,4,DDOS attack-HOIC,13,SQL Injection,0
+3,4,DDOS attack-HOIC,14,SSH-Bruteforce,0
+3,5,DDOS attack-LOIC-UDP,0,Benign,3
+3,5,DDOS attack-LOIC-UDP,1,Bot,0
+3,5,DDOS attack-LOIC-UDP,2,Brute Force -Web,0
+3,5,DDOS attack-LOIC-UDP,3,Brute Force -XSS,0
+3,5,DDOS attack-LOIC-UDP,4,DDOS attack-HOIC,0
+3,5,DDOS attack-LOIC-UDP,5,DDOS attack-LOIC-UDP,0
+3,5,DDOS attack-LOIC-UDP,6,DDoS attacks-LOIC-HTTP,217
+3,5,DDOS attack-LOIC-UDP,7,DoS attacks-GoldenEye,0
+3,5,DDOS attack-LOIC-UDP,8,DoS attacks-Hulk,0
+3,5,DDOS attack-LOIC-UDP,9,DoS attacks-SlowHTTPTest,0
+3,5,DDOS attack-LOIC-UDP,10,DoS attacks-Slowloris,0
+3,5,DDOS attack-LOIC-UDP,11,FTP-BruteForce,0
+3,5,DDOS attack-LOIC-UDP,12,Infilteration,0
+3,5,DDOS attack-LOIC-UDP,13,SQL Injection,0
+3,5,DDOS attack-LOIC-UDP,14,SSH-Bruteforce,0
+3,6,DDoS attacks-LOIC-HTTP,0,Benign,111
+3,6,DDoS attacks-LOIC-HTTP,1,Bot,0
+3,6,DDoS attacks-LOIC-HTTP,2,Brute Force -Web,0
+3,6,DDoS attacks-LOIC-HTTP,3,Brute Force -XSS,0
+3,6,DDoS attacks-LOIC-HTTP,4,DDOS attack-HOIC,0
+3,6,DDoS attacks-LOIC-HTTP,5,DDOS attack-LOIC-UDP,0
+3,6,DDoS attacks-LOIC-HTTP,6,DDoS attacks-LOIC-HTTP,33901
+3,6,DDoS attacks-LOIC-HTTP,7,DoS attacks-GoldenEye,0
+3,6,DDoS attacks-LOIC-HTTP,8,DoS attacks-Hulk,0
+3,6,DDoS attacks-LOIC-HTTP,9,DoS attacks-SlowHTTPTest,0
+3,6,DDoS attacks-LOIC-HTTP,10,DoS attacks-Slowloris,0
+3,6,DDoS attacks-LOIC-HTTP,11,FTP-BruteForce,0
+3,6,DDoS attacks-LOIC-HTTP,12,Infilteration,0
+3,6,DDoS attacks-LOIC-HTTP,13,SQL Injection,0
+3,6,DDoS attacks-LOIC-HTTP,14,SSH-Bruteforce,0
+3,7,DoS attacks-GoldenEye,0,Benign,2
+3,7,DoS attacks-GoldenEye,1,Bot,0
+3,7,DoS attacks-GoldenEye,2,Brute Force -Web,0
+3,7,DoS attacks-GoldenEye,3,Brute Force -XSS,0
+3,7,DoS attacks-GoldenEye,4,DDOS attack-HOIC,0
+3,7,DoS attacks-GoldenEye,5,DDOS attack-LOIC-UDP,0
+3,7,DoS attacks-GoldenEye,6,DDoS attacks-LOIC-HTTP,0
+3,7,DoS attacks-GoldenEye,7,DoS attacks-GoldenEye,1740
+3,7,DoS attacks-GoldenEye,8,DoS attacks-Hulk,446
+3,7,DoS attacks-GoldenEye,9,DoS attacks-SlowHTTPTest,0
+3,7,DoS attacks-GoldenEye,10,DoS attacks-Slowloris,4
+3,7,DoS attacks-GoldenEye,11,FTP-BruteForce,0
+3,7,DoS attacks-GoldenEye,12,Infilteration,0
+3,7,DoS attacks-GoldenEye,13,SQL Injection,0
+3,7,DoS attacks-GoldenEye,14,SSH-Bruteforce,0
+3,8,DoS attacks-Hulk,0,Benign,6
+3,8,DoS attacks-Hulk,1,Bot,0
+3,8,DoS attacks-Hulk,2,Brute Force -Web,0
+3,8,DoS attacks-Hulk,3,Brute Force -XSS,0
+3,8,DoS attacks-Hulk,4,DDOS attack-HOIC,0
+3,8,DoS attacks-Hulk,5,DDOS attack-LOIC-UDP,0
+3,8,DoS attacks-Hulk,6,DDoS attacks-LOIC-HTTP,0
+3,8,DoS attacks-Hulk,7,DoS attacks-GoldenEye,15
+3,8,DoS attacks-Hulk,8,DoS attacks-Hulk,25721
+3,8,DoS attacks-Hulk,9,DoS attacks-SlowHTTPTest,0
+3,8,DoS attacks-Hulk,10,DoS attacks-Slowloris,0
+3,8,DoS attacks-Hulk,11,FTP-BruteForce,0
+3,8,DoS attacks-Hulk,12,Infilteration,0
+3,8,DoS attacks-Hulk,13,SQL Injection,0
+3,8,DoS attacks-Hulk,14,SSH-Bruteforce,0
+3,9,DoS attacks-SlowHTTPTest,0,Benign,0
+3,9,DoS attacks-SlowHTTPTest,1,Bot,0
+3,9,DoS attacks-SlowHTTPTest,2,Brute Force -Web,0
+3,9,DoS attacks-SlowHTTPTest,3,Brute Force -XSS,0
+3,9,DoS attacks-SlowHTTPTest,4,DDOS attack-HOIC,0
+3,9,DoS attacks-SlowHTTPTest,5,DDOS attack-LOIC-UDP,0
+3,9,DoS attacks-SlowHTTPTest,6,DDoS attacks-LOIC-HTTP,0
+3,9,DoS attacks-SlowHTTPTest,7,DoS attacks-GoldenEye,0
+3,9,DoS attacks-SlowHTTPTest,8,DoS attacks-Hulk,0
+3,9,DoS attacks-SlowHTTPTest,9,DoS attacks-SlowHTTPTest,4681
+3,9,DoS attacks-SlowHTTPTest,10,DoS attacks-Slowloris,0
+3,9,DoS attacks-SlowHTTPTest,11,FTP-BruteForce,5786
+3,9,DoS attacks-SlowHTTPTest,12,Infilteration,0
+3,9,DoS attacks-SlowHTTPTest,13,SQL Injection,0
+3,9,DoS attacks-SlowHTTPTest,14,SSH-Bruteforce,0
+3,10,DoS attacks-Slowloris,0,Benign,134
+3,10,DoS attacks-Slowloris,1,Bot,0
+3,10,DoS attacks-Slowloris,2,Brute Force -Web,0
+3,10,DoS attacks-Slowloris,3,Brute Force -XSS,0
+3,10,DoS attacks-Slowloris,4,DDOS attack-HOIC,0
+3,10,DoS attacks-Slowloris,5,DDOS attack-LOIC-UDP,0
+3,10,DoS attacks-Slowloris,6,DDoS attacks-LOIC-HTTP,0
+3,10,DoS attacks-Slowloris,7,DoS attacks-GoldenEye,0
+3,10,DoS attacks-Slowloris,8,DoS attacks-Hulk,5
+3,10,DoS attacks-Slowloris,9,DoS attacks-SlowHTTPTest,0
+3,10,DoS attacks-Slowloris,10,DoS attacks-Slowloris,449
+3,10,DoS attacks-Slowloris,11,FTP-BruteForce,0
+3,10,DoS attacks-Slowloris,12,Infilteration,0
+3,10,DoS attacks-Slowloris,13,SQL Injection,0
+3,10,DoS attacks-Slowloris,14,SSH-Bruteforce,0
+3,11,FTP-BruteForce,0,Benign,0
+3,11,FTP-BruteForce,1,Bot,0
+3,11,FTP-BruteForce,2,Brute Force -Web,0
+3,11,FTP-BruteForce,3,Brute Force -XSS,0
+3,11,FTP-BruteForce,4,DDOS attack-HOIC,0
+3,11,FTP-BruteForce,5,DDOS attack-LOIC-UDP,0
+3,11,FTP-BruteForce,6,DDoS attacks-LOIC-HTTP,0
+3,11,FTP-BruteForce,7,DoS attacks-GoldenEye,0
+3,11,FTP-BruteForce,8,DoS attacks-Hulk,0
+3,11,FTP-BruteForce,9,DoS attacks-SlowHTTPTest,1390
+3,11,FTP-BruteForce,10,DoS attacks-Slowloris,0
+3,11,FTP-BruteForce,11,FTP-BruteForce,10772
+3,11,FTP-BruteForce,12,Infilteration,0
+3,11,FTP-BruteForce,13,SQL Injection,0
+3,11,FTP-BruteForce,14,SSH-Bruteforce,0
+3,12,Infilteration,0,Benign,8677
+3,12,Infilteration,1,Bot,0
+3,12,Infilteration,2,Brute Force -Web,0
+3,12,Infilteration,3,Brute Force -XSS,0
+3,12,Infilteration,4,DDOS attack-HOIC,0
+3,12,Infilteration,5,DDOS attack-LOIC-UDP,0
+3,12,Infilteration,6,DDoS attacks-LOIC-HTTP,19
+3,12,Infilteration,7,DoS attacks-GoldenEye,0
+3,12,Infilteration,8,DoS attacks-Hulk,8
+3,12,Infilteration,9,DoS attacks-SlowHTTPTest,0
+3,12,Infilteration,10,DoS attacks-Slowloris,0
+3,12,Infilteration,11,FTP-BruteForce,5
+3,12,Infilteration,12,Infilteration,382
+3,12,Infilteration,13,SQL Injection,0
+3,12,Infilteration,14,SSH-Bruteforce,3
+3,13,SQL Injection,0,Benign,5
+3,13,SQL Injection,1,Bot,0
+3,13,SQL Injection,2,Brute Force -Web,0
+3,13,SQL Injection,3,Brute Force -XSS,0
+3,13,SQL Injection,4,DDOS attack-HOIC,0
+3,13,SQL Injection,5,DDOS attack-LOIC-UDP,0
+3,13,SQL Injection,6,DDoS attacks-LOIC-HTTP,0
+3,13,SQL Injection,7,DoS attacks-GoldenEye,0
+3,13,SQL Injection,8,DoS attacks-Hulk,0
+3,13,SQL Injection,9,DoS attacks-SlowHTTPTest,0
+3,13,SQL Injection,10,DoS attacks-Slowloris,0
+3,13,SQL Injection,11,FTP-BruteForce,0
+3,13,SQL Injection,12,Infilteration,0
+3,13,SQL Injection,13,SQL Injection,0
+3,13,SQL Injection,14,SSH-Bruteforce,0
+3,14,SSH-Bruteforce,0,Benign,0
+3,14,SSH-Bruteforce,1,Bot,0
+3,14,SSH-Bruteforce,2,Brute Force -Web,0
+3,14,SSH-Bruteforce,3,Brute Force -XSS,0
+3,14,SSH-Bruteforce,4,DDOS attack-HOIC,0
+3,14,SSH-Bruteforce,5,DDOS attack-LOIC-UDP,0
+3,14,SSH-Bruteforce,6,DDoS attacks-LOIC-HTTP,0
+3,14,SSH-Bruteforce,7,DoS attacks-GoldenEye,0
+3,14,SSH-Bruteforce,8,DoS attacks-Hulk,1
+3,14,SSH-Bruteforce,9,DoS attacks-SlowHTTPTest,0
+3,14,SSH-Bruteforce,10,DoS attacks-Slowloris,0
+3,14,SSH-Bruteforce,11,FTP-BruteForce,1
+3,14,SSH-Bruteforce,12,Infilteration,0
+3,14,SSH-Bruteforce,13,SQL Injection,0
+3,14,SSH-Bruteforce,14,SSH-Bruteforce,9786
+4,0,Benign,0,Benign,485138
+4,0,Benign,1,Bot,97
+4,0,Benign,2,Brute Force -Web,0
+4,0,Benign,3,Brute Force -XSS,0
+4,0,Benign,4,DDOS attack-HOIC,17
+4,0,Benign,5,DDOS attack-LOIC-UDP,0
+4,0,Benign,6,DDoS attacks-LOIC-HTTP,409
+4,0,Benign,7,DoS attacks-GoldenEye,48
+4,0,Benign,8,DoS attacks-Hulk,20
+4,0,Benign,9,DoS attacks-SlowHTTPTest,6
+4,0,Benign,10,DoS attacks-Slowloris,24
+4,0,Benign,11,FTP-BruteForce,1
+4,0,Benign,12,Infilteration,350
+4,0,Benign,13,SQL Injection,0
+4,0,Benign,14,SSH-Bruteforce,53
+4,1,Bot,0,Benign,57
+4,1,Bot,1,Bot,15936
+4,1,Bot,2,Brute Force -Web,0
+4,1,Bot,3,Brute Force -XSS,0
+4,1,Bot,4,DDOS attack-HOIC,0
+4,1,Bot,5,DDOS attack-LOIC-UDP,0
+4,1,Bot,6,DDoS attacks-LOIC-HTTP,0
+4,1,Bot,7,DoS attacks-GoldenEye,0
+4,1,Bot,8,DoS attacks-Hulk,0
+4,1,Bot,9,DoS attacks-SlowHTTPTest,0
+4,1,Bot,10,DoS attacks-Slowloris,0
+4,1,Bot,11,FTP-BruteForce,0
+4,1,Bot,12,Infilteration,0
+4,1,Bot,13,SQL Injection,0
+4,1,Bot,14,SSH-Bruteforce,0
+4,2,Brute Force -Web,0,Benign,37
+4,2,Brute Force -Web,1,Bot,0
+4,2,Brute Force -Web,2,Brute Force -Web,0
+4,2,Brute Force -Web,3,Brute Force -XSS,0
+4,2,Brute Force -Web,4,DDOS attack-HOIC,0
+4,2,Brute Force -Web,5,DDOS attack-LOIC-UDP,0
+4,2,Brute Force -Web,6,DDoS attacks-LOIC-HTTP,2
+4,2,Brute Force -Web,7,DoS attacks-GoldenEye,0
+4,2,Brute Force -Web,8,DoS attacks-Hulk,0
+4,2,Brute Force -Web,9,DoS attacks-SlowHTTPTest,0
+4,2,Brute Force -Web,10,DoS attacks-Slowloris,0
+4,2,Brute Force -Web,11,FTP-BruteForce,0
+4,2,Brute Force -Web,12,Infilteration,0
+4,2,Brute Force -Web,13,SQL Injection,0
+4,2,Brute Force -Web,14,SSH-Bruteforce,0
+4,3,Brute Force -XSS,0,Benign,5
+4,3,Brute Force -XSS,1,Bot,0
+4,3,Brute Force -XSS,2,Brute Force -Web,0
+4,3,Brute Force -XSS,3,Brute Force -XSS,0
+4,3,Brute Force -XSS,4,DDOS attack-HOIC,0
+4,3,Brute Force -XSS,5,DDOS attack-LOIC-UDP,0
+4,3,Brute Force -XSS,6,DDoS attacks-LOIC-HTTP,0
+4,3,Brute Force -XSS,7,DoS attacks-GoldenEye,0
+4,3,Brute Force -XSS,8,DoS attacks-Hulk,0
+4,3,Brute Force -XSS,9,DoS attacks-SlowHTTPTest,0
+4,3,Brute Force -XSS,10,DoS attacks-Slowloris,0
+4,3,Brute Force -XSS,11,FTP-BruteForce,0
+4,3,Brute Force -XSS,12,Infilteration,0
+4,3,Brute Force -XSS,13,SQL Injection,0
+4,3,Brute Force -XSS,14,SSH-Bruteforce,0
+4,4,DDOS attack-HOIC,0,Benign,6
+4,4,DDOS attack-HOIC,1,Bot,0
+4,4,DDOS attack-HOIC,2,Brute Force -Web,0
+4,4,DDOS attack-HOIC,3,Brute Force -XSS,0
+4,4,DDOS attack-HOIC,4,DDOS attack-HOIC,41604
+4,4,DDOS attack-HOIC,5,DDOS attack-LOIC-UDP,0
+4,4,DDOS attack-HOIC,6,DDoS attacks-LOIC-HTTP,0
+4,4,DDOS attack-HOIC,7,DoS attacks-GoldenEye,0
+4,4,DDOS attack-HOIC,8,DoS attacks-Hulk,0
+4,4,DDOS attack-HOIC,9,DoS attacks-SlowHTTPTest,0
+4,4,DDOS attack-HOIC,10,DoS attacks-Slowloris,0
+4,4,DDOS attack-HOIC,11,FTP-BruteForce,0
+4,4,DDOS attack-HOIC,12,Infilteration,0
+4,4,DDOS attack-HOIC,13,SQL Injection,0
+4,4,DDOS attack-HOIC,14,SSH-Bruteforce,0
+4,5,DDOS attack-LOIC-UDP,0,Benign,5
+4,5,DDOS attack-LOIC-UDP,1,Bot,0
+4,5,DDOS attack-LOIC-UDP,2,Brute Force -Web,0
+4,5,DDOS attack-LOIC-UDP,3,Brute Force -XSS,0
+4,5,DDOS attack-LOIC-UDP,4,DDOS attack-HOIC,0
+4,5,DDOS attack-LOIC-UDP,5,DDOS attack-LOIC-UDP,0
+4,5,DDOS attack-LOIC-UDP,6,DDoS attacks-LOIC-HTTP,124
+4,5,DDOS attack-LOIC-UDP,7,DoS attacks-GoldenEye,0
+4,5,DDOS attack-LOIC-UDP,8,DoS attacks-Hulk,0
+4,5,DDOS attack-LOIC-UDP,9,DoS attacks-SlowHTTPTest,0
+4,5,DDOS attack-LOIC-UDP,10,DoS attacks-Slowloris,0
+4,5,DDOS attack-LOIC-UDP,11,FTP-BruteForce,0
+4,5,DDOS attack-LOIC-UDP,12,Infilteration,0
+4,5,DDOS attack-LOIC-UDP,13,SQL Injection,0
+4,5,DDOS attack-LOIC-UDP,14,SSH-Bruteforce,0
+4,6,DDoS attacks-LOIC-HTTP,0,Benign,73
+4,6,DDoS attacks-LOIC-HTTP,1,Bot,0
+4,6,DDoS attacks-LOIC-HTTP,2,Brute Force -Web,0
+4,6,DDoS attacks-LOIC-HTTP,3,Brute Force -XSS,0
+4,6,DDoS attacks-LOIC-HTTP,4,DDOS attack-HOIC,0
+4,6,DDoS attacks-LOIC-HTTP,5,DDOS attack-LOIC-UDP,0
+4,6,DDoS attacks-LOIC-HTTP,6,DDoS attacks-LOIC-HTTP,28041
+4,6,DDoS attacks-LOIC-HTTP,7,DoS attacks-GoldenEye,0
+4,6,DDoS attacks-LOIC-HTTP,8,DoS attacks-Hulk,0
+4,6,DDoS attacks-LOIC-HTTP,9,DoS attacks-SlowHTTPTest,0
+4,6,DDoS attacks-LOIC-HTTP,10,DoS attacks-Slowloris,0
+4,6,DDoS attacks-LOIC-HTTP,11,FTP-BruteForce,0
+4,6,DDoS attacks-LOIC-HTTP,12,Infilteration,0
+4,6,DDoS attacks-LOIC-HTTP,13,SQL Injection,0
+4,6,DDoS attacks-LOIC-HTTP,14,SSH-Bruteforce,0
+4,7,DoS attacks-GoldenEye,0,Benign,1
+4,7,DoS attacks-GoldenEye,1,Bot,0
+4,7,DoS attacks-GoldenEye,2,Brute Force -Web,0
+4,7,DoS attacks-GoldenEye,3,Brute Force -XSS,0
+4,7,DoS attacks-GoldenEye,4,DDOS attack-HOIC,0
+4,7,DoS attacks-GoldenEye,5,DDOS attack-LOIC-UDP,0
+4,7,DoS attacks-GoldenEye,6,DDoS attacks-LOIC-HTTP,0
+4,7,DoS attacks-GoldenEye,7,DoS attacks-GoldenEye,2938
+4,7,DoS attacks-GoldenEye,8,DoS attacks-Hulk,582
+4,7,DoS attacks-GoldenEye,9,DoS attacks-SlowHTTPTest,0
+4,7,DoS attacks-GoldenEye,10,DoS attacks-Slowloris,4
+4,7,DoS attacks-GoldenEye,11,FTP-BruteForce,0
+4,7,DoS attacks-GoldenEye,12,Infilteration,0
+4,7,DoS attacks-GoldenEye,13,SQL Injection,0
+4,7,DoS attacks-GoldenEye,14,SSH-Bruteforce,0
+4,8,DoS attacks-Hulk,0,Benign,5
+4,8,DoS attacks-Hulk,1,Bot,0
+4,8,DoS attacks-Hulk,2,Brute Force -Web,0
+4,8,DoS attacks-Hulk,3,Brute Force -XSS,0
+4,8,DoS attacks-Hulk,4,DDOS attack-HOIC,0
+4,8,DoS attacks-Hulk,5,DDOS attack-LOIC-UDP,0
+4,8,DoS attacks-Hulk,6,DDoS attacks-LOIC-HTTP,0
+4,8,DoS attacks-Hulk,7,DoS attacks-GoldenEye,5
+4,8,DoS attacks-Hulk,8,DoS attacks-Hulk,31156
+4,8,DoS attacks-Hulk,9,DoS attacks-SlowHTTPTest,0
+4,8,DoS attacks-Hulk,10,DoS attacks-Slowloris,0
+4,8,DoS attacks-Hulk,11,FTP-BruteForce,0
+4,8,DoS attacks-Hulk,12,Infilteration,0
+4,8,DoS attacks-Hulk,13,SQL Injection,0
+4,8,DoS attacks-Hulk,14,SSH-Bruteforce,0
+4,9,DoS attacks-SlowHTTPTest,0,Benign,0
+4,9,DoS attacks-SlowHTTPTest,1,Bot,0
+4,9,DoS attacks-SlowHTTPTest,2,Brute Force -Web,0
+4,9,DoS attacks-SlowHTTPTest,3,Brute Force -XSS,0
+4,9,DoS attacks-SlowHTTPTest,4,DDOS attack-HOIC,0
+4,9,DoS attacks-SlowHTTPTest,5,DDOS attack-LOIC-UDP,0
+4,9,DoS attacks-SlowHTTPTest,6,DDoS attacks-LOIC-HTTP,0
+4,9,DoS attacks-SlowHTTPTest,7,DoS attacks-GoldenEye,0
+4,9,DoS attacks-SlowHTTPTest,8,DoS attacks-Hulk,0
+4,9,DoS attacks-SlowHTTPTest,9,DoS attacks-SlowHTTPTest,5993
+4,9,DoS attacks-SlowHTTPTest,10,DoS attacks-Slowloris,0
+4,9,DoS attacks-SlowHTTPTest,11,FTP-BruteForce,384
+4,9,DoS attacks-SlowHTTPTest,12,Infilteration,0
+4,9,DoS attacks-SlowHTTPTest,13,SQL Injection,0
+4,9,DoS attacks-SlowHTTPTest,14,SSH-Bruteforce,0
+4,10,DoS attacks-Slowloris,0,Benign,213
+4,10,DoS attacks-Slowloris,1,Bot,0
+4,10,DoS attacks-Slowloris,2,Brute Force -Web,0
+4,10,DoS attacks-Slowloris,3,Brute Force -XSS,0
+4,10,DoS attacks-Slowloris,4,DDOS attack-HOIC,0
+4,10,DoS attacks-Slowloris,5,DDOS attack-LOIC-UDP,0
+4,10,DoS attacks-Slowloris,6,DDoS attacks-LOIC-HTTP,0
+4,10,DoS attacks-Slowloris,7,DoS attacks-GoldenEye,0
+4,10,DoS attacks-Slowloris,8,DoS attacks-Hulk,3
+4,10,DoS attacks-Slowloris,9,DoS attacks-SlowHTTPTest,0
+4,10,DoS attacks-Slowloris,10,DoS attacks-Slowloris,729
+4,10,DoS attacks-Slowloris,11,FTP-BruteForce,0
+4,10,DoS attacks-Slowloris,12,Infilteration,0
+4,10,DoS attacks-Slowloris,13,SQL Injection,0
+4,10,DoS attacks-Slowloris,14,SSH-Bruteforce,0
+4,11,FTP-BruteForce,0,Benign,0
+4,11,FTP-BruteForce,1,Bot,0
+4,11,FTP-BruteForce,2,Brute Force -Web,0
+4,11,FTP-BruteForce,3,Brute Force -XSS,0
+4,11,FTP-BruteForce,4,DDOS attack-HOIC,0
+4,11,FTP-BruteForce,5,DDOS attack-LOIC-UDP,0
+4,11,FTP-BruteForce,6,DDoS attacks-LOIC-HTTP,0
+4,11,FTP-BruteForce,7,DoS attacks-GoldenEye,0
+4,11,FTP-BruteForce,8,DoS attacks-Hulk,0
+4,11,FTP-BruteForce,9,DoS attacks-SlowHTTPTest,8168
+4,11,FTP-BruteForce,10,DoS attacks-Slowloris,0
+4,11,FTP-BruteForce,11,FTP-BruteForce,4378
+4,11,FTP-BruteForce,12,Infilteration,0
+4,11,FTP-BruteForce,13,SQL Injection,0
+4,11,FTP-BruteForce,14,SSH-Bruteforce,0
+4,12,Infilteration,0,Benign,7960
+4,12,Infilteration,1,Bot,1
+4,12,Infilteration,2,Brute Force -Web,0
+4,12,Infilteration,3,Brute Force -XSS,0
+4,12,Infilteration,4,DDOS attack-HOIC,1
+4,12,Infilteration,5,DDOS attack-LOIC-UDP,0
+4,12,Infilteration,6,DDoS attacks-LOIC-HTTP,18
+4,12,Infilteration,7,DoS attacks-GoldenEye,0
+4,12,Infilteration,8,DoS attacks-Hulk,7
+4,12,Infilteration,9,DoS attacks-SlowHTTPTest,1
+4,12,Infilteration,10,DoS attacks-Slowloris,0
+4,12,Infilteration,11,FTP-BruteForce,2
+4,12,Infilteration,12,Infilteration,365
+4,12,Infilteration,13,SQL Injection,0
+4,12,Infilteration,14,SSH-Bruteforce,3
+4,13,SQL Injection,0,Benign,8
+4,13,SQL Injection,1,Bot,0
+4,13,SQL Injection,2,Brute Force -Web,0
+4,13,SQL Injection,3,Brute Force -XSS,0
+4,13,SQL Injection,4,DDOS attack-HOIC,0
+4,13,SQL Injection,5,DDOS attack-LOIC-UDP,0
+4,13,SQL Injection,6,DDoS attacks-LOIC-HTTP,0
+4,13,SQL Injection,7,DoS attacks-GoldenEye,0
+4,13,SQL Injection,8,DoS attacks-Hulk,0
+4,13,SQL Injection,9,DoS attacks-SlowHTTPTest,0
+4,13,SQL Injection,10,DoS attacks-Slowloris,0
+4,13,SQL Injection,11,FTP-BruteForce,0
+4,13,SQL Injection,12,Infilteration,0
+4,13,SQL Injection,13,SQL Injection,0
+4,13,SQL Injection,14,SSH-Bruteforce,0
+4,14,SSH-Bruteforce,0,Benign,0
+4,14,SSH-Bruteforce,1,Bot,0
+4,14,SSH-Bruteforce,2,Brute Force -Web,0
+4,14,SSH-Bruteforce,3,Brute Force -XSS,0
+4,14,SSH-Bruteforce,4,DDOS attack-HOIC,0
+4,14,SSH-Bruteforce,5,DDOS attack-LOIC-UDP,0
+4,14,SSH-Bruteforce,6,DDoS attacks-LOIC-HTTP,0
+4,14,SSH-Bruteforce,7,DoS attacks-GoldenEye,0
+4,14,SSH-Bruteforce,8,DoS attacks-Hulk,0
+4,14,SSH-Bruteforce,9,DoS attacks-SlowHTTPTest,1
+4,14,SSH-Bruteforce,10,DoS attacks-Slowloris,0
+4,14,SSH-Bruteforce,11,FTP-BruteForce,1
+4,14,SSH-Bruteforce,12,Infilteration,0
+4,14,SSH-Bruteforce,13,SQL Injection,0
+4,14,SSH-Bruteforce,14,SSH-Bruteforce,9820
+5,0,Benign,0,Benign,1108563
+5,0,Benign,1,Bot,254
+5,0,Benign,2,Brute Force -Web,0
+5,0,Benign,3,Brute Force -XSS,0
+5,0,Benign,4,DDOS attack-HOIC,28
+5,0,Benign,5,DDOS attack-LOIC-UDP,0
+5,0,Benign,6,DDoS attacks-LOIC-HTTP,1118
+5,0,Benign,7,DoS attacks-GoldenEye,36
+5,0,Benign,8,DoS attacks-Hulk,46
+5,0,Benign,9,DoS attacks-SlowHTTPTest,13
+5,0,Benign,10,DoS attacks-Slowloris,222
+5,0,Benign,11,FTP-BruteForce,10
+5,0,Benign,12,Infilteration,1954
+5,0,Benign,13,SQL Injection,0
+5,0,Benign,14,SSH-Bruteforce,119
+5,1,Bot,0,Benign,32
+5,1,Bot,1,Bot,20283
+5,1,Bot,2,Brute Force -Web,0
+5,1,Bot,3,Brute Force -XSS,0
+5,1,Bot,4,DDOS attack-HOIC,0
+5,1,Bot,5,DDOS attack-LOIC-UDP,0
+5,1,Bot,6,DDoS attacks-LOIC-HTTP,0
+5,1,Bot,7,DoS attacks-GoldenEye,0
+5,1,Bot,8,DoS attacks-Hulk,0
+5,1,Bot,9,DoS attacks-SlowHTTPTest,0
+5,1,Bot,10,DoS attacks-Slowloris,0
+5,1,Bot,11,FTP-BruteForce,0
+5,1,Bot,12,Infilteration,0
+5,1,Bot,13,SQL Injection,0
+5,1,Bot,14,SSH-Bruteforce,0
+5,2,Brute Force -Web,0,Benign,27
+5,2,Brute Force -Web,1,Bot,0
+5,2,Brute Force -Web,2,Brute Force -Web,0
+5,2,Brute Force -Web,3,Brute Force -XSS,0
+5,2,Brute Force -Web,4,DDOS attack-HOIC,0
+5,2,Brute Force -Web,5,DDOS attack-LOIC-UDP,0
+5,2,Brute Force -Web,6,DDoS attacks-LOIC-HTTP,4
+5,2,Brute Force -Web,7,DoS attacks-GoldenEye,0
+5,2,Brute Force -Web,8,DoS attacks-Hulk,0
+5,2,Brute Force -Web,9,DoS attacks-SlowHTTPTest,0
+5,2,Brute Force -Web,10,DoS attacks-Slowloris,0
+5,2,Brute Force -Web,11,FTP-BruteForce,0
+5,2,Brute Force -Web,12,Infilteration,0
+5,2,Brute Force -Web,13,SQL Injection,0
+5,2,Brute Force -Web,14,SSH-Bruteforce,0
+5,3,Brute Force -XSS,0,Benign,8
+5,3,Brute Force -XSS,1,Bot,0
+5,3,Brute Force -XSS,2,Brute Force -Web,0
+5,3,Brute Force -XSS,3,Brute Force -XSS,0
+5,3,Brute Force -XSS,4,DDOS attack-HOIC,0
+5,3,Brute Force -XSS,5,DDOS attack-LOIC-UDP,0
+5,3,Brute Force -XSS,6,DDoS attacks-LOIC-HTTP,2
+5,3,Brute Force -XSS,7,DoS attacks-GoldenEye,0
+5,3,Brute Force -XSS,8,DoS attacks-Hulk,0
+5,3,Brute Force -XSS,9,DoS attacks-SlowHTTPTest,0
+5,3,Brute Force -XSS,10,DoS attacks-Slowloris,0
+5,3,Brute Force -XSS,11,FTP-BruteForce,0
+5,3,Brute Force -XSS,12,Infilteration,0
+5,3,Brute Force -XSS,13,SQL Injection,0
+5,3,Brute Force -XSS,14,SSH-Bruteforce,0
+5,4,DDOS attack-HOIC,0,Benign,4
+5,4,DDOS attack-HOIC,1,Bot,0
+5,4,DDOS attack-HOIC,2,Brute Force -Web,0
+5,4,DDOS attack-HOIC,3,Brute Force -XSS,0
+5,4,DDOS attack-HOIC,4,DDOS attack-HOIC,36899
+5,4,DDOS attack-HOIC,5,DDOS attack-LOIC-UDP,0
+5,4,DDOS attack-HOIC,6,DDoS attacks-LOIC-HTTP,0
+5,4,DDOS attack-HOIC,7,DoS attacks-GoldenEye,0
+5,4,DDOS attack-HOIC,8,DoS attacks-Hulk,0
+5,4,DDOS attack-HOIC,9,DoS attacks-SlowHTTPTest,0
+5,4,DDOS attack-HOIC,10,DoS attacks-Slowloris,0
+5,4,DDOS attack-HOIC,11,FTP-BruteForce,0
+5,4,DDOS attack-HOIC,12,Infilteration,0
+5,4,DDOS attack-HOIC,13,SQL Injection,0
+5,4,DDOS attack-HOIC,14,SSH-Bruteforce,0
+5,5,DDOS attack-LOIC-UDP,0,Benign,2
+5,5,DDOS attack-LOIC-UDP,1,Bot,0
+5,5,DDOS attack-LOIC-UDP,2,Brute Force -Web,0
+5,5,DDOS attack-LOIC-UDP,3,Brute Force -XSS,0
+5,5,DDOS attack-LOIC-UDP,4,DDOS attack-HOIC,0
+5,5,DDOS attack-LOIC-UDP,5,DDOS attack-LOIC-UDP,189
+5,5,DDOS attack-LOIC-UDP,6,DDoS attacks-LOIC-HTTP,4
+5,5,DDOS attack-LOIC-UDP,7,DoS attacks-GoldenEye,0
+5,5,DDOS attack-LOIC-UDP,8,DoS attacks-Hulk,0
+5,5,DDOS attack-LOIC-UDP,9,DoS attacks-SlowHTTPTest,0
+5,5,DDOS attack-LOIC-UDP,10,DoS attacks-Slowloris,0
+5,5,DDOS attack-LOIC-UDP,11,FTP-BruteForce,0
+5,5,DDOS attack-LOIC-UDP,12,Infilteration,0
+5,5,DDOS attack-LOIC-UDP,13,SQL Injection,0
+5,5,DDOS attack-LOIC-UDP,14,SSH-Bruteforce,0
+5,6,DDoS attacks-LOIC-HTTP,0,Benign,36
+5,6,DDoS attacks-LOIC-HTTP,1,Bot,0
+5,6,DDoS attacks-LOIC-HTTP,2,Brute Force -Web,0
+5,6,DDoS attacks-LOIC-HTTP,3,Brute Force -XSS,0
+5,6,DDoS attacks-LOIC-HTTP,4,DDOS attack-HOIC,0
+5,6,DDoS attacks-LOIC-HTTP,5,DDOS attack-LOIC-UDP,33
+5,6,DDoS attacks-LOIC-HTTP,6,DDoS attacks-LOIC-HTTP,34934
+5,6,DDoS attacks-LOIC-HTTP,7,DoS attacks-GoldenEye,0
+5,6,DDoS attacks-LOIC-HTTP,8,DoS attacks-Hulk,0
+5,6,DDoS attacks-LOIC-HTTP,9,DoS attacks-SlowHTTPTest,0
+5,6,DDoS attacks-LOIC-HTTP,10,DoS attacks-Slowloris,0
+5,6,DDoS attacks-LOIC-HTTP,11,FTP-BruteForce,0
+5,6,DDoS attacks-LOIC-HTTP,12,Infilteration,0
+5,6,DDoS attacks-LOIC-HTTP,13,SQL Injection,0
+5,6,DDoS attacks-LOIC-HTTP,14,SSH-Bruteforce,0
+5,7,DoS attacks-GoldenEye,0,Benign,0
+5,7,DoS attacks-GoldenEye,1,Bot,0
+5,7,DoS attacks-GoldenEye,2,Brute Force -Web,0
+5,7,DoS attacks-GoldenEye,3,Brute Force -XSS,0
+5,7,DoS attacks-GoldenEye,4,DDOS attack-HOIC,0
+5,7,DoS attacks-GoldenEye,5,DDOS attack-LOIC-UDP,0
+5,7,DoS attacks-GoldenEye,6,DDoS attacks-LOIC-HTTP,0
+5,7,DoS attacks-GoldenEye,7,DoS attacks-GoldenEye,2137
+5,7,DoS attacks-GoldenEye,8,DoS attacks-Hulk,446
+5,7,DoS attacks-GoldenEye,9,DoS attacks-SlowHTTPTest,0
+5,7,DoS attacks-GoldenEye,10,DoS attacks-Slowloris,5
+5,7,DoS attacks-GoldenEye,11,FTP-BruteForce,0
+5,7,DoS attacks-GoldenEye,12,Infilteration,0
+5,7,DoS attacks-GoldenEye,13,SQL Injection,0
+5,7,DoS attacks-GoldenEye,14,SSH-Bruteforce,0
+5,8,DoS attacks-Hulk,0,Benign,0
+5,8,DoS attacks-Hulk,1,Bot,0
+5,8,DoS attacks-Hulk,2,Brute Force -Web,0
+5,8,DoS attacks-Hulk,3,Brute Force -XSS,0
+5,8,DoS attacks-Hulk,4,DDOS attack-HOIC,0
+5,8,DoS attacks-Hulk,5,DDOS attack-LOIC-UDP,0
+5,8,DoS attacks-Hulk,6,DDoS attacks-LOIC-HTTP,0
+5,8,DoS attacks-Hulk,7,DoS attacks-GoldenEye,3
+5,8,DoS attacks-Hulk,8,DoS attacks-Hulk,19319
+5,8,DoS attacks-Hulk,9,DoS attacks-SlowHTTPTest,0
+5,8,DoS attacks-Hulk,10,DoS attacks-Slowloris,0
+5,8,DoS attacks-Hulk,11,FTP-BruteForce,0
+5,8,DoS attacks-Hulk,12,Infilteration,0
+5,8,DoS attacks-Hulk,13,SQL Injection,0
+5,8,DoS attacks-Hulk,14,SSH-Bruteforce,0
+5,9,DoS attacks-SlowHTTPTest,0,Benign,0
+5,9,DoS attacks-SlowHTTPTest,1,Bot,0
+5,9,DoS attacks-SlowHTTPTest,2,Brute Force -Web,0
+5,9,DoS attacks-SlowHTTPTest,3,Brute Force -XSS,0
+5,9,DoS attacks-SlowHTTPTest,4,DDOS attack-HOIC,0
+5,9,DoS attacks-SlowHTTPTest,5,DDOS attack-LOIC-UDP,0
+5,9,DoS attacks-SlowHTTPTest,6,DDoS attacks-LOIC-HTTP,0
+5,9,DoS attacks-SlowHTTPTest,7,DoS attacks-GoldenEye,0
+5,9,DoS attacks-SlowHTTPTest,8,DoS attacks-Hulk,0
+5,9,DoS attacks-SlowHTTPTest,9,DoS attacks-SlowHTTPTest,3744
+5,9,DoS attacks-SlowHTTPTest,10,DoS attacks-Slowloris,0
+5,9,DoS attacks-SlowHTTPTest,11,FTP-BruteForce,4559
+5,9,DoS attacks-SlowHTTPTest,12,Infilteration,0
+5,9,DoS attacks-SlowHTTPTest,13,SQL Injection,0
+5,9,DoS attacks-SlowHTTPTest,14,SSH-Bruteforce,0
+5,10,DoS attacks-Slowloris,0,Benign,2
+5,10,DoS attacks-Slowloris,1,Bot,0
+5,10,DoS attacks-Slowloris,2,Brute Force -Web,0
+5,10,DoS attacks-Slowloris,3,Brute Force -XSS,0
+5,10,DoS attacks-Slowloris,4,DDOS attack-HOIC,0
+5,10,DoS attacks-Slowloris,5,DDOS attack-LOIC-UDP,0
+5,10,DoS attacks-Slowloris,6,DDoS attacks-LOIC-HTTP,0
+5,10,DoS attacks-Slowloris,7,DoS attacks-GoldenEye,0
+5,10,DoS attacks-Slowloris,8,DoS attacks-Hulk,0
+5,10,DoS attacks-Slowloris,9,DoS attacks-SlowHTTPTest,0
+5,10,DoS attacks-Slowloris,10,DoS attacks-Slowloris,209
+5,10,DoS attacks-Slowloris,11,FTP-BruteForce,0
+5,10,DoS attacks-Slowloris,12,Infilteration,0
+5,10,DoS attacks-Slowloris,13,SQL Injection,0
+5,10,DoS attacks-Slowloris,14,SSH-Bruteforce,0
+5,11,FTP-BruteForce,0,Benign,0
+5,11,FTP-BruteForce,1,Bot,0
+5,11,FTP-BruteForce,2,Brute Force -Web,0
+5,11,FTP-BruteForce,3,Brute Force -XSS,0
+5,11,FTP-BruteForce,4,DDOS attack-HOIC,0
+5,11,FTP-BruteForce,5,DDOS attack-LOIC-UDP,0
+5,11,FTP-BruteForce,6,DDoS attacks-LOIC-HTTP,0
+5,11,FTP-BruteForce,7,DoS attacks-GoldenEye,0
+5,11,FTP-BruteForce,8,DoS attacks-Hulk,0
+5,11,FTP-BruteForce,9,DoS attacks-SlowHTTPTest,1696
+5,11,FTP-BruteForce,10,DoS attacks-Slowloris,0
+5,11,FTP-BruteForce,11,FTP-BruteForce,12990
+5,11,FTP-BruteForce,12,Infilteration,0
+5,11,FTP-BruteForce,13,SQL Injection,0
+5,11,FTP-BruteForce,14,SSH-Bruteforce,0
+5,12,Infilteration,0,Benign,7491
+5,12,Infilteration,1,Bot,1
+5,12,Infilteration,2,Brute Force -Web,0
+5,12,Infilteration,3,Brute Force -XSS,0
+5,12,Infilteration,4,DDOS attack-HOIC,1
+5,12,Infilteration,5,DDOS attack-LOIC-UDP,0
+5,12,Infilteration,6,DDoS attacks-LOIC-HTTP,15
+5,12,Infilteration,7,DoS attacks-GoldenEye,0
+5,12,Infilteration,8,DoS attacks-Hulk,4
+5,12,Infilteration,9,DoS attacks-SlowHTTPTest,2
+5,12,Infilteration,10,DoS attacks-Slowloris,2
+5,12,Infilteration,11,FTP-BruteForce,3
+5,12,Infilteration,12,Infilteration,939
+5,12,Infilteration,13,SQL Injection,0
+5,12,Infilteration,14,SSH-Bruteforce,3
+5,13,SQL Injection,0,Benign,9
+5,13,SQL Injection,1,Bot,0
+5,13,SQL Injection,2,Brute Force -Web,0
+5,13,SQL Injection,3,Brute Force -XSS,0
+5,13,SQL Injection,4,DDOS attack-HOIC,0
+5,13,SQL Injection,5,DDOS attack-LOIC-UDP,0
+5,13,SQL Injection,6,DDoS attacks-LOIC-HTTP,0
+5,13,SQL Injection,7,DoS attacks-GoldenEye,0
+5,13,SQL Injection,8,DoS attacks-Hulk,0
+5,13,SQL Injection,9,DoS attacks-SlowHTTPTest,0
+5,13,SQL Injection,10,DoS attacks-Slowloris,0
+5,13,SQL Injection,11,FTP-BruteForce,0
+5,13,SQL Injection,12,Infilteration,0
+5,13,SQL Injection,13,SQL Injection,0
+5,13,SQL Injection,14,SSH-Bruteforce,0
+5,14,SSH-Bruteforce,0,Benign,1
+5,14,SSH-Bruteforce,1,Bot,0
+5,14,SSH-Bruteforce,2,Brute Force -Web,0
+5,14,SSH-Bruteforce,3,Brute Force -XSS,0
+5,14,SSH-Bruteforce,4,DDOS attack-HOIC,0
+5,14,SSH-Bruteforce,5,DDOS attack-LOIC-UDP,0
+5,14,SSH-Bruteforce,6,DDoS attacks-LOIC-HTTP,0
+5,14,SSH-Bruteforce,7,DoS attacks-GoldenEye,0
+5,14,SSH-Bruteforce,8,DoS attacks-Hulk,1
+5,14,SSH-Bruteforce,9,DoS attacks-SlowHTTPTest,0
+5,14,SSH-Bruteforce,10,DoS attacks-Slowloris,0
+5,14,SSH-Bruteforce,11,FTP-BruteForce,0
+5,14,SSH-Bruteforce,12,Infilteration,0
+5,14,SSH-Bruteforce,13,SQL Injection,0
+5,14,SSH-Bruteforce,14,SSH-Bruteforce,14166
+6,0,Benign,0,Benign,1161005
+6,0,Benign,1,Bot,222
+6,0,Benign,2,Brute Force -Web,0
+6,0,Benign,3,Brute Force -XSS,0
+6,0,Benign,4,DDOS attack-HOIC,34
+6,0,Benign,5,DDOS attack-LOIC-UDP,1
+6,0,Benign,6,DDoS attacks-LOIC-HTTP,1112
+6,0,Benign,7,DoS attacks-GoldenEye,35
+6,0,Benign,8,DoS attacks-Hulk,42
+6,0,Benign,9,DoS attacks-SlowHTTPTest,4
+6,0,Benign,10,DoS attacks-Slowloris,165
+6,0,Benign,11,FTP-BruteForce,10
+6,0,Benign,12,Infilteration,384
+6,0,Benign,13,SQL Injection,0
+6,0,Benign,14,SSH-Bruteforce,124
+6,1,Bot,0,Benign,21
+6,1,Bot,1,Bot,15641
+6,1,Bot,2,Brute Force -Web,0
+6,1,Bot,3,Brute Force -XSS,0
+6,1,Bot,4,DDOS attack-HOIC,0
+6,1,Bot,5,DDOS attack-LOIC-UDP,0
+6,1,Bot,6,DDoS attacks-LOIC-HTTP,0
+6,1,Bot,7,DoS attacks-GoldenEye,0
+6,1,Bot,8,DoS attacks-Hulk,0
+6,1,Bot,9,DoS attacks-SlowHTTPTest,0
+6,1,Bot,10,DoS attacks-Slowloris,0
+6,1,Bot,11,FTP-BruteForce,0
+6,1,Bot,12,Infilteration,0
+6,1,Bot,13,SQL Injection,0
+6,1,Bot,14,SSH-Bruteforce,0
+6,2,Brute Force -Web,0,Benign,52
+6,2,Brute Force -Web,1,Bot,0
+6,2,Brute Force -Web,2,Brute Force -Web,0
+6,2,Brute Force -Web,3,Brute Force -XSS,0
+6,2,Brute Force -Web,4,DDOS attack-HOIC,0
+6,2,Brute Force -Web,5,DDOS attack-LOIC-UDP,0
+6,2,Brute Force -Web,6,DDoS attacks-LOIC-HTTP,2
+6,2,Brute Force -Web,7,DoS attacks-GoldenEye,0
+6,2,Brute Force -Web,8,DoS attacks-Hulk,0
+6,2,Brute Force -Web,9,DoS attacks-SlowHTTPTest,0
+6,2,Brute Force -Web,10,DoS attacks-Slowloris,0
+6,2,Brute Force -Web,11,FTP-BruteForce,0
+6,2,Brute Force -Web,12,Infilteration,0
+6,2,Brute Force -Web,13,SQL Injection,0
+6,2,Brute Force -Web,14,SSH-Bruteforce,0
+6,3,Brute Force -XSS,0,Benign,12
+6,3,Brute Force -XSS,1,Bot,0
+6,3,Brute Force -XSS,2,Brute Force -Web,0
+6,3,Brute Force -XSS,3,Brute Force -XSS,0
+6,3,Brute Force -XSS,4,DDOS attack-HOIC,0
+6,3,Brute Force -XSS,5,DDOS attack-LOIC-UDP,0
+6,3,Brute Force -XSS,6,DDoS attacks-LOIC-HTTP,0
+6,3,Brute Force -XSS,7,DoS attacks-GoldenEye,0
+6,3,Brute Force -XSS,8,DoS attacks-Hulk,0
+6,3,Brute Force -XSS,9,DoS attacks-SlowHTTPTest,0
+6,3,Brute Force -XSS,10,DoS attacks-Slowloris,0
+6,3,Brute Force -XSS,11,FTP-BruteForce,0
+6,3,Brute Force -XSS,12,Infilteration,0
+6,3,Brute Force -XSS,13,SQL Injection,0
+6,3,Brute Force -XSS,14,SSH-Bruteforce,0
+6,4,DDOS attack-HOIC,0,Benign,6
+6,4,DDOS attack-HOIC,1,Bot,0
+6,4,DDOS attack-HOIC,2,Brute Force -Web,0
+6,4,DDOS attack-HOIC,3,Brute Force -XSS,0
+6,4,DDOS attack-HOIC,4,DDOS attack-HOIC,50951
+6,4,DDOS attack-HOIC,5,DDOS attack-LOIC-UDP,0
+6,4,DDOS attack-HOIC,6,DDoS attacks-LOIC-HTTP,0
+6,4,DDOS attack-HOIC,7,DoS attacks-GoldenEye,0
+6,4,DDOS attack-HOIC,8,DoS attacks-Hulk,0
+6,4,DDOS attack-HOIC,9,DoS attacks-SlowHTTPTest,0
+6,4,DDOS attack-HOIC,10,DoS attacks-Slowloris,0
+6,4,DDOS attack-HOIC,11,FTP-BruteForce,0
+6,4,DDOS attack-HOIC,12,Infilteration,0
+6,4,DDOS attack-HOIC,13,SQL Injection,0
+6,4,DDOS attack-HOIC,14,SSH-Bruteforce,0
+6,5,DDOS attack-LOIC-UDP,0,Benign,1
+6,5,DDOS attack-LOIC-UDP,1,Bot,0
+6,5,DDOS attack-LOIC-UDP,2,Brute Force -Web,0
+6,5,DDOS attack-LOIC-UDP,3,Brute Force -XSS,0
+6,5,DDOS attack-LOIC-UDP,4,DDOS attack-HOIC,0
+6,5,DDOS attack-LOIC-UDP,5,DDOS attack-LOIC-UDP,76
+6,5,DDOS attack-LOIC-UDP,6,DDoS attacks-LOIC-HTTP,1
+6,5,DDOS attack-LOIC-UDP,7,DoS attacks-GoldenEye,0
+6,5,DDOS attack-LOIC-UDP,8,DoS attacks-Hulk,0
+6,5,DDOS attack-LOIC-UDP,9,DoS attacks-SlowHTTPTest,0
+6,5,DDOS attack-LOIC-UDP,10,DoS attacks-Slowloris,0
+6,5,DDOS attack-LOIC-UDP,11,FTP-BruteForce,0
+6,5,DDOS attack-LOIC-UDP,12,Infilteration,0
+6,5,DDOS attack-LOIC-UDP,13,SQL Injection,0
+6,5,DDOS attack-LOIC-UDP,14,SSH-Bruteforce,0
+6,6,DDoS attacks-LOIC-HTTP,0,Benign,54
+6,6,DDoS attacks-LOIC-HTTP,1,Bot,0
+6,6,DDoS attacks-LOIC-HTTP,2,Brute Force -Web,0
+6,6,DDoS attacks-LOIC-HTTP,3,Brute Force -XSS,0
+6,6,DDoS attacks-LOIC-HTTP,4,DDOS attack-HOIC,0
+6,6,DDoS attacks-LOIC-HTTP,5,DDOS attack-LOIC-UDP,39
+6,6,DDoS attacks-LOIC-HTTP,6,DDoS attacks-LOIC-HTTP,31600
+6,6,DDoS attacks-LOIC-HTTP,7,DoS attacks-GoldenEye,0
+6,6,DDoS attacks-LOIC-HTTP,8,DoS attacks-Hulk,0
+6,6,DDoS attacks-LOIC-HTTP,9,DoS attacks-SlowHTTPTest,0
+6,6,DDoS attacks-LOIC-HTTP,10,DoS attacks-Slowloris,0
+6,6,DDoS attacks-LOIC-HTTP,11,FTP-BruteForce,0
+6,6,DDoS attacks-LOIC-HTTP,12,Infilteration,0
+6,6,DDoS attacks-LOIC-HTTP,13,SQL Injection,0
+6,6,DDoS attacks-LOIC-HTTP,14,SSH-Bruteforce,0
+6,7,DoS attacks-GoldenEye,0,Benign,0
+6,7,DoS attacks-GoldenEye,1,Bot,0
+6,7,DoS attacks-GoldenEye,2,Brute Force -Web,0
+6,7,DoS attacks-GoldenEye,3,Brute Force -XSS,0
+6,7,DoS attacks-GoldenEye,4,DDOS attack-HOIC,0
+6,7,DoS attacks-GoldenEye,5,DDOS attack-LOIC-UDP,0
+6,7,DoS attacks-GoldenEye,6,DDoS attacks-LOIC-HTTP,0
+6,7,DoS attacks-GoldenEye,7,DoS attacks-GoldenEye,1699
+6,7,DoS attacks-GoldenEye,8,DoS attacks-Hulk,366
+6,7,DoS attacks-GoldenEye,9,DoS attacks-SlowHTTPTest,0
+6,7,DoS attacks-GoldenEye,10,DoS attacks-Slowloris,3
+6,7,DoS attacks-GoldenEye,11,FTP-BruteForce,0
+6,7,DoS attacks-GoldenEye,12,Infilteration,0
+6,7,DoS attacks-GoldenEye,13,SQL Injection,0
+6,7,DoS attacks-GoldenEye,14,SSH-Bruteforce,0
+6,8,DoS attacks-Hulk,0,Benign,0
+6,8,DoS attacks-Hulk,1,Bot,0
+6,8,DoS attacks-Hulk,2,Brute Force -Web,0
+6,8,DoS attacks-Hulk,3,Brute Force -XSS,0
+6,8,DoS attacks-Hulk,4,DDOS attack-HOIC,0
+6,8,DoS attacks-Hulk,5,DDOS attack-LOIC-UDP,0
+6,8,DoS attacks-Hulk,6,DDoS attacks-LOIC-HTTP,0
+6,8,DoS attacks-Hulk,7,DoS attacks-GoldenEye,2
+6,8,DoS attacks-Hulk,8,DoS attacks-Hulk,20583
+6,8,DoS attacks-Hulk,9,DoS attacks-SlowHTTPTest,0
+6,8,DoS attacks-Hulk,10,DoS attacks-Slowloris,0
+6,8,DoS attacks-Hulk,11,FTP-BruteForce,0
+6,8,DoS attacks-Hulk,12,Infilteration,0
+6,8,DoS attacks-Hulk,13,SQL Injection,0
+6,8,DoS attacks-Hulk,14,SSH-Bruteforce,0
+6,9,DoS attacks-SlowHTTPTest,0,Benign,0
+6,9,DoS attacks-SlowHTTPTest,1,Bot,0
+6,9,DoS attacks-SlowHTTPTest,2,Brute Force -Web,0
+6,9,DoS attacks-SlowHTTPTest,3,Brute Force -XSS,0
+6,9,DoS attacks-SlowHTTPTest,4,DDOS attack-HOIC,0
+6,9,DoS attacks-SlowHTTPTest,5,DDOS attack-LOIC-UDP,0
+6,9,DoS attacks-SlowHTTPTest,6,DDoS attacks-LOIC-HTTP,0
+6,9,DoS attacks-SlowHTTPTest,7,DoS attacks-GoldenEye,0
+6,9,DoS attacks-SlowHTTPTest,8,DoS attacks-Hulk,0
+6,9,DoS attacks-SlowHTTPTest,9,DoS attacks-SlowHTTPTest,3341
+6,9,DoS attacks-SlowHTTPTest,10,DoS attacks-Slowloris,0
+6,9,DoS attacks-SlowHTTPTest,11,FTP-BruteForce,4274
+6,9,DoS attacks-SlowHTTPTest,12,Infilteration,0
+6,9,DoS attacks-SlowHTTPTest,13,SQL Injection,0
+6,9,DoS attacks-SlowHTTPTest,14,SSH-Bruteforce,0
+6,10,DoS attacks-Slowloris,0,Benign,17
+6,10,DoS attacks-Slowloris,1,Bot,0
+6,10,DoS attacks-Slowloris,2,Brute Force -Web,0
+6,10,DoS attacks-Slowloris,3,Brute Force -XSS,0
+6,10,DoS attacks-Slowloris,4,DDOS attack-HOIC,0
+6,10,DoS attacks-Slowloris,5,DDOS attack-LOIC-UDP,0
+6,10,DoS attacks-Slowloris,6,DDoS attacks-LOIC-HTTP,0
+6,10,DoS attacks-Slowloris,7,DoS attacks-GoldenEye,0
+6,10,DoS attacks-Slowloris,8,DoS attacks-Hulk,4
+6,10,DoS attacks-Slowloris,9,DoS attacks-SlowHTTPTest,0
+6,10,DoS attacks-Slowloris,10,DoS attacks-Slowloris,658
+6,10,DoS attacks-Slowloris,11,FTP-BruteForce,0
+6,10,DoS attacks-Slowloris,12,Infilteration,0
+6,10,DoS attacks-Slowloris,13,SQL Injection,0
+6,10,DoS attacks-Slowloris,14,SSH-Bruteforce,0
+6,11,FTP-BruteForce,0,Benign,0
+6,11,FTP-BruteForce,1,Bot,0
+6,11,FTP-BruteForce,2,Brute Force -Web,0
+6,11,FTP-BruteForce,3,Brute Force -XSS,0
+6,11,FTP-BruteForce,4,DDOS attack-HOIC,0
+6,11,FTP-BruteForce,5,DDOS attack-LOIC-UDP,0
+6,11,FTP-BruteForce,6,DDoS attacks-LOIC-HTTP,0
+6,11,FTP-BruteForce,7,DoS attacks-GoldenEye,0
+6,11,FTP-BruteForce,8,DoS attacks-Hulk,0
+6,11,FTP-BruteForce,9,DoS attacks-SlowHTTPTest,1748
+6,11,FTP-BruteForce,10,DoS attacks-Slowloris,0
+6,11,FTP-BruteForce,11,FTP-BruteForce,14542
+6,11,FTP-BruteForce,12,Infilteration,0
+6,11,FTP-BruteForce,13,SQL Injection,0
+6,11,FTP-BruteForce,14,SSH-Bruteforce,0
+6,12,Infilteration,0,Benign,6208
+6,12,Infilteration,1,Bot,0
+6,12,Infilteration,2,Brute Force -Web,0
+6,12,Infilteration,3,Brute Force -XSS,0
+6,12,Infilteration,4,DDOS attack-HOIC,0
+6,12,Infilteration,5,DDOS attack-LOIC-UDP,0
+6,12,Infilteration,6,DDoS attacks-LOIC-HTTP,11
+6,12,Infilteration,7,DoS attacks-GoldenEye,0
+6,12,Infilteration,8,DoS attacks-Hulk,6
+6,12,Infilteration,9,DoS attacks-SlowHTTPTest,1
+6,12,Infilteration,10,DoS attacks-Slowloris,1
+6,12,Infilteration,11,FTP-BruteForce,2
+6,12,Infilteration,12,Infilteration,150
+6,12,Infilteration,13,SQL Injection,0
+6,12,Infilteration,14,SSH-Bruteforce,2
+6,13,SQL Injection,0,Benign,5
+6,13,SQL Injection,1,Bot,0
+6,13,SQL Injection,2,Brute Force -Web,0
+6,13,SQL Injection,3,Brute Force -XSS,0
+6,13,SQL Injection,4,DDOS attack-HOIC,0
+6,13,SQL Injection,5,DDOS attack-LOIC-UDP,0
+6,13,SQL Injection,6,DDoS attacks-LOIC-HTTP,0
+6,13,SQL Injection,7,DoS attacks-GoldenEye,0
+6,13,SQL Injection,8,DoS attacks-Hulk,0
+6,13,SQL Injection,9,DoS attacks-SlowHTTPTest,0
+6,13,SQL Injection,10,DoS attacks-Slowloris,0
+6,13,SQL Injection,11,FTP-BruteForce,0
+6,13,SQL Injection,12,Infilteration,0
+6,13,SQL Injection,13,SQL Injection,0
+6,13,SQL Injection,14,SSH-Bruteforce,0
+6,14,SSH-Bruteforce,0,Benign,0
+6,14,SSH-Bruteforce,1,Bot,0
+6,14,SSH-Bruteforce,2,Brute Force -Web,0
+6,14,SSH-Bruteforce,3,Brute Force -XSS,0
+6,14,SSH-Bruteforce,4,DDOS attack-HOIC,0
+6,14,SSH-Bruteforce,5,DDOS attack-LOIC-UDP,0
+6,14,SSH-Bruteforce,6,DDoS attacks-LOIC-HTTP,0
+6,14,SSH-Bruteforce,7,DoS attacks-GoldenEye,0
+6,14,SSH-Bruteforce,8,DoS attacks-Hulk,1
+6,14,SSH-Bruteforce,9,DoS attacks-SlowHTTPTest,0
+6,14,SSH-Bruteforce,10,DoS attacks-Slowloris,0
+6,14,SSH-Bruteforce,11,FTP-BruteForce,0
+6,14,SSH-Bruteforce,12,Infilteration,0
+6,14,SSH-Bruteforce,13,SQL Injection,0
+6,14,SSH-Bruteforce,14,SSH-Bruteforce,8032
+7,0,Benign,0,Benign,1066639
+7,0,Benign,1,Bot,197
+7,0,Benign,2,Brute Force -Web,0
+7,0,Benign,3,Brute Force -XSS,0
+7,0,Benign,4,DDOS attack-HOIC,25
+7,0,Benign,5,DDOS attack-LOIC-UDP,0
+7,0,Benign,6,DDoS attacks-LOIC-HTTP,535
+7,0,Benign,7,DoS attacks-GoldenEye,20
+7,0,Benign,8,DoS attacks-Hulk,38
+7,0,Benign,9,DoS attacks-SlowHTTPTest,7
+7,0,Benign,10,DoS attacks-Slowloris,118
+7,0,Benign,11,FTP-BruteForce,3
+7,0,Benign,12,Infilteration,105
+7,0,Benign,13,SQL Injection,0
+7,0,Benign,14,SSH-Bruteforce,48
+7,1,Bot,0,Benign,20
+7,1,Bot,1,Bot,12302
+7,1,Bot,2,Brute Force -Web,0
+7,1,Bot,3,Brute Force -XSS,0
+7,1,Bot,4,DDOS attack-HOIC,0
+7,1,Bot,5,DDOS attack-LOIC-UDP,0
+7,1,Bot,6,DDoS attacks-LOIC-HTTP,0
+7,1,Bot,7,DoS attacks-GoldenEye,0
+7,1,Bot,8,DoS attacks-Hulk,0
+7,1,Bot,9,DoS attacks-SlowHTTPTest,0
+7,1,Bot,10,DoS attacks-Slowloris,0
+7,1,Bot,11,FTP-BruteForce,0
+7,1,Bot,12,Infilteration,0
+7,1,Bot,13,SQL Injection,0
+7,1,Bot,14,SSH-Bruteforce,0
+7,2,Brute Force -Web,0,Benign,33
+7,2,Brute Force -Web,1,Bot,0
+7,2,Brute Force -Web,2,Brute Force -Web,0
+7,2,Brute Force -Web,3,Brute Force -XSS,0
+7,2,Brute Force -Web,4,DDOS attack-HOIC,0
+7,2,Brute Force -Web,5,DDOS attack-LOIC-UDP,0
+7,2,Brute Force -Web,6,DDoS attacks-LOIC-HTTP,0
+7,2,Brute Force -Web,7,DoS attacks-GoldenEye,0
+7,2,Brute Force -Web,8,DoS attacks-Hulk,0
+7,2,Brute Force -Web,9,DoS attacks-SlowHTTPTest,0
+7,2,Brute Force -Web,10,DoS attacks-Slowloris,0
+7,2,Brute Force -Web,11,FTP-BruteForce,0
+7,2,Brute Force -Web,12,Infilteration,0
+7,2,Brute Force -Web,13,SQL Injection,0
+7,2,Brute Force -Web,14,SSH-Bruteforce,0
+7,3,Brute Force -XSS,0,Benign,7
+7,3,Brute Force -XSS,1,Bot,0
+7,3,Brute Force -XSS,2,Brute Force -Web,0
+7,3,Brute Force -XSS,3,Brute Force -XSS,0
+7,3,Brute Force -XSS,4,DDOS attack-HOIC,0
+7,3,Brute Force -XSS,5,DDOS attack-LOIC-UDP,0
+7,3,Brute Force -XSS,6,DDoS attacks-LOIC-HTTP,0
+7,3,Brute Force -XSS,7,DoS attacks-GoldenEye,0
+7,3,Brute Force -XSS,8,DoS attacks-Hulk,0
+7,3,Brute Force -XSS,9,DoS attacks-SlowHTTPTest,0
+7,3,Brute Force -XSS,10,DoS attacks-Slowloris,0
+7,3,Brute Force -XSS,11,FTP-BruteForce,0
+7,3,Brute Force -XSS,12,Infilteration,0
+7,3,Brute Force -XSS,13,SQL Injection,0
+7,3,Brute Force -XSS,14,SSH-Bruteforce,0
+7,4,DDOS attack-HOIC,0,Benign,1
+7,4,DDOS attack-HOIC,1,Bot,0
+7,4,DDOS attack-HOIC,2,Brute Force -Web,0
+7,4,DDOS attack-HOIC,3,Brute Force -XSS,0
+7,4,DDOS attack-HOIC,4,DDOS attack-HOIC,26713
+7,4,DDOS attack-HOIC,5,DDOS attack-LOIC-UDP,0
+7,4,DDOS attack-HOIC,6,DDoS attacks-LOIC-HTTP,0
+7,4,DDOS attack-HOIC,7,DoS attacks-GoldenEye,0
+7,4,DDOS attack-HOIC,8,DoS attacks-Hulk,0
+7,4,DDOS attack-HOIC,9,DoS attacks-SlowHTTPTest,0
+7,4,DDOS attack-HOIC,10,DoS attacks-Slowloris,0
+7,4,DDOS attack-HOIC,11,FTP-BruteForce,0
+7,4,DDOS attack-HOIC,12,Infilteration,0
+7,4,DDOS attack-HOIC,13,SQL Injection,0
+7,4,DDOS attack-HOIC,14,SSH-Bruteforce,0
+7,5,DDOS attack-LOIC-UDP,0,Benign,2
+7,5,DDOS attack-LOIC-UDP,1,Bot,0
+7,5,DDOS attack-LOIC-UDP,2,Brute Force -Web,0
+7,5,DDOS attack-LOIC-UDP,3,Brute Force -XSS,0
+7,5,DDOS attack-LOIC-UDP,4,DDOS attack-HOIC,0
+7,5,DDOS attack-LOIC-UDP,5,DDOS attack-LOIC-UDP,128
+7,5,DDOS attack-LOIC-UDP,6,DDoS attacks-LOIC-HTTP,3
+7,5,DDOS attack-LOIC-UDP,7,DoS attacks-GoldenEye,0
+7,5,DDOS attack-LOIC-UDP,8,DoS attacks-Hulk,0
+7,5,DDOS attack-LOIC-UDP,9,DoS attacks-SlowHTTPTest,0
+7,5,DDOS attack-LOIC-UDP,10,DoS attacks-Slowloris,0
+7,5,DDOS attack-LOIC-UDP,11,FTP-BruteForce,0
+7,5,DDOS attack-LOIC-UDP,12,Infilteration,0
+7,5,DDOS attack-LOIC-UDP,13,SQL Injection,0
+7,5,DDOS attack-LOIC-UDP,14,SSH-Bruteforce,0
+7,6,DDoS attacks-LOIC-HTTP,0,Benign,192
+7,6,DDoS attacks-LOIC-HTTP,1,Bot,0
+7,6,DDoS attacks-LOIC-HTTP,2,Brute Force -Web,0
+7,6,DDoS attacks-LOIC-HTTP,3,Brute Force -XSS,0
+7,6,DDoS attacks-LOIC-HTTP,4,DDOS attack-HOIC,0
+7,6,DDoS attacks-LOIC-HTTP,5,DDOS attack-LOIC-UDP,62
+7,6,DDoS attacks-LOIC-HTTP,6,DDoS attacks-LOIC-HTTP,49399
+7,6,DDoS attacks-LOIC-HTTP,7,DoS attacks-GoldenEye,0
+7,6,DDoS attacks-LOIC-HTTP,8,DoS attacks-Hulk,0
+7,6,DDoS attacks-LOIC-HTTP,9,DoS attacks-SlowHTTPTest,0
+7,6,DDoS attacks-LOIC-HTTP,10,DoS attacks-Slowloris,0
+7,6,DDoS attacks-LOIC-HTTP,11,FTP-BruteForce,0
+7,6,DDoS attacks-LOIC-HTTP,12,Infilteration,0
+7,6,DDoS attacks-LOIC-HTTP,13,SQL Injection,0
+7,6,DDoS attacks-LOIC-HTTP,14,SSH-Bruteforce,0
+7,7,DoS attacks-GoldenEye,0,Benign,0
+7,7,DoS attacks-GoldenEye,1,Bot,0
+7,7,DoS attacks-GoldenEye,2,Brute Force -Web,0
+7,7,DoS attacks-GoldenEye,3,Brute Force -XSS,0
+7,7,DoS attacks-GoldenEye,4,DDOS attack-HOIC,0
+7,7,DoS attacks-GoldenEye,5,DDOS attack-LOIC-UDP,0
+7,7,DoS attacks-GoldenEye,6,DDoS attacks-LOIC-HTTP,0
+7,7,DoS attacks-GoldenEye,7,DoS attacks-GoldenEye,2007
+7,7,DoS attacks-GoldenEye,8,DoS attacks-Hulk,405
+7,7,DoS attacks-GoldenEye,9,DoS attacks-SlowHTTPTest,0
+7,7,DoS attacks-GoldenEye,10,DoS attacks-Slowloris,5
+7,7,DoS attacks-GoldenEye,11,FTP-BruteForce,0
+7,7,DoS attacks-GoldenEye,12,Infilteration,0
+7,7,DoS attacks-GoldenEye,13,SQL Injection,0
+7,7,DoS attacks-GoldenEye,14,SSH-Bruteforce,0
+7,8,DoS attacks-Hulk,0,Benign,8
+7,8,DoS attacks-Hulk,1,Bot,0
+7,8,DoS attacks-Hulk,2,Brute Force -Web,0
+7,8,DoS attacks-Hulk,3,Brute Force -XSS,0
+7,8,DoS attacks-Hulk,4,DDOS attack-HOIC,0
+7,8,DoS attacks-Hulk,5,DDOS attack-LOIC-UDP,0
+7,8,DoS attacks-Hulk,6,DDoS attacks-LOIC-HTTP,0
+7,8,DoS attacks-Hulk,7,DoS attacks-GoldenEye,8
+7,8,DoS attacks-Hulk,8,DoS attacks-Hulk,47300
+7,8,DoS attacks-Hulk,9,DoS attacks-SlowHTTPTest,0
+7,8,DoS attacks-Hulk,10,DoS attacks-Slowloris,0
+7,8,DoS attacks-Hulk,11,FTP-BruteForce,0
+7,8,DoS attacks-Hulk,12,Infilteration,0
+7,8,DoS attacks-Hulk,13,SQL Injection,0
+7,8,DoS attacks-Hulk,14,SSH-Bruteforce,0
+7,9,DoS attacks-SlowHTTPTest,0,Benign,0
+7,9,DoS attacks-SlowHTTPTest,1,Bot,0
+7,9,DoS attacks-SlowHTTPTest,2,Brute Force -Web,0
+7,9,DoS attacks-SlowHTTPTest,3,Brute Force -XSS,0
+7,9,DoS attacks-SlowHTTPTest,4,DDOS attack-HOIC,0
+7,9,DoS attacks-SlowHTTPTest,5,DDOS attack-LOIC-UDP,0
+7,9,DoS attacks-SlowHTTPTest,6,DDoS attacks-LOIC-HTTP,0
+7,9,DoS attacks-SlowHTTPTest,7,DoS attacks-GoldenEye,0
+7,9,DoS attacks-SlowHTTPTest,8,DoS attacks-Hulk,0
+7,9,DoS attacks-SlowHTTPTest,9,DoS attacks-SlowHTTPTest,4835
+7,9,DoS attacks-SlowHTTPTest,10,DoS attacks-Slowloris,0
+7,9,DoS attacks-SlowHTTPTest,11,FTP-BruteForce,6096
+7,9,DoS attacks-SlowHTTPTest,12,Infilteration,0
+7,9,DoS attacks-SlowHTTPTest,13,SQL Injection,0
+7,9,DoS attacks-SlowHTTPTest,14,SSH-Bruteforce,0
+7,10,DoS attacks-Slowloris,0,Benign,18
+7,10,DoS attacks-Slowloris,1,Bot,0
+7,10,DoS attacks-Slowloris,2,Brute Force -Web,0
+7,10,DoS attacks-Slowloris,3,Brute Force -XSS,0
+7,10,DoS attacks-Slowloris,4,DDOS attack-HOIC,0
+7,10,DoS attacks-Slowloris,5,DDOS attack-LOIC-UDP,0
+7,10,DoS attacks-Slowloris,6,DDoS attacks-LOIC-HTTP,0
+7,10,DoS attacks-Slowloris,7,DoS attacks-GoldenEye,0
+7,10,DoS attacks-Slowloris,8,DoS attacks-Hulk,4
+7,10,DoS attacks-Slowloris,9,DoS attacks-SlowHTTPTest,0
+7,10,DoS attacks-Slowloris,10,DoS attacks-Slowloris,730
+7,10,DoS attacks-Slowloris,11,FTP-BruteForce,0
+7,10,DoS attacks-Slowloris,12,Infilteration,0
+7,10,DoS attacks-Slowloris,13,SQL Injection,0
+7,10,DoS attacks-Slowloris,14,SSH-Bruteforce,0
+7,11,FTP-BruteForce,0,Benign,0
+7,11,FTP-BruteForce,1,Bot,0
+7,11,FTP-BruteForce,2,Brute Force -Web,0
+7,11,FTP-BruteForce,3,Brute Force -XSS,0
+7,11,FTP-BruteForce,4,DDOS attack-HOIC,0
+7,11,FTP-BruteForce,5,DDOS attack-LOIC-UDP,0
+7,11,FTP-BruteForce,6,DDoS attacks-LOIC-HTTP,0
+7,11,FTP-BruteForce,7,DoS attacks-GoldenEye,0
+7,11,FTP-BruteForce,8,DoS attacks-Hulk,0
+7,11,FTP-BruteForce,9,DoS attacks-SlowHTTPTest,1573
+7,11,FTP-BruteForce,10,DoS attacks-Slowloris,0
+7,11,FTP-BruteForce,11,FTP-BruteForce,12520
+7,11,FTP-BruteForce,12,Infilteration,0
+7,11,FTP-BruteForce,13,SQL Injection,0
+7,11,FTP-BruteForce,14,SSH-Bruteforce,0
+7,12,Infilteration,0,Benign,10713
+7,12,Infilteration,1,Bot,1
+7,12,Infilteration,2,Brute Force -Web,0
+7,12,Infilteration,3,Brute Force -XSS,0
+7,12,Infilteration,4,DDOS attack-HOIC,0
+7,12,Infilteration,5,DDOS attack-LOIC-UDP,0
+7,12,Infilteration,6,DDoS attacks-LOIC-HTTP,4
+7,12,Infilteration,7,DoS attacks-GoldenEye,1
+7,12,Infilteration,8,DoS attacks-Hulk,9
+7,12,Infilteration,9,DoS attacks-SlowHTTPTest,1
+7,12,Infilteration,10,DoS attacks-Slowloris,1
+7,12,Infilteration,11,FTP-BruteForce,4
+7,12,Infilteration,12,Infilteration,102
+7,12,Infilteration,13,SQL Injection,0
+7,12,Infilteration,14,SSH-Bruteforce,2
+7,13,SQL Injection,0,Benign,6
+7,13,SQL Injection,1,Bot,0
+7,13,SQL Injection,2,Brute Force -Web,0
+7,13,SQL Injection,3,Brute Force -XSS,0
+7,13,SQL Injection,4,DDOS attack-HOIC,0
+7,13,SQL Injection,5,DDOS attack-LOIC-UDP,0
+7,13,SQL Injection,6,DDoS attacks-LOIC-HTTP,0
+7,13,SQL Injection,7,DoS attacks-GoldenEye,0
+7,13,SQL Injection,8,DoS attacks-Hulk,0
+7,13,SQL Injection,9,DoS attacks-SlowHTTPTest,0
+7,13,SQL Injection,10,DoS attacks-Slowloris,0
+7,13,SQL Injection,11,FTP-BruteForce,0
+7,13,SQL Injection,12,Infilteration,0
+7,13,SQL Injection,13,SQL Injection,0
+7,13,SQL Injection,14,SSH-Bruteforce,0
+7,14,SSH-Bruteforce,0,Benign,0
+7,14,SSH-Bruteforce,1,Bot,0
+7,14,SSH-Bruteforce,2,Brute Force -Web,0
+7,14,SSH-Bruteforce,3,Brute Force -XSS,0
+7,14,SSH-Bruteforce,4,DDOS attack-HOIC,0
+7,14,SSH-Bruteforce,5,DDOS attack-LOIC-UDP,0
+7,14,SSH-Bruteforce,6,DDoS attacks-LOIC-HTTP,0
+7,14,SSH-Bruteforce,7,DoS attacks-GoldenEye,0
+7,14,SSH-Bruteforce,8,DoS attacks-Hulk,1
+7,14,SSH-Bruteforce,9,DoS attacks-SlowHTTPTest,0
+7,14,SSH-Bruteforce,10,DoS attacks-Slowloris,0
+7,14,SSH-Bruteforce,11,FTP-BruteForce,1
+7,14,SSH-Bruteforce,12,Infilteration,0
+7,14,SSH-Bruteforce,13,SQL Injection,0
+7,14,SSH-Bruteforce,14,SSH-Bruteforce,9260
+8,0,Benign,0,Benign,862079
+8,0,Benign,1,Bot,193
+8,0,Benign,2,Brute Force -Web,0
+8,0,Benign,3,Brute Force -XSS,0
+8,0,Benign,4,DDOS attack-HOIC,21
+8,0,Benign,5,DDOS attack-LOIC-UDP,0
+8,0,Benign,6,DDoS attacks-LOIC-HTTP,835
+8,0,Benign,7,DoS attacks-GoldenEye,21
+8,0,Benign,8,DoS attacks-Hulk,33
+8,0,Benign,9,DoS attacks-SlowHTTPTest,5
+8,0,Benign,10,DoS attacks-Slowloris,123
+8,0,Benign,11,FTP-BruteForce,1
+8,0,Benign,12,Infilteration,1773
+8,0,Benign,13,SQL Injection,0
+8,0,Benign,14,SSH-Bruteforce,51
+8,1,Bot,0,Benign,24
+8,1,Bot,1,Bot,21530
+8,1,Bot,2,Brute Force -Web,0
+8,1,Bot,3,Brute Force -XSS,0
+8,1,Bot,4,DDOS attack-HOIC,0
+8,1,Bot,5,DDOS attack-LOIC-UDP,0
+8,1,Bot,6,DDoS attacks-LOIC-HTTP,0
+8,1,Bot,7,DoS attacks-GoldenEye,0
+8,1,Bot,8,DoS attacks-Hulk,0
+8,1,Bot,9,DoS attacks-SlowHTTPTest,0
+8,1,Bot,10,DoS attacks-Slowloris,0
+8,1,Bot,11,FTP-BruteForce,0
+8,1,Bot,12,Infilteration,0
+8,1,Bot,13,SQL Injection,0
+8,1,Bot,14,SSH-Bruteforce,0
+8,2,Brute Force -Web,0,Benign,17
+8,2,Brute Force -Web,1,Bot,0
+8,2,Brute Force -Web,2,Brute Force -Web,0
+8,2,Brute Force -Web,3,Brute Force -XSS,0
+8,2,Brute Force -Web,4,DDOS attack-HOIC,0
+8,2,Brute Force -Web,5,DDOS attack-LOIC-UDP,0
+8,2,Brute Force -Web,6,DDoS attacks-LOIC-HTTP,1
+8,2,Brute Force -Web,7,DoS attacks-GoldenEye,0
+8,2,Brute Force -Web,8,DoS attacks-Hulk,0
+8,2,Brute Force -Web,9,DoS attacks-SlowHTTPTest,0
+8,2,Brute Force -Web,10,DoS attacks-Slowloris,0
+8,2,Brute Force -Web,11,FTP-BruteForce,0
+8,2,Brute Force -Web,12,Infilteration,0
+8,2,Brute Force -Web,13,SQL Injection,0
+8,2,Brute Force -Web,14,SSH-Bruteforce,0
+8,3,Brute Force -XSS,0,Benign,12
+8,3,Brute Force -XSS,1,Bot,0
+8,3,Brute Force -XSS,2,Brute Force -Web,0
+8,3,Brute Force -XSS,3,Brute Force -XSS,0
+8,3,Brute Force -XSS,4,DDOS attack-HOIC,0
+8,3,Brute Force -XSS,5,DDOS attack-LOIC-UDP,0
+8,3,Brute Force -XSS,6,DDoS attacks-LOIC-HTTP,0
+8,3,Brute Force -XSS,7,DoS attacks-GoldenEye,0
+8,3,Brute Force -XSS,8,DoS attacks-Hulk,0
+8,3,Brute Force -XSS,9,DoS attacks-SlowHTTPTest,0
+8,3,Brute Force -XSS,10,DoS attacks-Slowloris,0
+8,3,Brute Force -XSS,11,FTP-BruteForce,0
+8,3,Brute Force -XSS,12,Infilteration,0
+8,3,Brute Force -XSS,13,SQL Injection,0
+8,3,Brute Force -XSS,14,SSH-Bruteforce,0
+8,4,DDOS attack-HOIC,0,Benign,2
+8,4,DDOS attack-HOIC,1,Bot,0
+8,4,DDOS attack-HOIC,2,Brute Force -Web,0
+8,4,DDOS attack-HOIC,3,Brute Force -XSS,0
+8,4,DDOS attack-HOIC,4,DDOS attack-HOIC,31139
+8,4,DDOS attack-HOIC,5,DDOS attack-LOIC-UDP,0
+8,4,DDOS attack-HOIC,6,DDoS attacks-LOIC-HTTP,0
+8,4,DDOS attack-HOIC,7,DoS attacks-GoldenEye,0
+8,4,DDOS attack-HOIC,8,DoS attacks-Hulk,0
+8,4,DDOS attack-HOIC,9,DoS attacks-SlowHTTPTest,0
+8,4,DDOS attack-HOIC,10,DoS attacks-Slowloris,0
+8,4,DDOS attack-HOIC,11,FTP-BruteForce,0
+8,4,DDOS attack-HOIC,12,Infilteration,0
+8,4,DDOS attack-HOIC,13,SQL Injection,0
+8,4,DDOS attack-HOIC,14,SSH-Bruteforce,0
+8,5,DDOS attack-LOIC-UDP,0,Benign,2
+8,5,DDOS attack-LOIC-UDP,1,Bot,0
+8,5,DDOS attack-LOIC-UDP,2,Brute Force -Web,0
+8,5,DDOS attack-LOIC-UDP,3,Brute Force -XSS,0
+8,5,DDOS attack-LOIC-UDP,4,DDOS attack-HOIC,0
+8,5,DDOS attack-LOIC-UDP,5,DDOS attack-LOIC-UDP,68
+8,5,DDOS attack-LOIC-UDP,6,DDoS attacks-LOIC-HTTP,2
+8,5,DDOS attack-LOIC-UDP,7,DoS attacks-GoldenEye,0
+8,5,DDOS attack-LOIC-UDP,8,DoS attacks-Hulk,0
+8,5,DDOS attack-LOIC-UDP,9,DoS attacks-SlowHTTPTest,0
+8,5,DDOS attack-LOIC-UDP,10,DoS attacks-Slowloris,0
+8,5,DDOS attack-LOIC-UDP,11,FTP-BruteForce,0
+8,5,DDOS attack-LOIC-UDP,12,Infilteration,0
+8,5,DDOS attack-LOIC-UDP,13,SQL Injection,0
+8,5,DDOS attack-LOIC-UDP,14,SSH-Bruteforce,0
+8,6,DDoS attacks-LOIC-HTTP,0,Benign,55
+8,6,DDoS attacks-LOIC-HTTP,1,Bot,0
+8,6,DDoS attacks-LOIC-HTTP,2,Brute Force -Web,0
+8,6,DDoS attacks-LOIC-HTTP,3,Brute Force -XSS,0
+8,6,DDoS attacks-LOIC-HTTP,4,DDOS attack-HOIC,0
+8,6,DDoS attacks-LOIC-HTTP,5,DDOS attack-LOIC-UDP,49
+8,6,DDoS attacks-LOIC-HTTP,6,DDoS attacks-LOIC-HTTP,40428
+8,6,DDoS attacks-LOIC-HTTP,7,DoS attacks-GoldenEye,0
+8,6,DDoS attacks-LOIC-HTTP,8,DoS attacks-Hulk,0
+8,6,DDoS attacks-LOIC-HTTP,9,DoS attacks-SlowHTTPTest,0
+8,6,DDoS attacks-LOIC-HTTP,10,DoS attacks-Slowloris,0
+8,6,DDoS attacks-LOIC-HTTP,11,FTP-BruteForce,0
+8,6,DDoS attacks-LOIC-HTTP,12,Infilteration,0
+8,6,DDoS attacks-LOIC-HTTP,13,SQL Injection,0
+8,6,DDoS attacks-LOIC-HTTP,14,SSH-Bruteforce,0
+8,7,DoS attacks-GoldenEye,0,Benign,0
+8,7,DoS attacks-GoldenEye,1,Bot,0
+8,7,DoS attacks-GoldenEye,2,Brute Force -Web,0
+8,7,DoS attacks-GoldenEye,3,Brute Force -XSS,0
+8,7,DoS attacks-GoldenEye,4,DDOS attack-HOIC,0
+8,7,DoS attacks-GoldenEye,5,DDOS attack-LOIC-UDP,0
+8,7,DoS attacks-GoldenEye,6,DDoS attacks-LOIC-HTTP,0
+8,7,DoS attacks-GoldenEye,7,DoS attacks-GoldenEye,2713
+8,7,DoS attacks-GoldenEye,8,DoS attacks-Hulk,542
+8,7,DoS attacks-GoldenEye,9,DoS attacks-SlowHTTPTest,0
+8,7,DoS attacks-GoldenEye,10,DoS attacks-Slowloris,2
+8,7,DoS attacks-GoldenEye,11,FTP-BruteForce,0
+8,7,DoS attacks-GoldenEye,12,Infilteration,0
+8,7,DoS attacks-GoldenEye,13,SQL Injection,0
+8,7,DoS attacks-GoldenEye,14,SSH-Bruteforce,0
+8,8,DoS attacks-Hulk,0,Benign,2
+8,8,DoS attacks-Hulk,1,Bot,0
+8,8,DoS attacks-Hulk,2,Brute Force -Web,0
+8,8,DoS attacks-Hulk,3,Brute Force -XSS,0
+8,8,DoS attacks-Hulk,4,DDOS attack-HOIC,0
+8,8,DoS attacks-Hulk,5,DDOS attack-LOIC-UDP,0
+8,8,DoS attacks-Hulk,6,DDoS attacks-LOIC-HTTP,0
+8,8,DoS attacks-Hulk,7,DoS attacks-GoldenEye,7
+8,8,DoS attacks-Hulk,8,DoS attacks-Hulk,29655
+8,8,DoS attacks-Hulk,9,DoS attacks-SlowHTTPTest,0
+8,8,DoS attacks-Hulk,10,DoS attacks-Slowloris,0
+8,8,DoS attacks-Hulk,11,FTP-BruteForce,0
+8,8,DoS attacks-Hulk,12,Infilteration,0
+8,8,DoS attacks-Hulk,13,SQL Injection,0
+8,8,DoS attacks-Hulk,14,SSH-Bruteforce,0
+8,9,DoS attacks-SlowHTTPTest,0,Benign,0
+8,9,DoS attacks-SlowHTTPTest,1,Bot,0
+8,9,DoS attacks-SlowHTTPTest,2,Brute Force -Web,0
+8,9,DoS attacks-SlowHTTPTest,3,Brute Force -XSS,0
+8,9,DoS attacks-SlowHTTPTest,4,DDOS attack-HOIC,0
+8,9,DoS attacks-SlowHTTPTest,5,DDOS attack-LOIC-UDP,0
+8,9,DoS attacks-SlowHTTPTest,6,DDoS attacks-LOIC-HTTP,0
+8,9,DoS attacks-SlowHTTPTest,7,DoS attacks-GoldenEye,0
+8,9,DoS attacks-SlowHTTPTest,8,DoS attacks-Hulk,0
+8,9,DoS attacks-SlowHTTPTest,9,DoS attacks-SlowHTTPTest,6936
+8,9,DoS attacks-SlowHTTPTest,10,DoS attacks-Slowloris,0
+8,9,DoS attacks-SlowHTTPTest,11,FTP-BruteForce,59
+8,9,DoS attacks-SlowHTTPTest,12,Infilteration,0
+8,9,DoS attacks-SlowHTTPTest,13,SQL Injection,0
+8,9,DoS attacks-SlowHTTPTest,14,SSH-Bruteforce,0
+8,10,DoS attacks-Slowloris,0,Benign,16
+8,10,DoS attacks-Slowloris,1,Bot,0
+8,10,DoS attacks-Slowloris,2,Brute Force -Web,0
+8,10,DoS attacks-Slowloris,3,Brute Force -XSS,0
+8,10,DoS attacks-Slowloris,4,DDOS attack-HOIC,0
+8,10,DoS attacks-Slowloris,5,DDOS attack-LOIC-UDP,0
+8,10,DoS attacks-Slowloris,6,DDoS attacks-LOIC-HTTP,0
+8,10,DoS attacks-Slowloris,7,DoS attacks-GoldenEye,0
+8,10,DoS attacks-Slowloris,8,DoS attacks-Hulk,1
+8,10,DoS attacks-Slowloris,9,DoS attacks-SlowHTTPTest,0
+8,10,DoS attacks-Slowloris,10,DoS attacks-Slowloris,997
+8,10,DoS attacks-Slowloris,11,FTP-BruteForce,0
+8,10,DoS attacks-Slowloris,12,Infilteration,0
+8,10,DoS attacks-Slowloris,13,SQL Injection,0
+8,10,DoS attacks-Slowloris,14,SSH-Bruteforce,0
+8,11,FTP-BruteForce,0,Benign,0
+8,11,FTP-BruteForce,1,Bot,0
+8,11,FTP-BruteForce,2,Brute Force -Web,0
+8,11,FTP-BruteForce,3,Brute Force -XSS,0
+8,11,FTP-BruteForce,4,DDOS attack-HOIC,0
+8,11,FTP-BruteForce,5,DDOS attack-LOIC-UDP,0
+8,11,FTP-BruteForce,6,DDoS attacks-LOIC-HTTP,0
+8,11,FTP-BruteForce,7,DoS attacks-GoldenEye,0
+8,11,FTP-BruteForce,8,DoS attacks-Hulk,0
+8,11,FTP-BruteForce,9,DoS attacks-SlowHTTPTest,10441
+8,11,FTP-BruteForce,10,DoS attacks-Slowloris,0
+8,11,FTP-BruteForce,11,FTP-BruteForce,5176
+8,11,FTP-BruteForce,12,Infilteration,0
+8,11,FTP-BruteForce,13,SQL Injection,0
+8,11,FTP-BruteForce,14,SSH-Bruteforce,0
+8,12,Infilteration,0,Benign,5419
+8,12,Infilteration,1,Bot,0
+8,12,Infilteration,2,Brute Force -Web,0
+8,12,Infilteration,3,Brute Force -XSS,0
+8,12,Infilteration,4,DDOS attack-HOIC,0
+8,12,Infilteration,5,DDOS attack-LOIC-UDP,0
+8,12,Infilteration,6,DDoS attacks-LOIC-HTTP,9
+8,12,Infilteration,7,DoS attacks-GoldenEye,0
+8,12,Infilteration,8,DoS attacks-Hulk,8
+8,12,Infilteration,9,DoS attacks-SlowHTTPTest,2
+8,12,Infilteration,10,DoS attacks-Slowloris,0
+8,12,Infilteration,11,FTP-BruteForce,1
+8,12,Infilteration,12,Infilteration,746
+8,12,Infilteration,13,SQL Injection,0
+8,12,Infilteration,14,SSH-Bruteforce,2
+8,13,SQL Injection,0,Benign,3
+8,13,SQL Injection,1,Bot,0
+8,13,SQL Injection,2,Brute Force -Web,0
+8,13,SQL Injection,3,Brute Force -XSS,0
+8,13,SQL Injection,4,DDOS attack-HOIC,0
+8,13,SQL Injection,5,DDOS attack-LOIC-UDP,0
+8,13,SQL Injection,6,DDoS attacks-LOIC-HTTP,0
+8,13,SQL Injection,7,DoS attacks-GoldenEye,0
+8,13,SQL Injection,8,DoS attacks-Hulk,0
+8,13,SQL Injection,9,DoS attacks-SlowHTTPTest,0
+8,13,SQL Injection,10,DoS attacks-Slowloris,0
+8,13,SQL Injection,11,FTP-BruteForce,0
+8,13,SQL Injection,12,Infilteration,0
+8,13,SQL Injection,13,SQL Injection,0
+8,13,SQL Injection,14,SSH-Bruteforce,0
+8,14,SSH-Bruteforce,0,Benign,1
+8,14,SSH-Bruteforce,1,Bot,0
+8,14,SSH-Bruteforce,2,Brute Force -Web,0
+8,14,SSH-Bruteforce,3,Brute Force -XSS,0
+8,14,SSH-Bruteforce,4,DDOS attack-HOIC,0
+8,14,SSH-Bruteforce,5,DDOS attack-LOIC-UDP,0
+8,14,SSH-Bruteforce,6,DDoS attacks-LOIC-HTTP,0
+8,14,SSH-Bruteforce,7,DoS attacks-GoldenEye,0
+8,14,SSH-Bruteforce,8,DoS attacks-Hulk,0
+8,14,SSH-Bruteforce,9,DoS attacks-SlowHTTPTest,1
+8,14,SSH-Bruteforce,10,DoS attacks-Slowloris,0
+8,14,SSH-Bruteforce,11,FTP-BruteForce,1
+8,14,SSH-Bruteforce,12,Infilteration,0
+8,14,SSH-Bruteforce,13,SQL Injection,0
+8,14,SSH-Bruteforce,14,SSH-Bruteforce,11289
+9,0,Benign,0,Benign,1119996
+9,0,Benign,1,Bot,222
+9,0,Benign,2,Brute Force -Web,0
+9,0,Benign,3,Brute Force -XSS,0
+9,0,Benign,4,DDOS attack-HOIC,19
+9,0,Benign,5,DDOS attack-LOIC-UDP,1
+9,0,Benign,6,DDoS attacks-LOIC-HTTP,1052
+9,0,Benign,7,DoS attacks-GoldenEye,28
+9,0,Benign,8,DoS attacks-Hulk,29
+9,0,Benign,9,DoS attacks-SlowHTTPTest,15
+9,0,Benign,10,DoS attacks-Slowloris,163
+9,0,Benign,11,FTP-BruteForce,0
+9,0,Benign,12,Infilteration,2283
+9,0,Benign,13,SQL Injection,0
+9,0,Benign,14,SSH-Bruteforce,21
+9,1,Bot,0,Benign,23
+9,1,Bot,1,Bot,17774
+9,1,Bot,2,Brute Force -Web,0
+9,1,Bot,3,Brute Force -XSS,0
+9,1,Bot,4,DDOS attack-HOIC,0
+9,1,Bot,5,DDOS attack-LOIC-UDP,0
+9,1,Bot,6,DDoS attacks-LOIC-HTTP,0
+9,1,Bot,7,DoS attacks-GoldenEye,0
+9,1,Bot,8,DoS attacks-Hulk,0
+9,1,Bot,9,DoS attacks-SlowHTTPTest,0
+9,1,Bot,10,DoS attacks-Slowloris,0
+9,1,Bot,11,FTP-BruteForce,0
+9,1,Bot,12,Infilteration,0
+9,1,Bot,13,SQL Injection,0
+9,1,Bot,14,SSH-Bruteforce,0
+9,2,Brute Force -Web,0,Benign,37
+9,2,Brute Force -Web,1,Bot,0
+9,2,Brute Force -Web,2,Brute Force -Web,0
+9,2,Brute Force -Web,3,Brute Force -XSS,0
+9,2,Brute Force -Web,4,DDOS attack-HOIC,0
+9,2,Brute Force -Web,5,DDOS attack-LOIC-UDP,0
+9,2,Brute Force -Web,6,DDoS attacks-LOIC-HTTP,2
+9,2,Brute Force -Web,7,DoS attacks-GoldenEye,0
+9,2,Brute Force -Web,8,DoS attacks-Hulk,0
+9,2,Brute Force -Web,9,DoS attacks-SlowHTTPTest,0
+9,2,Brute Force -Web,10,DoS attacks-Slowloris,0
+9,2,Brute Force -Web,11,FTP-BruteForce,0
+9,2,Brute Force -Web,12,Infilteration,0
+9,2,Brute Force -Web,13,SQL Injection,0
+9,2,Brute Force -Web,14,SSH-Bruteforce,0
+9,3,Brute Force -XSS,0,Benign,18
+9,3,Brute Force -XSS,1,Bot,0
+9,3,Brute Force -XSS,2,Brute Force -Web,0
+9,3,Brute Force -XSS,3,Brute Force -XSS,0
+9,3,Brute Force -XSS,4,DDOS attack-HOIC,0
+9,3,Brute Force -XSS,5,DDOS attack-LOIC-UDP,0
+9,3,Brute Force -XSS,6,DDoS attacks-LOIC-HTTP,0
+9,3,Brute Force -XSS,7,DoS attacks-GoldenEye,0
+9,3,Brute Force -XSS,8,DoS attacks-Hulk,0
+9,3,Brute Force -XSS,9,DoS attacks-SlowHTTPTest,0
+9,3,Brute Force -XSS,10,DoS attacks-Slowloris,0
+9,3,Brute Force -XSS,11,FTP-BruteForce,0
+9,3,Brute Force -XSS,12,Infilteration,0
+9,3,Brute Force -XSS,13,SQL Injection,0
+9,3,Brute Force -XSS,14,SSH-Bruteforce,0
+9,4,DDOS attack-HOIC,0,Benign,4
+9,4,DDOS attack-HOIC,1,Bot,0
+9,4,DDOS attack-HOIC,2,Brute Force -Web,0
+9,4,DDOS attack-HOIC,3,Brute Force -XSS,0
+9,4,DDOS attack-HOIC,4,DDOS attack-HOIC,34057
+9,4,DDOS attack-HOIC,5,DDOS attack-LOIC-UDP,0
+9,4,DDOS attack-HOIC,6,DDoS attacks-LOIC-HTTP,0
+9,4,DDOS attack-HOIC,7,DoS attacks-GoldenEye,0
+9,4,DDOS attack-HOIC,8,DoS attacks-Hulk,0
+9,4,DDOS attack-HOIC,9,DoS attacks-SlowHTTPTest,0
+9,4,DDOS attack-HOIC,10,DoS attacks-Slowloris,0
+9,4,DDOS attack-HOIC,11,FTP-BruteForce,0
+9,4,DDOS attack-HOIC,12,Infilteration,0
+9,4,DDOS attack-HOIC,13,SQL Injection,0
+9,4,DDOS attack-HOIC,14,SSH-Bruteforce,0
+9,5,DDOS attack-LOIC-UDP,0,Benign,2
+9,5,DDOS attack-LOIC-UDP,1,Bot,0
+9,5,DDOS attack-LOIC-UDP,2,Brute Force -Web,0
+9,5,DDOS attack-LOIC-UDP,3,Brute Force -XSS,0
+9,5,DDOS attack-LOIC-UDP,4,DDOS attack-HOIC,0
+9,5,DDOS attack-LOIC-UDP,5,DDOS attack-LOIC-UDP,121
+9,5,DDOS attack-LOIC-UDP,6,DDoS attacks-LOIC-HTTP,2
+9,5,DDOS attack-LOIC-UDP,7,DoS attacks-GoldenEye,0
+9,5,DDOS attack-LOIC-UDP,8,DoS attacks-Hulk,0
+9,5,DDOS attack-LOIC-UDP,9,DoS attacks-SlowHTTPTest,0
+9,5,DDOS attack-LOIC-UDP,10,DoS attacks-Slowloris,0
+9,5,DDOS attack-LOIC-UDP,11,FTP-BruteForce,0
+9,5,DDOS attack-LOIC-UDP,12,Infilteration,0
+9,5,DDOS attack-LOIC-UDP,13,SQL Injection,0
+9,5,DDOS attack-LOIC-UDP,14,SSH-Bruteforce,0
+9,6,DDoS attacks-LOIC-HTTP,0,Benign,66
+9,6,DDoS attacks-LOIC-HTTP,1,Bot,0
+9,6,DDoS attacks-LOIC-HTTP,2,Brute Force -Web,0
+9,6,DDoS attacks-LOIC-HTTP,3,Brute Force -XSS,0
+9,6,DDoS attacks-LOIC-HTTP,4,DDOS attack-HOIC,0
+9,6,DDoS attacks-LOIC-HTTP,5,DDOS attack-LOIC-UDP,44
+9,6,DDoS attacks-LOIC-HTTP,6,DDoS attacks-LOIC-HTTP,45297
+9,6,DDoS attacks-LOIC-HTTP,7,DoS attacks-GoldenEye,0
+9,6,DDoS attacks-LOIC-HTTP,8,DoS attacks-Hulk,0
+9,6,DDoS attacks-LOIC-HTTP,9,DoS attacks-SlowHTTPTest,0
+9,6,DDoS attacks-LOIC-HTTP,10,DoS attacks-Slowloris,0
+9,6,DDoS attacks-LOIC-HTTP,11,FTP-BruteForce,0
+9,6,DDoS attacks-LOIC-HTTP,12,Infilteration,0
+9,6,DDoS attacks-LOIC-HTTP,13,SQL Injection,0
+9,6,DDoS attacks-LOIC-HTTP,14,SSH-Bruteforce,0
+9,7,DoS attacks-GoldenEye,0,Benign,0
+9,7,DoS attacks-GoldenEye,1,Bot,0
+9,7,DoS attacks-GoldenEye,2,Brute Force -Web,0
+9,7,DoS attacks-GoldenEye,3,Brute Force -XSS,0
+9,7,DoS attacks-GoldenEye,4,DDOS attack-HOIC,0
+9,7,DoS attacks-GoldenEye,5,DDOS attack-LOIC-UDP,0
+9,7,DoS attacks-GoldenEye,6,DDoS attacks-LOIC-HTTP,0
+9,7,DoS attacks-GoldenEye,7,DoS attacks-GoldenEye,2455
+9,7,DoS attacks-GoldenEye,8,DoS attacks-Hulk,509
+9,7,DoS attacks-GoldenEye,9,DoS attacks-SlowHTTPTest,0
+9,7,DoS attacks-GoldenEye,10,DoS attacks-Slowloris,2
+9,7,DoS attacks-GoldenEye,11,FTP-BruteForce,0
+9,7,DoS attacks-GoldenEye,12,Infilteration,0
+9,7,DoS attacks-GoldenEye,13,SQL Injection,0
+9,7,DoS attacks-GoldenEye,14,SSH-Bruteforce,0
+9,8,DoS attacks-Hulk,0,Benign,2
+9,8,DoS attacks-Hulk,1,Bot,0
+9,8,DoS attacks-Hulk,2,Brute Force -Web,0
+9,8,DoS attacks-Hulk,3,Brute Force -XSS,0
+9,8,DoS attacks-Hulk,4,DDOS attack-HOIC,0
+9,8,DoS attacks-Hulk,5,DDOS attack-LOIC-UDP,0
+9,8,DoS attacks-Hulk,6,DDoS attacks-LOIC-HTTP,0
+9,8,DoS attacks-Hulk,7,DoS attacks-GoldenEye,8
+9,8,DoS attacks-Hulk,8,DoS attacks-Hulk,31922
+9,8,DoS attacks-Hulk,9,DoS attacks-SlowHTTPTest,0
+9,8,DoS attacks-Hulk,10,DoS attacks-Slowloris,0
+9,8,DoS attacks-Hulk,11,FTP-BruteForce,0
+9,8,DoS attacks-Hulk,12,Infilteration,0
+9,8,DoS attacks-Hulk,13,SQL Injection,0
+9,8,DoS attacks-Hulk,14,SSH-Bruteforce,0
+9,9,DoS attacks-SlowHTTPTest,0,Benign,0
+9,9,DoS attacks-SlowHTTPTest,1,Bot,0
+9,9,DoS attacks-SlowHTTPTest,2,Brute Force -Web,0
+9,9,DoS attacks-SlowHTTPTest,3,Brute Force -XSS,0
+9,9,DoS attacks-SlowHTTPTest,4,DDOS attack-HOIC,0
+9,9,DoS attacks-SlowHTTPTest,5,DDOS attack-LOIC-UDP,0
+9,9,DoS attacks-SlowHTTPTest,6,DDoS attacks-LOIC-HTTP,0
+9,9,DoS attacks-SlowHTTPTest,7,DoS attacks-GoldenEye,0
+9,9,DoS attacks-SlowHTTPTest,8,DoS attacks-Hulk,0
+9,9,DoS attacks-SlowHTTPTest,9,DoS attacks-SlowHTTPTest,6944
+9,9,DoS attacks-SlowHTTPTest,10,DoS attacks-Slowloris,0
+9,9,DoS attacks-SlowHTTPTest,11,FTP-BruteForce,63
+9,9,DoS attacks-SlowHTTPTest,12,Infilteration,0
+9,9,DoS attacks-SlowHTTPTest,13,SQL Injection,0
+9,9,DoS attacks-SlowHTTPTest,14,SSH-Bruteforce,0
+9,10,DoS attacks-Slowloris,0,Benign,8
+9,10,DoS attacks-Slowloris,1,Bot,0
+9,10,DoS attacks-Slowloris,2,Brute Force -Web,0
+9,10,DoS attacks-Slowloris,3,Brute Force -XSS,0
+9,10,DoS attacks-Slowloris,4,DDOS attack-HOIC,0
+9,10,DoS attacks-Slowloris,5,DDOS attack-LOIC-UDP,0
+9,10,DoS attacks-Slowloris,6,DDoS attacks-LOIC-HTTP,0
+9,10,DoS attacks-Slowloris,7,DoS attacks-GoldenEye,0
+9,10,DoS attacks-Slowloris,8,DoS attacks-Hulk,1
+9,10,DoS attacks-Slowloris,9,DoS attacks-SlowHTTPTest,0
+9,10,DoS attacks-Slowloris,10,DoS attacks-Slowloris,940
+9,10,DoS attacks-Slowloris,11,FTP-BruteForce,0
+9,10,DoS attacks-Slowloris,12,Infilteration,0
+9,10,DoS attacks-Slowloris,13,SQL Injection,0
+9,10,DoS attacks-Slowloris,14,SSH-Bruteforce,0
+9,11,FTP-BruteForce,0,Benign,0
+9,11,FTP-BruteForce,1,Bot,0
+9,11,FTP-BruteForce,2,Brute Force -Web,0
+9,11,FTP-BruteForce,3,Brute Force -XSS,0
+9,11,FTP-BruteForce,4,DDOS attack-HOIC,0
+9,11,FTP-BruteForce,5,DDOS attack-LOIC-UDP,0
+9,11,FTP-BruteForce,6,DDoS attacks-LOIC-HTTP,0
+9,11,FTP-BruteForce,7,DoS attacks-GoldenEye,0
+9,11,FTP-BruteForce,8,DoS attacks-Hulk,0
+9,11,FTP-BruteForce,9,DoS attacks-SlowHTTPTest,7337
+9,11,FTP-BruteForce,10,DoS attacks-Slowloris,0
+9,11,FTP-BruteForce,11,FTP-BruteForce,3534
+9,11,FTP-BruteForce,12,Infilteration,0
+9,11,FTP-BruteForce,13,SQL Injection,0
+9,11,FTP-BruteForce,14,SSH-Bruteforce,0
+9,12,Infilteration,0,Benign,6799
+9,12,Infilteration,1,Bot,1
+9,12,Infilteration,2,Brute Force -Web,0
+9,12,Infilteration,3,Brute Force -XSS,0
+9,12,Infilteration,4,DDOS attack-HOIC,0
+9,12,Infilteration,5,DDOS attack-LOIC-UDP,0
+9,12,Infilteration,6,DDoS attacks-LOIC-HTTP,13
+9,12,Infilteration,7,DoS attacks-GoldenEye,0
+9,12,Infilteration,8,DoS attacks-Hulk,8
+9,12,Infilteration,9,DoS attacks-SlowHTTPTest,3
+9,12,Infilteration,10,DoS attacks-Slowloris,1
+9,12,Infilteration,11,FTP-BruteForce,0
+9,12,Infilteration,12,Infilteration,934
+9,12,Infilteration,13,SQL Injection,0
+9,12,Infilteration,14,SSH-Bruteforce,0
+9,13,SQL Injection,0,Benign,5
+9,13,SQL Injection,1,Bot,0
+9,13,SQL Injection,2,Brute Force -Web,0
+9,13,SQL Injection,3,Brute Force -XSS,0
+9,13,SQL Injection,4,DDOS attack-HOIC,0
+9,13,SQL Injection,5,DDOS attack-LOIC-UDP,0
+9,13,SQL Injection,6,DDoS attacks-LOIC-HTTP,0
+9,13,SQL Injection,7,DoS attacks-GoldenEye,0
+9,13,SQL Injection,8,DoS attacks-Hulk,0
+9,13,SQL Injection,9,DoS attacks-SlowHTTPTest,0
+9,13,SQL Injection,10,DoS attacks-Slowloris,0
+9,13,SQL Injection,11,FTP-BruteForce,0
+9,13,SQL Injection,12,Infilteration,0
+9,13,SQL Injection,13,SQL Injection,0
+9,13,SQL Injection,14,SSH-Bruteforce,0
+9,14,SSH-Bruteforce,0,Benign,1
+9,14,SSH-Bruteforce,1,Bot,0
+9,14,SSH-Bruteforce,2,Brute Force -Web,0
+9,14,SSH-Bruteforce,3,Brute Force -XSS,0
+9,14,SSH-Bruteforce,4,DDOS attack-HOIC,0
+9,14,SSH-Bruteforce,5,DDOS attack-LOIC-UDP,0
+9,14,SSH-Bruteforce,6,DDoS attacks-LOIC-HTTP,0
+9,14,SSH-Bruteforce,7,DoS attacks-GoldenEye,0
+9,14,SSH-Bruteforce,8,DoS attacks-Hulk,0
+9,14,SSH-Bruteforce,9,DoS attacks-SlowHTTPTest,2
+9,14,SSH-Bruteforce,10,DoS attacks-Slowloris,0
+9,14,SSH-Bruteforce,11,FTP-BruteForce,0
+9,14,SSH-Bruteforce,12,Infilteration,0
+9,14,SSH-Bruteforce,13,SQL Injection,0
+9,14,SSH-Bruteforce,14,SSH-Bruteforce,13264
+10,0,Benign,0,Benign,296659
+10,0,Benign,1,Bot,55
+10,0,Benign,2,Brute Force -Web,0
+10,0,Benign,3,Brute Force -XSS,0
+10,0,Benign,4,DDOS attack-HOIC,7
+10,0,Benign,5,DDOS attack-LOIC-UDP,0
+10,0,Benign,6,DDoS attacks-LOIC-HTTP,275
+10,0,Benign,7,DoS attacks-GoldenEye,10
+10,0,Benign,8,DoS attacks-Hulk,8
+10,0,Benign,9,DoS attacks-SlowHTTPTest,0
+10,0,Benign,10,DoS attacks-Slowloris,40
+10,0,Benign,11,FTP-BruteForce,7
+10,0,Benign,12,Infilteration,1313
+10,0,Benign,13,SQL Injection,0
+10,0,Benign,14,SSH-Bruteforce,17
+10,1,Bot,0,Benign,17
+10,1,Bot,1,Bot,19590
+10,1,Bot,2,Brute Force -Web,0
+10,1,Bot,3,Brute Force -XSS,0
+10,1,Bot,4,DDOS attack-HOIC,0
+10,1,Bot,5,DDOS attack-LOIC-UDP,0
+10,1,Bot,6,DDoS attacks-LOIC-HTTP,0
+10,1,Bot,7,DoS attacks-GoldenEye,0
+10,1,Bot,8,DoS attacks-Hulk,0
+10,1,Bot,9,DoS attacks-SlowHTTPTest,0
+10,1,Bot,10,DoS attacks-Slowloris,0
+10,1,Bot,11,FTP-BruteForce,0
+10,1,Bot,12,Infilteration,0
+10,1,Bot,13,SQL Injection,0
+10,1,Bot,14,SSH-Bruteforce,0
+10,2,Brute Force -Web,0,Benign,34
+10,2,Brute Force -Web,1,Bot,0
+10,2,Brute Force -Web,2,Brute Force -Web,0
+10,2,Brute Force -Web,3,Brute Force -XSS,0
+10,2,Brute Force -Web,4,DDOS attack-HOIC,0
+10,2,Brute Force -Web,5,DDOS attack-LOIC-UDP,0
+10,2,Brute Force -Web,6,DDoS attacks-LOIC-HTTP,0
+10,2,Brute Force -Web,7,DoS attacks-GoldenEye,0
+10,2,Brute Force -Web,8,DoS attacks-Hulk,0
+10,2,Brute Force -Web,9,DoS attacks-SlowHTTPTest,0
+10,2,Brute Force -Web,10,DoS attacks-Slowloris,0
+10,2,Brute Force -Web,11,FTP-BruteForce,0
+10,2,Brute Force -Web,12,Infilteration,0
+10,2,Brute Force -Web,13,SQL Injection,0
+10,2,Brute Force -Web,14,SSH-Bruteforce,0
+10,3,Brute Force -XSS,0,Benign,12
+10,3,Brute Force -XSS,1,Bot,0
+10,3,Brute Force -XSS,2,Brute Force -Web,0
+10,3,Brute Force -XSS,3,Brute Force -XSS,0
+10,3,Brute Force -XSS,4,DDOS attack-HOIC,0
+10,3,Brute Force -XSS,5,DDOS attack-LOIC-UDP,0
+10,3,Brute Force -XSS,6,DDoS attacks-LOIC-HTTP,0
+10,3,Brute Force -XSS,7,DoS attacks-GoldenEye,0
+10,3,Brute Force -XSS,8,DoS attacks-Hulk,0
+10,3,Brute Force -XSS,9,DoS attacks-SlowHTTPTest,0
+10,3,Brute Force -XSS,10,DoS attacks-Slowloris,0
+10,3,Brute Force -XSS,11,FTP-BruteForce,0
+10,3,Brute Force -XSS,12,Infilteration,0
+10,3,Brute Force -XSS,13,SQL Injection,0
+10,3,Brute Force -XSS,14,SSH-Bruteforce,0
+10,4,DDOS attack-HOIC,0,Benign,5
+10,4,DDOS attack-HOIC,1,Bot,0
+10,4,DDOS attack-HOIC,2,Brute Force -Web,0
+10,4,DDOS attack-HOIC,3,Brute Force -XSS,0
+10,4,DDOS attack-HOIC,4,DDOS attack-HOIC,41430
+10,4,DDOS attack-HOIC,5,DDOS attack-LOIC-UDP,0
+10,4,DDOS attack-HOIC,6,DDoS attacks-LOIC-HTTP,0
+10,4,DDOS attack-HOIC,7,DoS attacks-GoldenEye,0
+10,4,DDOS attack-HOIC,8,DoS attacks-Hulk,0
+10,4,DDOS attack-HOIC,9,DoS attacks-SlowHTTPTest,0
+10,4,DDOS attack-HOIC,10,DoS attacks-Slowloris,0
+10,4,DDOS attack-HOIC,11,FTP-BruteForce,0
+10,4,DDOS attack-HOIC,12,Infilteration,0
+10,4,DDOS attack-HOIC,13,SQL Injection,0
+10,4,DDOS attack-HOIC,14,SSH-Bruteforce,0
+10,5,DDOS attack-LOIC-UDP,0,Benign,0
+10,5,DDOS attack-LOIC-UDP,1,Bot,0
+10,5,DDOS attack-LOIC-UDP,2,Brute Force -Web,0
+10,5,DDOS attack-LOIC-UDP,3,Brute Force -XSS,0
+10,5,DDOS attack-LOIC-UDP,4,DDOS attack-HOIC,0
+10,5,DDOS attack-LOIC-UDP,5,DDOS attack-LOIC-UDP,75
+10,5,DDOS attack-LOIC-UDP,6,DDoS attacks-LOIC-HTTP,1
+10,5,DDOS attack-LOIC-UDP,7,DoS attacks-GoldenEye,0
+10,5,DDOS attack-LOIC-UDP,8,DoS attacks-Hulk,0
+10,5,DDOS attack-LOIC-UDP,9,DoS attacks-SlowHTTPTest,0
+10,5,DDOS attack-LOIC-UDP,10,DoS attacks-Slowloris,0
+10,5,DDOS attack-LOIC-UDP,11,FTP-BruteForce,0
+10,5,DDOS attack-LOIC-UDP,12,Infilteration,0
+10,5,DDOS attack-LOIC-UDP,13,SQL Injection,0
+10,5,DDOS attack-LOIC-UDP,14,SSH-Bruteforce,0
+10,6,DDoS attacks-LOIC-HTTP,0,Benign,19
+10,6,DDoS attacks-LOIC-HTTP,1,Bot,0
+10,6,DDoS attacks-LOIC-HTTP,2,Brute Force -Web,0
+10,6,DDoS attacks-LOIC-HTTP,3,Brute Force -XSS,0
+10,6,DDoS attacks-LOIC-HTTP,4,DDOS attack-HOIC,0
+10,6,DDoS attacks-LOIC-HTTP,5,DDOS attack-LOIC-UDP,37
+10,6,DDoS attacks-LOIC-HTTP,6,DDoS attacks-LOIC-HTTP,27537
+10,6,DDoS attacks-LOIC-HTTP,7,DoS attacks-GoldenEye,0
+10,6,DDoS attacks-LOIC-HTTP,8,DoS attacks-Hulk,0
+10,6,DDoS attacks-LOIC-HTTP,9,DoS attacks-SlowHTTPTest,0
+10,6,DDoS attacks-LOIC-HTTP,10,DoS attacks-Slowloris,0
+10,6,DDoS attacks-LOIC-HTTP,11,FTP-BruteForce,0
+10,6,DDoS attacks-LOIC-HTTP,12,Infilteration,0
+10,6,DDoS attacks-LOIC-HTTP,13,SQL Injection,0
+10,6,DDoS attacks-LOIC-HTTP,14,SSH-Bruteforce,0
+10,7,DoS attacks-GoldenEye,0,Benign,0
+10,7,DoS attacks-GoldenEye,1,Bot,0
+10,7,DoS attacks-GoldenEye,2,Brute Force -Web,0
+10,7,DoS attacks-GoldenEye,3,Brute Force -XSS,0
+10,7,DoS attacks-GoldenEye,4,DDOS attack-HOIC,0
+10,7,DoS attacks-GoldenEye,5,DDOS attack-LOIC-UDP,0
+10,7,DoS attacks-GoldenEye,6,DDoS attacks-LOIC-HTTP,0
+10,7,DoS attacks-GoldenEye,7,DoS attacks-GoldenEye,2466
+10,7,DoS attacks-GoldenEye,8,DoS attacks-Hulk,528
+10,7,DoS attacks-GoldenEye,9,DoS attacks-SlowHTTPTest,0
+10,7,DoS attacks-GoldenEye,10,DoS attacks-Slowloris,6
+10,7,DoS attacks-GoldenEye,11,FTP-BruteForce,0
+10,7,DoS attacks-GoldenEye,12,Infilteration,0
+10,7,DoS attacks-GoldenEye,13,SQL Injection,0
+10,7,DoS attacks-GoldenEye,14,SSH-Bruteforce,0
+10,8,DoS attacks-Hulk,0,Benign,0
+10,8,DoS attacks-Hulk,1,Bot,0
+10,8,DoS attacks-Hulk,2,Brute Force -Web,0
+10,8,DoS attacks-Hulk,3,Brute Force -XSS,0
+10,8,DoS attacks-Hulk,4,DDOS attack-HOIC,0
+10,8,DoS attacks-Hulk,5,DDOS attack-LOIC-UDP,0
+10,8,DoS attacks-Hulk,6,DDoS attacks-LOIC-HTTP,0
+10,8,DoS attacks-Hulk,7,DoS attacks-GoldenEye,1
+10,8,DoS attacks-Hulk,8,DoS attacks-Hulk,15719
+10,8,DoS attacks-Hulk,9,DoS attacks-SlowHTTPTest,0
+10,8,DoS attacks-Hulk,10,DoS attacks-Slowloris,0
+10,8,DoS attacks-Hulk,11,FTP-BruteForce,0
+10,8,DoS attacks-Hulk,12,Infilteration,0
+10,8,DoS attacks-Hulk,13,SQL Injection,0
+10,8,DoS attacks-Hulk,14,SSH-Bruteforce,0
+10,9,DoS attacks-SlowHTTPTest,0,Benign,0
+10,9,DoS attacks-SlowHTTPTest,1,Bot,0
+10,9,DoS attacks-SlowHTTPTest,2,Brute Force -Web,0
+10,9,DoS attacks-SlowHTTPTest,3,Brute Force -XSS,0
+10,9,DoS attacks-SlowHTTPTest,4,DDOS attack-HOIC,0
+10,9,DoS attacks-SlowHTTPTest,5,DDOS attack-LOIC-UDP,0
+10,9,DoS attacks-SlowHTTPTest,6,DDoS attacks-LOIC-HTTP,0
+10,9,DoS attacks-SlowHTTPTest,7,DoS attacks-GoldenEye,0
+10,9,DoS attacks-SlowHTTPTest,8,DoS attacks-Hulk,0
+10,9,DoS attacks-SlowHTTPTest,9,DoS attacks-SlowHTTPTest,2925
+10,9,DoS attacks-SlowHTTPTest,10,DoS attacks-Slowloris,0
+10,9,DoS attacks-SlowHTTPTest,11,FTP-BruteForce,5961
+10,9,DoS attacks-SlowHTTPTest,12,Infilteration,0
+10,9,DoS attacks-SlowHTTPTest,13,SQL Injection,0
+10,9,DoS attacks-SlowHTTPTest,14,SSH-Bruteforce,0
+10,10,DoS attacks-Slowloris,0,Benign,7
+10,10,DoS attacks-Slowloris,1,Bot,0
+10,10,DoS attacks-Slowloris,2,Brute Force -Web,0
+10,10,DoS attacks-Slowloris,3,Brute Force -XSS,0
+10,10,DoS attacks-Slowloris,4,DDOS attack-HOIC,0
+10,10,DoS attacks-Slowloris,5,DDOS attack-LOIC-UDP,0
+10,10,DoS attacks-Slowloris,6,DDoS attacks-LOIC-HTTP,0
+10,10,DoS attacks-Slowloris,7,DoS attacks-GoldenEye,0
+10,10,DoS attacks-Slowloris,8,DoS attacks-Hulk,1
+10,10,DoS attacks-Slowloris,9,DoS attacks-SlowHTTPTest,0
+10,10,DoS attacks-Slowloris,10,DoS attacks-Slowloris,386
+10,10,DoS attacks-Slowloris,11,FTP-BruteForce,0
+10,10,DoS attacks-Slowloris,12,Infilteration,0
+10,10,DoS attacks-Slowloris,13,SQL Injection,0
+10,10,DoS attacks-Slowloris,14,SSH-Bruteforce,0
+10,11,FTP-BruteForce,0,Benign,0
+10,11,FTP-BruteForce,1,Bot,0
+10,11,FTP-BruteForce,2,Brute Force -Web,0
+10,11,FTP-BruteForce,3,Brute Force -XSS,0
+10,11,FTP-BruteForce,4,DDOS attack-HOIC,0
+10,11,FTP-BruteForce,5,DDOS attack-LOIC-UDP,0
+10,11,FTP-BruteForce,6,DDoS attacks-LOIC-HTTP,0
+10,11,FTP-BruteForce,7,DoS attacks-GoldenEye,0
+10,11,FTP-BruteForce,8,DoS attacks-Hulk,0
+10,11,FTP-BruteForce,9,DoS attacks-SlowHTTPTest,1040
+10,11,FTP-BruteForce,10,DoS attacks-Slowloris,0
+10,11,FTP-BruteForce,11,FTP-BruteForce,15132
+10,11,FTP-BruteForce,12,Infilteration,0
+10,11,FTP-BruteForce,13,SQL Injection,0
+10,11,FTP-BruteForce,14,SSH-Bruteforce,0
+10,12,Infilteration,0,Benign,7749
+10,12,Infilteration,1,Bot,1
+10,12,Infilteration,2,Brute Force -Web,0
+10,12,Infilteration,3,Brute Force -XSS,0
+10,12,Infilteration,4,DDOS attack-HOIC,1
+10,12,Infilteration,5,DDOS attack-LOIC-UDP,0
+10,12,Infilteration,6,DDoS attacks-LOIC-HTTP,16
+10,12,Infilteration,7,DoS attacks-GoldenEye,1
+10,12,Infilteration,8,DoS attacks-Hulk,7
+10,12,Infilteration,9,DoS attacks-SlowHTTPTest,0
+10,12,Infilteration,10,DoS attacks-Slowloris,3
+10,12,Infilteration,11,FTP-BruteForce,2
+10,12,Infilteration,12,Infilteration,2027
+10,12,Infilteration,13,SQL Injection,0
+10,12,Infilteration,14,SSH-Bruteforce,1
+10,13,SQL Injection,0,Benign,4
+10,13,SQL Injection,1,Bot,0
+10,13,SQL Injection,2,Brute Force -Web,0
+10,13,SQL Injection,3,Brute Force -XSS,0
+10,13,SQL Injection,4,DDOS attack-HOIC,0
+10,13,SQL Injection,5,DDOS attack-LOIC-UDP,0
+10,13,SQL Injection,6,DDoS attacks-LOIC-HTTP,0
+10,13,SQL Injection,7,DoS attacks-GoldenEye,0
+10,13,SQL Injection,8,DoS attacks-Hulk,0
+10,13,SQL Injection,9,DoS attacks-SlowHTTPTest,0
+10,13,SQL Injection,10,DoS attacks-Slowloris,0
+10,13,SQL Injection,11,FTP-BruteForce,0
+10,13,SQL Injection,12,Infilteration,0
+10,13,SQL Injection,13,SQL Injection,0
+10,13,SQL Injection,14,SSH-Bruteforce,0
+10,14,SSH-Bruteforce,0,Benign,0
+10,14,SSH-Bruteforce,1,Bot,0
+10,14,SSH-Bruteforce,2,Brute Force -Web,0
+10,14,SSH-Bruteforce,3,Brute Force -XSS,0
+10,14,SSH-Bruteforce,4,DDOS attack-HOIC,0
+10,14,SSH-Bruteforce,5,DDOS attack-LOIC-UDP,0
+10,14,SSH-Bruteforce,6,DDoS attacks-LOIC-HTTP,0
+10,14,SSH-Bruteforce,7,DoS attacks-GoldenEye,0
+10,14,SSH-Bruteforce,8,DoS attacks-Hulk,0
+10,14,SSH-Bruteforce,9,DoS attacks-SlowHTTPTest,0
+10,14,SSH-Bruteforce,10,DoS attacks-Slowloris,0
+10,14,SSH-Bruteforce,11,FTP-BruteForce,0
+10,14,SSH-Bruteforce,12,Infilteration,0
+10,14,SSH-Bruteforce,13,SQL Injection,0
+10,14,SSH-Bruteforce,14,SSH-Bruteforce,9929

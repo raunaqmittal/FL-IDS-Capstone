@@ -1,0 +1,396 @@
+[2026-09-01 06:21:53,896] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.schemas
+[2026-09-01 06:21:53,896] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.tables
+[2026-09-01 06:21:53,896] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.types
+[2026-09-01 06:21:53,896] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.constraints
+[2026-09-01 06:21:53,896] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.defaults
+[2026-09-01 06:21:53,896] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.comments
+[2026-09-01 06:21:53,896] 37 alembic.runtime.plugins - INFO - setup plugin alembic.autogenerate.checkconstraint_byname
+[2026-09-01 06:21:55,484] 268 flwr - WARNING - DEPRECATED FEATURE: flwr.simulation.start_simulation() is deprecated.
+	Instead, use the `flwr run` CLI command to start a local simulation in your Flower app, as shown for example below:
+
+		$ flwr new  # Create a new Flower app from a template
+
+		$ flwr run  # Run the Flower app in Simulation Mode
+
+	Using `start_simulation()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[2026-09-01 06:21:55,484] 215 flwr - INFO - Starting Flower simulation, config: num_rounds=30, no round_timeout
+[2026-09-01 06:22:06,774] 238 flwr - INFO - Flower VCE: Ray initialized with resources: {'node:127.0.0.1': 1.0, 'GPU': 1.0, 'memory': 6324346471.0, 'node:__internal_head__': 1.0, 'accelerator_type:G': 1.0, 'object_store_memory': 2710434201.0, 'CPU': 16.0}
+[2026-09-01 06:22:06,774] 244 flwr - INFO - Optimize your simulation with Flower VCE: https://flower.ai/docs/framework/how-to-run-simulations.html
+[2026-09-01 06:22:06,774] 267 flwr - INFO - Flower VCE: Resources for each Virtual Client: {'num_cpus': 1, 'num_gpus': 0.0}
+[2026-09-01 06:22:06,789] 313 flwr - INFO - Flower VCE: Creating VirtualClientEngineActorPool with 16 actors
+[2026-09-01 06:22:06,790] 91 flwr - INFO - [INIT]
+[2026-09-01 06:22:06,790] 272 flwr - INFO - Using initial global parameters provided by strategy
+[2026-09-01 06:22:06,790] 93 flwr - INFO - Starting evaluation of initial global parameters
+[2026-09-01 06:22:06,790] 105 flwr - INFO - Evaluation returned no results (`None`)
+[2026-09-01 06:22:06,790] 111 flwr - INFO - 
+[2026-09-01 06:22:06,790] 112 flwr - INFO - [ROUND 1]
+[2026-09-01 06:22:06,790] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:23:02,878] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:23:02,900] 251 flwr - WARNING - No fit_metrics_aggregation_fn provided
+[2026-09-01 06:23:02,900] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:23:09,301] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:23:09,305] 111 flwr - INFO - 
+[2026-09-01 06:23:09,305] 112 flwr - INFO - [ROUND 2]
+[2026-09-01 06:23:09,305] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:25:23,005] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:25:23,029] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:25:28,607] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:25:28,607] 111 flwr - INFO - 
+[2026-09-01 06:25:28,607] 112 flwr - INFO - [ROUND 3]
+[2026-09-01 06:25:28,607] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:26:25,802] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:26:25,824] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:26:30,399] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:26:30,399] 111 flwr - INFO - 
+[2026-09-01 06:26:30,399] 112 flwr - INFO - [ROUND 4]
+[2026-09-01 06:26:30,399] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:28:41,980] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:28:41,996] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:28:47,558] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:28:47,558] 111 flwr - INFO - 
+[2026-09-01 06:28:47,558] 112 flwr - INFO - [ROUND 5]
+[2026-09-01 06:28:47,558] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:29:44,297] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:29:44,318] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:29:49,803] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:29:49,803] 111 flwr - INFO - 
+[2026-09-01 06:29:49,803] 112 flwr - INFO - [ROUND 6]
+[2026-09-01 06:29:49,821] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:32:11,881] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:32:11,905] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:32:17,627] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:32:17,632] 111 flwr - INFO - 
+[2026-09-01 06:32:17,632] 112 flwr - INFO - [ROUND 7]
+[2026-09-01 06:32:17,632] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:34:20,250] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:34:20,273] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:34:23,460] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:34:23,460] 111 flwr - INFO - 
+[2026-09-01 06:34:23,460] 112 flwr - INFO - [ROUND 8]
+[2026-09-01 06:34:23,460] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:36:25,353] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:36:25,372] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:36:29,630] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:36:29,630] 111 flwr - INFO - 
+[2026-09-01 06:36:29,630] 112 flwr - INFO - [ROUND 9]
+[2026-09-01 06:36:29,630] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:37:19,499] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:37:19,531] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:37:21,790] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:37:21,790] 111 flwr - INFO - 
+[2026-09-01 06:37:21,790] 112 flwr - INFO - [ROUND 10]
+[2026-09-01 06:37:21,790] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:38:49,904] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:38:49,921] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:38:52,564] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:38:52,564] 111 flwr - INFO - 
+[2026-09-01 06:38:52,564] 112 flwr - INFO - [ROUND 11]
+[2026-09-01 06:38:52,564] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:39:27,317] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:39:27,336] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:39:32,676] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:39:32,676] 111 flwr - INFO - 
+[2026-09-01 06:39:32,676] 112 flwr - INFO - [ROUND 12]
+[2026-09-01 06:39:32,676] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:41:48,344] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:41:48,364] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:41:50,661] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:41:50,661] 111 flwr - INFO - 
+[2026-09-01 06:41:50,661] 112 flwr - INFO - [ROUND 13]
+[2026-09-01 06:41:50,661] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:43:25,707] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:43:25,727] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:43:30,859] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:43:30,859] 111 flwr - INFO - 
+[2026-09-01 06:43:30,859] 112 flwr - INFO - [ROUND 14]
+[2026-09-01 06:43:30,859] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:44:57,301] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:44:57,324] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:45:01,593] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:45:01,593] 111 flwr - INFO - 
+[2026-09-01 06:45:01,593] 112 flwr - INFO - [ROUND 15]
+[2026-09-01 06:45:01,593] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:46:34,124] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:46:34,141] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:46:36,969] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:46:36,969] 111 flwr - INFO - 
+[2026-09-01 06:46:36,969] 112 flwr - INFO - [ROUND 16]
+[2026-09-01 06:46:36,969] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:48:28,869] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:48:28,889] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:48:33,812] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:48:33,812] 111 flwr - INFO - 
+[2026-09-01 06:48:33,812] 112 flwr - INFO - [ROUND 17]
+[2026-09-01 06:48:33,812] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:51:01,555] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:51:01,579] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:51:04,395] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:51:04,396] 111 flwr - INFO - 
+[2026-09-01 06:51:04,396] 112 flwr - INFO - [ROUND 18]
+[2026-09-01 06:51:04,396] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:53:20,887] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:53:20,917] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:53:25,763] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:53:25,764] 111 flwr - INFO - 
+[2026-09-01 06:53:25,764] 112 flwr - INFO - [ROUND 19]
+[2026-09-01 06:53:25,764] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:54:32,446] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:54:32,478] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:54:37,806] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:54:37,806] 111 flwr - INFO - 
+[2026-09-01 06:54:37,806] 112 flwr - INFO - [ROUND 20]
+[2026-09-01 06:54:37,806] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:55:18,124] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:55:18,141] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:55:24,272] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:55:24,272] 111 flwr - INFO - 
+[2026-09-01 06:55:24,272] 112 flwr - INFO - [ROUND 21]
+[2026-09-01 06:55:24,272] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:57:08,670] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:57:08,695] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:57:14,872] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:57:14,872] 111 flwr - INFO - 
+[2026-09-01 06:57:14,873] 112 flwr - INFO - [ROUND 22]
+[2026-09-01 06:57:14,873] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:58:12,759] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 06:58:12,780] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 06:58:15,637] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 06:58:15,638] 111 flwr - INFO - 
+[2026-09-01 06:58:15,638] 112 flwr - INFO - [ROUND 23]
+[2026-09-01 06:58:15,638] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:00:34,337] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 07:00:34,359] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:00:37,040] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 07:00:37,040] 111 flwr - INFO - 
+[2026-09-01 07:00:37,040] 112 flwr - INFO - [ROUND 24]
+[2026-09-01 07:00:37,040] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:01:38,166] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 07:01:38,187] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:01:45,241] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 07:01:45,241] 111 flwr - INFO - 
+[2026-09-01 07:01:45,241] 112 flwr - INFO - [ROUND 25]
+[2026-09-01 07:01:45,241] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:04:08,299] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 07:04:08,336] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:04:14,893] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 07:04:14,893] 111 flwr - INFO - 
+[2026-09-01 07:04:14,893] 112 flwr - INFO - [ROUND 26]
+[2026-09-01 07:04:14,893] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:06:31,470] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 07:06:31,490] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:06:37,764] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 07:06:37,764] 111 flwr - INFO - 
+[2026-09-01 07:06:37,765] 112 flwr - INFO - [ROUND 27]
+[2026-09-01 07:06:37,765] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:07:35,017] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 07:07:35,038] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:07:37,514] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 07:07:37,514] 111 flwr - INFO - 
+[2026-09-01 07:07:37,514] 112 flwr - INFO - [ROUND 28]
+[2026-09-01 07:07:37,514] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:08:39,751] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 07:08:39,772] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:08:43,111] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 07:08:43,112] 111 flwr - INFO - 
+[2026-09-01 07:08:43,112] 112 flwr - INFO - [ROUND 29]
+[2026-09-01 07:08:43,112] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:09:27,748] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 07:09:27,768] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:09:31,097] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 07:09:31,097] 111 flwr - INFO - 
+[2026-09-01 07:09:31,097] 112 flwr - INFO - [ROUND 30]
+[2026-09-01 07:09:31,097] 221 flwr - INFO - configure_fit: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:11:49,569] 235 flwr - INFO - aggregate_fit: received 20 results and 0 failures
+[2026-09-01 07:11:49,590] 175 flwr - INFO - configure_evaluate: strategy sampled 20 clients (out of 50)
+[2026-09-01 07:11:55,724] 189 flwr - INFO - aggregate_evaluate: received 20 results and 0 failures
+[2026-09-01 07:11:55,725] 491 flwr - INFO - 
+[2026-09-01 07:11:55,725] 492 flwr - INFO - [SUMMARY]
+[2026-09-01 07:11:55,727] 493 flwr - INFO - Run finished 30 round(s) in 2988.94s
+[2026-09-01 07:11:55,741] 495 flwr - INFO - 	History (loss, distributed):
+[2026-09-01 07:11:55,741] 495 flwr - INFO - 		round 1: 0.1289120870983318
+[2026-09-01 07:11:55,741] 495 flwr - INFO - 		round 2: 0.10480127820923991
+[2026-09-01 07:11:55,741] 495 flwr - INFO - 		round 3: 0.09003687975333792
+[2026-09-01 07:11:55,741] 495 flwr - INFO - 		round 4: 0.06507800809498855
+[2026-09-01 07:11:55,741] 495 flwr - INFO - 		round 5: 0.08537280812043722
+[2026-09-01 07:11:55,741] 495 flwr - INFO - 		round 6: 0.08318418097914533
+[2026-09-01 07:11:55,741] 495 flwr - INFO - 		round 7: 0.06971717296022091
+[2026-09-01 07:11:55,741] 495 flwr - INFO - 		round 8: 0.16018389573240044
+[2026-09-01 07:11:55,741] 495 flwr - INFO - 		round 9: 0.11507107788232135
+[2026-09-01 07:11:55,743] 495 flwr - INFO - 		round 10: 0.14192248410466538
+[2026-09-01 07:11:55,743] 495 flwr - INFO - 		round 11: 0.0814027892846725
+[2026-09-01 07:11:55,743] 495 flwr - INFO - 		round 12: 0.06813393603731181
+[2026-09-01 07:11:55,743] 495 flwr - INFO - 		round 13: 0.07942341718410653
+[2026-09-01 07:11:55,743] 495 flwr - INFO - 		round 14: 0.12048459521058194
+[2026-09-01 07:11:55,743] 495 flwr - INFO - 		round 15: 0.11948698346748224
+[2026-09-01 07:11:55,743] 495 flwr - INFO - 		round 16: 0.06617152218191553
+[2026-09-01 07:11:55,743] 495 flwr - INFO - 		round 17: 0.12179378055894315
+[2026-09-01 07:11:55,743] 495 flwr - INFO - 		round 18: 0.09675053880504743
+[2026-09-01 07:11:55,743] 495 flwr - INFO - 		round 19: 0.08238179000647071
+[2026-09-01 07:11:55,743] 495 flwr - INFO - 		round 20: 0.053885377659107635
+[2026-09-01 07:11:55,744] 495 flwr - INFO - 		round 21: 0.060233710414538344
+[2026-09-01 07:11:55,744] 495 flwr - INFO - 		round 22: 0.11010736138441812
+[2026-09-01 07:11:55,744] 495 flwr - INFO - 		round 23: 0.0855107969505273
+[2026-09-01 07:11:55,744] 495 flwr - INFO - 		round 24: 0.03989147491736782
+[2026-09-01 07:11:55,744] 495 flwr - INFO - 		round 25: 0.05664094721047685
+[2026-09-01 07:11:55,744] 495 flwr - INFO - 		round 26: 0.05800255680571042
+[2026-09-01 07:11:55,744] 495 flwr - INFO - 		round 27: 0.24412035246961025
+[2026-09-01 07:11:55,744] 495 flwr - INFO - 		round 28: 0.18499624708721205
+[2026-09-01 07:11:55,744] 495 flwr - INFO - 		round 29: 0.07672823585763554
+[2026-09-01 07:11:55,744] 495 flwr - INFO - 		round 30: 0.06696456741318658
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	History (metrics, distributed, fit):
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	{'aggregation_time_seconds': [(1, 0.023381599923595786),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (2, 0.021560999797657132),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (3, 0.020380200119689107),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (4, 0.019531700061634183),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (5, 0.019797799875959754),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (6, 0.018715500133112073),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (7, 0.020630900049582124),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (8, 0.019118799827992916),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (9, 0.020048199919983745),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (10, 0.018700500018894672),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (11, 0.019129199907183647),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (12, 0.019144600024446845),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (13, 0.019053500145673752),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (14, 0.019394199829548597),
+[2026-09-01 07:11:55,745] 495 flwr - INFO - 	                              (15, 0.018429100047796965),
+[2026-09-01 07:11:55,746] 495 flwr - INFO - 	                              (16, 0.02038830006495118),
+[2026-09-01 07:11:55,746] 495 flwr - INFO - 	                              (17, 0.023074900032952428),
+[2026-09-01 07:11:55,746] 495 flwr - INFO - 	                              (18, 0.019794899970293045),
+[2026-09-01 07:11:55,746] 495 flwr - INFO - 	                              (19, 0.02137929992750287),
+[2026-09-01 07:11:55,746] 495 flwr - INFO - 	                              (20, 0.019770900020375848),
+[2026-09-01 07:11:55,746] 495 flwr - INFO - 	                              (21, 0.024755400139838457),
+[2026-09-01 07:11:55,746] 495 flwr - INFO - 	                              (22, 0.020145899849012494),
+[2026-09-01 07:11:55,746] 495 flwr - INFO - 	                              (23, 0.02198150008916855),
+[2026-09-01 07:11:55,746] 495 flwr - INFO - 	                              (24, 0.02022549998946488),
+[2026-09-01 07:11:55,746] 495 flwr - INFO - 	                              (25, 0.03711250005289912),
+[2026-09-01 07:11:55,746] 495 flwr - INFO - 	                              (26, 0.02053810004144907),
+[2026-09-01 07:11:55,747] 495 flwr - INFO - 	                              (27, 0.021078200079500675),
+[2026-09-01 07:11:55,747] 495 flwr - INFO - 	                              (28, 0.020689399912953377),
+[2026-09-01 07:11:55,747] 495 flwr - INFO - 	                              (29, 0.019697299925610423),
+[2026-09-01 07:11:55,747] 495 flwr - INFO - 	                              (30, 0.0208575997967273)]}
+[2026-09-01 07:11:55,747] 495 flwr - INFO - 	History (metrics, distributed, evaluate):
+[2026-09-01 07:11:55,747] 495 flwr - INFO - 	{'macro_f1': [(1, 0.45434494250343604),
+[2026-09-01 07:11:55,747] 495 flwr - INFO - 	              (2, 0.5523240532442756),
+[2026-09-01 07:11:55,747] 495 flwr - INFO - 	              (3, 0.5745690646662126),
+[2026-09-01 07:11:55,747] 495 flwr - INFO - 	              (4, 0.5742237341068814),
+[2026-09-01 07:11:55,747] 495 flwr - INFO - 	              (5, 0.5322035634468745),
+[2026-09-01 07:11:55,747] 495 flwr - INFO - 	              (6, 0.5802601348905999),
+[2026-09-01 07:11:55,747] 495 flwr - INFO - 	              (7, 0.5831178877455561),
+[2026-09-01 07:11:55,748] 495 flwr - INFO - 	              (8, 0.5597605604189104),
+[2026-09-01 07:11:55,748] 495 flwr - INFO - 	              (9, 0.5835328933548033),
+[2026-09-01 07:11:55,748] 495 flwr - INFO - 	              (10, 0.611055883648361),
+[2026-09-01 07:11:55,748] 495 flwr - INFO - 	              (11, 0.5893400650851179),
+[2026-09-01 07:11:55,748] 495 flwr - INFO - 	              (12, 0.5889331841870069),
+[2026-09-01 07:11:55,748] 495 flwr - INFO - 	              (13, 0.5990954289386295),
+[2026-09-01 07:11:55,748] 495 flwr - INFO - 	              (14, 0.5198503168460665),
+[2026-09-01 07:11:55,748] 495 flwr - INFO - 	              (15, 0.5020065452566205),
+[2026-09-01 07:11:55,748] 495 flwr - INFO - 	              (16, 0.6331479660435803),
+[2026-09-01 07:11:55,748] 495 flwr - INFO - 	              (17, 0.6112123502763852),
+[2026-09-01 07:11:55,748] 495 flwr - INFO - 	              (18, 0.5967139144471492),
+[2026-09-01 07:11:55,748] 495 flwr - INFO - 	              (19, 0.5902411962173194),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	              (20, 0.6074314325865361),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	              (21, 0.6013373123637051),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	              (22, 0.6108883140483895),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	              (23, 0.6086776059947513),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	              (24, 0.6207872421850577),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	              (25, 0.5974577318694589),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	              (26, 0.5967826992669543),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	              (27, 0.5019463337776566),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	              (28, 0.5050523628869317),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	              (29, 0.6125671365691596),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	              (30, 0.6152548433539319)],
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	 'target_class_accuracy': [(1, 0.9999127308269626),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	                           (2, 0.9998484427492486),
+[2026-09-01 07:11:55,749] 495 flwr - INFO - 	                           (3, 0.9998381502890173),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (4, 0.9998460472634901),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (5, 0.9997973246858533),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (6, 0.999871432244793),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (7, 0.9998790737045771),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (8, 1.0),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (9, 1.0),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (10, 1.0),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (11, 1.0),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (12, 1.0),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (13, 1.0),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (14, 1.0),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (15, 1.0),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (16, 1.0),
+[2026-09-01 07:11:55,751] 495 flwr - INFO - 	                           (17, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (18, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (19, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (20, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (21, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (22, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (23, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (24, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (25, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (26, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (27, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (28, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (29, 1.0),
+[2026-09-01 07:11:55,752] 495 flwr - INFO - 	                           (30, 1.0)],
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	 'val_accuracy': [(1, 0.9796678221693104),
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	                  (2, 0.9770509864449225),
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	                  (3, 0.9750719936159878),
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	                  (4, 0.9812684188492959),
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	                  (5, 0.9774970674574621),
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	                  (6, 0.982284088651418),
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	                  (7, 0.98519818089152),
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	                  (8, 0.9687431270487941),
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	                  (9, 0.9671631636752469),
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	                  (10, 0.9654279570119171),
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	                  (11, 0.9854986068714411),
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	                  (12, 0.9790748749556556),
+[2026-09-01 07:11:55,753] 495 flwr - INFO - 	                  (13, 0.9806800975423975),
+[2026-09-01 07:11:55,754] 495 flwr - INFO - 	                  (14, 0.9768883891669387),
+[2026-09-01 07:11:55,754] 495 flwr - INFO - 	                  (15, 0.9576720368067244),
+[2026-09-01 07:11:55,754] 495 flwr - INFO - 	                  (16, 0.9835325251835411),
+[2026-09-01 07:11:55,754] 495 flwr - INFO - 	                  (17, 0.9748574411068179),
+[2026-09-01 07:11:55,754] 495 flwr - INFO - 	                  (18, 0.9781315021864563),
+[2026-09-01 07:11:55,754] 495 flwr - INFO - 	                  (19, 0.9717172671560819),
+[2026-09-01 07:11:55,754] 495 flwr - INFO - 	                  (20, 0.981542110800873),
+[2026-09-01 07:11:55,754] 495 flwr - INFO - 	                  (21, 0.9834858985706819),
+[2026-09-01 07:11:55,754] 495 flwr - INFO - 	                  (22, 0.9715711729413004),
+[2026-09-01 07:11:55,754] 495 flwr - INFO - 	                  (23, 0.9774234064224254),
+[2026-09-01 07:11:55,754] 495 flwr - INFO - 	                  (24, 0.9893260938231939),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                  (25, 0.9849284643549158),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                  (26, 0.9849946681777025),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                  (27, 0.9284538973339048),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                  (28, 0.9526700787535797),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                  (29, 0.9756430116818448),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                  (30, 0.9795656216132954)],
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	 'weighted_f1': [(1, 0.9761531137585429),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                 (2, 0.9750102736999182),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                 (3, 0.9709100134404298),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                 (4, 0.9780034665350406),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                 (5, 0.9741735361929513),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                 (6, 0.9798492372175053),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                 (7, 0.982621045497768),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                 (8, 0.9666264726637857),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                 (9, 0.9609362778681283),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                 (10, 0.9610278373211657),
+[2026-09-01 07:11:55,755] 495 flwr - INFO - 	                 (11, 0.9842251547648625),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (12, 0.9771014164581191),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (13, 0.9765985578740014),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (14, 0.9739139625933644),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (15, 0.9525526278307707),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (16, 0.9809242370923156),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (17, 0.9692532617198004),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (18, 0.974931139880329),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (19, 0.9697001330036473),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (20, 0.9786673600162773),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (21, 0.9817899834689501),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (22, 0.9683713549678163),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (23, 0.9743430359712241),
+[2026-09-01 07:11:55,757] 495 flwr - INFO - 	                 (24, 0.9871760286592307),
+[2026-09-01 07:11:55,758] 495 flwr - INFO - 	                 (25, 0.9825960760281913),
+[2026-09-01 07:11:55,758] 495 flwr - INFO - 	                 (26, 0.9827269115426707),
+[2026-09-01 07:11:55,758] 495 flwr - INFO - 	                 (27, 0.9223189769609609),
+[2026-09-01 07:11:55,758] 495 flwr - INFO - 	                 (28, 0.9509595235784432),
+[2026-09-01 07:11:55,758] 495 flwr - INFO - 	                 (29, 0.972921113119907),
+[2026-09-01 07:11:55,758] 495 flwr - INFO - 	                 (30, 0.975527603921211)]}
+[2026-09-01 07:11:55,758] 496 flwr - INFO - 
