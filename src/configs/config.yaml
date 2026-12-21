@@ -15,7 +15,7 @@ model:
 federated:
   num_clients: 50             # Total simulated IoT edge gateways (matches 50 on-disk shards)
   clients_per_round: 20       # 40% sampling per round — standard FL setup
-  num_rounds: 30              # 10 clean + 20 attack rounds (attack_start_round=11)
+  num_rounds: 50              # 10 clean + 40 attack rounds (attack_start_round=11)
   local_epochs: 3             # 3 epochs per round for stable convergence
   learning_rate: 0.001        # Adam default
   batch_size: 512             # RTX 3050Ti: larger batches = better GPU utilisation for tiny MLP

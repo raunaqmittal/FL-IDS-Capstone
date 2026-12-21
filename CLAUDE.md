@@ -48,7 +48,7 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 4. **Honest results:** every number in a doc or reply must come from a result file you opened; name the file. Call something "better" only when a run shows it, and mention missing seeds or short runs.
 5. **Comparable results:** compare runs only when dataset, starting weights, attack start round, evaluation data and round count all match.
 6. **Protect data:** before running a script or test, check what it writes. Get the user's approval before deleting or overwriting anything in `artifacts/`.
-7. **Long runs:** a 30-round experiment takes roughly 35 minutes or more on GPU. Ask before starting one; use 2 rounds for a smoke test.
+7. **Long runs:** a 50-round experiment takes about 5 to 6 minutes on GPU, a full suite takes hours. Ask before starting one; use 2 rounds for a smoke test.
 8. **Docs:** update a doc only when your change makes it wrong or the user asks.
 9. **Reports:** short and plain. Say what changed, how it was checked, and what is still unverified.
 
@@ -104,7 +104,7 @@ artifacts/
 ## Aarush's work
 Merged through pull request #5 (2026-12-21). `client.py` is his version (multi-class label flip with `source_classes` and `label_flip_rate`, confusion-matrix `evaluate()`) plus our fixes. `aggregator.py` has his constructor overrides and `client_detection.csv` telemetry. His Ray runner is `tests/test_50_client_simulation.py`.
 
-Not yet used by the main runner (`training_pipeline.py`): his evaluation, telemetry, run folders and seeds. Backdoor success rate (`compute_asr`) is still never called.
+The main runner (`training_pipeline.py`) has its own versions of these: a `seed` argument, `metrics<suffix>.csv` (per-class table), `client_detection<suffix>.csv` (every one of our defences) and an `asr` column for backdoor runs. Not used: his run folders.
 
 ## Docs folder
 When a doc and the code disagree, trust the code and `config.yaml`.
@@ -142,7 +142,7 @@ Remove an entry once it is fixed.
 8. **`scripts/reset_artifacts.py`, the four `run_*_queue.ps1`, the three paper scripts and the notebooks use old paths or arguments.**
 
 ## Tests
-`python -m pytest` is safe and green (120 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
+`python -m pytest` is safe and green (132 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
 
 Every run of any `src` code creates a log file in `src/logs/`; delete the ones you create.
 
@@ -156,6 +156,9 @@ python -m pytest -q
 # One experiment, then a suite (long). Suites: clean, label_flip, backdoor, min_max, lie, mimicry, ablation, all
 python -c "from src.pipelines.training_pipeline import run_experiment; run_experiment(results_suffix='_my_run', strategy_name='triage')"
 python run_all_experiments.py --exp clean
+# Clean baselines for every strategy, then the attack sanity check (fedavg_uniform, 30% attackers), both datasets
+python run_baselines.py
+python run_attack_sanity.py
 
 # Rebuild the current dataset (1-2 min once its raw parquet exists; overwrites its shards and preprocessed files)
 python -m src.pipelines.data_pipeline

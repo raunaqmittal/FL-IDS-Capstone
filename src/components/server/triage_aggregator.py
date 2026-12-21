@@ -107,6 +107,7 @@ class TriageAggregator(fl.server.strategy.Strategy):
             rep = self._ema(ids, scores)
             trust = temperature_scaled_softmax(rep, self.temperature)
             final = project_capped_simplex(trust, self.cap_t)
+            self.last_flagged, self.last_weights = scores < self.mad_threshold, final
 
             # Stage 4: weighted aggregation across all layers
             agg = [

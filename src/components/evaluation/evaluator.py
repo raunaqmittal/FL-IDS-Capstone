@@ -71,6 +71,21 @@ def compute_asr(model, trigger_loader, benign_class_idx: int = 0) -> float:
     return classified_benign / total if total > 0 else 0.0
 
 
+def backdoor_success_rate(model, X: np.ndarray, y: np.ndarray, attack_cfg: dict) -> float:
+    """
+    Stamp the backdoor trigger on every test row that is not the target (benign) class
+    and return the share the model then calls benign. X itself is not changed.
+    """
+    import torch
+    from torch.utils.data import DataLoader, TensorDataset
+
+    target = attack_cfg["target_class"]
+    X_trigger = X[y != target].copy()
+    X_trigger[:, attack_cfg["trigger_feature_idx"]] = attack_cfg["trigger_values"]
+    rows = TensorDataset(torch.tensor(X_trigger), torch.zeros(len(X_trigger)))
+    return compute_asr(model, DataLoader(rows, batch_size=8192), target)
+
+
 def log_round_results(server_round: int, metrics: dict, filename: str = "round_results.csv") -> None:
     path = RESULTS_DIR / filename
     file_exists = path.exists()
@@ -78,13 +93,14 @@ def log_round_results(server_round: int, metrics: dict, filename: str = "round_r
     with open(path, "a", newline="") as f:
         writer = csv.writer(f)
         if not file_exists:
-            writer.writerow(["round", "accuracy", "macro_f1", "weighted_f1", "fpr"])
+            writer.writerow(["round", "accuracy", "macro_f1", "weighted_f1", "fpr", "asr"])
         writer.writerow([
             server_round,
             round(metrics.get("accuracy", 0), 6),
             round(metrics.get("macro_f1", 0), 6),
             round(metrics.get("weighted_f1", 0), 6),
             round(metrics.get("fpr", 0), 6),
+            round(metrics["asr"], 6) if "asr" in metrics else "",   # backdoor runs only
         ])
 
 
@@ -98,3 +114,17 @@ def log_trust_scores(server_round: int, trust_scores: dict, filename: str = "tru
             writer.writerow(["round", "client_id", "trust_score"])
         for cid, score in trust_scores.items():
             writer.writerow([server_round, cid, round(float(score), 6)])
+
+
+def log_client_detection(server_round: int, client_ids, malicious_ids: set, flagged, weights,
+                         filename: str = "client_detection.csv") -> None:
+    """One row per sampled client: was it malicious, was it flagged, and its weight in the average."""
+    path = RESULTS_DIR / filename
+    file_exists = path.exists()
+
+    with open(path, "a", newline="") as f:
+        writer = csv.writer(f)
+        if not file_exists:
+            writer.writerow(["round", "client_id", "is_malicious", "flagged", "weight"])
+        for cid, is_flagged, weight in zip(client_ids, flagged, weights):
+            writer.writerow([server_round, cid, int(cid in malicious_ids), int(is_flagged), round(float(weight), 6)])

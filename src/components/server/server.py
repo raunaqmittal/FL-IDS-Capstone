@@ -5,7 +5,7 @@ import flwr as fl
 import numpy as np
 import torch
 from flwr.common import Parameters, Scalar, ndarrays_to_parameters, parameters_to_ndarrays
-from src.components.evaluation.evaluator import compute_metrics
+from src.components.evaluation.evaluator import compute_metrics, backdoor_success_rate
 
 from src.configs.config import CONFIG
 from src.configs.paths import PREPROCESSED_DIR
@@ -15,11 +15,11 @@ from src.components.model.model import MLPClassifier, get_model_parameters, set_
 from src.components.server.aggregator import RobustFLIDSStrategy
 
 
-def get_initial_parameters() -> Parameters:
+def get_initial_parameters(seed: Optional[int] = None) -> Parameters:
     try:
         # FL starts from random weights. Starting from the centralized baseline would leak
         # every client's data into round 0. The seed makes all strategies start equal.
-        torch.manual_seed(CONFIG["data"]["random_seed"])
+        torch.manual_seed(CONFIG["data"]["random_seed"] if seed is None else seed)
         model_cfg = CONFIG["model"]
         model = MLPClassifier(
             input_dim=model_cfg["input_dim"],
@@ -72,6 +72,12 @@ def server_evaluate_fn(
 
         metrics = compute_metrics(y_test, preds)
 
+        # Backdoor runs also report how often a triggered attack row is called benign.
+        extra = {}
+        attack = CONFIG["attack"]
+        if attack["attacker_ratio"] > 0 and attack["attack_type"] in ("backdoor", "both"):
+            extra["asr"] = backdoor_success_rate(model, X_test, y_test, attack)
+
         logging.info(
             f"[Server] Round {server_round} — loss={loss:.4f}, "
             f"macro_f1={metrics['macro_f1']:.4f}, "
@@ -85,6 +91,8 @@ def server_evaluate_fn(
             "accuracy":    metrics["accuracy"],
             "fpr":         metrics["fpr"],
             "round":       server_round,
+            "predictions": preds,      # used for the per-class table after the last round
+            **extra,
         }
 
     except Exception as e:

@@ -562,6 +562,7 @@ class RobustFLIDSStrategy(
                 for _, fit_result in results
             ], dtype=bool)
             flagged_flags = mad_scores < self.mad_threshold
+            self.last_flagged, self.last_weights = flagged_flags, final_weights
             detection_tp = int(np.logical_and(malicious_flags, flagged_flags).sum())
             detection_fp = int(np.logical_and(~malicious_flags, flagged_flags).sum())
             detection_fn = int(np.logical_and(malicious_flags, ~flagged_flags).sum())

@@ -56,3 +56,47 @@ def test_metrics_table_has_per_class_rows_and_overall_rows(tmp_path):
     assert round(t.loc["ddos", "precision"], 4) == 0.6667
     assert round(t.loc["accuracy", "f1-score"], 4) == 0.8333
     assert round(t.loc["macro avg", "recall"], 4) == 0.875
+
+
+def test_round_results_include_backdoor_success_rate(tmp_path, monkeypatch):
+    monkeypatch.setattr(evaluator, "RESULTS_DIR", tmp_path)
+    row = {"accuracy": 0.9, "macro_f1": 0.5, "weighted_f1": 0.9, "fpr": 0.01, "asr": 0.25}
+    evaluator.log_round_results(1, row, filename="rounds.csv")
+    header, line = (tmp_path / "rounds.csv").read_text().strip().split("\n")
+    assert header.split(",")[-1] == "asr"
+    assert line.split(",")[-1] == "0.25"
+
+
+def test_client_detection_log_has_one_row_per_client(tmp_path, monkeypatch):
+    import pandas as pd
+    monkeypatch.setattr(evaluator, "RESULTS_DIR", tmp_path)
+
+    evaluator.log_client_detection(
+        11, client_ids=[7, 3, 9], malicious_ids={3}, flagged=np.array([False, True, False]),
+        weights=np.array([0.5, 0.0, 0.5]), filename="detection.csv",
+    )
+
+    t = pd.read_csv(tmp_path / "detection.csv")
+    assert list(t.columns) == ["round", "client_id", "is_malicious", "flagged", "weight"]
+    assert t["client_id"].tolist() == [7, 3, 9]
+    assert t["is_malicious"].tolist() == [0, 1, 0]
+    assert t["flagged"].tolist() == [0, 1, 0]
+    assert t["weight"].tolist() == [0.5, 0.0, 0.5]
+
+
+class _TriggerModel(torch.nn.Module):
+    """Predicts class 0 (benign) when feature 0 carries the trigger value, class 1 otherwise."""
+    def forward(self, x):
+        benign = (x[:, 0] > 5).float()
+        return torch.stack([benign, 1 - benign], dim=1)
+
+
+def test_backdoor_success_rate_counts_triggered_attack_rows_called_benign():
+    X = np.zeros((10, 4), dtype=np.float32)
+    y = np.array([0, 0, 1, 1, 1, 1, 1, 1, 1, 1])
+    attack = {"trigger_feature_idx": [0], "trigger_values": [9.0], "target_class": 0}
+
+    assert evaluator.backdoor_success_rate(_TriggerModel(), X, y, attack) == 1.0
+    attack["trigger_values"] = [1.0]          # a trigger the model does not react to
+    assert evaluator.backdoor_success_rate(_TriggerModel(), X, y, attack) == 0.0
+    assert X.sum() == 0                       # the real test rows are not modified

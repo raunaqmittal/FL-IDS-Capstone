@@ -15,7 +15,7 @@
 | Block | Key values |
 |---|---|
 | `model` | hidden layers 256, 128, 64; dropout 0.2. `input_dim` and `num_classes` are placeholders, replaced from the dataset's `meta.json` |
-| `federated` | 50 clients, 20 per round, 30 rounds, 3 local epochs, Adam, learning rate 0.001, batch 512 |
+| `federated` | 50 clients, 20 per round, 50 rounds, 3 local epochs, Adam, learning rate 0.001, batch 512 |
 | `data` | `dataset` (default `nf_ton_iot_v2`), Dirichlet alpha 0.5, client validation share 0.2, seed 42 |
 | `datasets` | per dataset: `benign_class`, `flip_source_class`, optional `max_rows_per_class` (200,000) |
 | `attack` | `attacker_ratio` (0 by default), `attack_start_round` 11, `attack_type`, backdoor trigger settings, `lie_z_clip` 2.0, `trust_rounds` 5, `strike_attack_type` |
@@ -106,7 +106,7 @@ Client config keys: `device`, `local_epochs`, `lr`, `weight_decay`, `num_classes
 | `server.py` | `get_initial_parameters()` (seeded random weights) and `server_evaluate_fn()` (scores the global model on `test_set.npz`) |
 
 ## 7. Evaluation: `src/components/evaluation/evaluator.py`
-`compute_metrics` (accuracy, macro F1, weighted F1, mean per-class false-positive rate, confusion matrix), `compute_asr` (never called), `log_round_results`, `log_trust_scores`.
+`compute_metrics` (accuracy, macro F1, weighted F1, mean per-class false-positive rate, confusion matrix), `save_metrics_table` (per-class precision, recall, F1), `backdoor_success_rate` (uses `compute_asr`), `log_round_results`, `log_trust_scores`, `log_client_detection`.
 
 ## 8. Pipelines: `src/pipelines/`
 
@@ -114,7 +114,7 @@ Client config keys: `device`, `local_epochs`, `lr`, `weight_decay`, `num_classes
 |---|---|
 | `data_pipeline.py` | Section 3.2 |
 | `centralized_training_pipeline.py` | Trains the MLP on all clients' training rows. Chooses the best epoch on `val_set.npz`, reports the test score once, saves `baseline_mlp.pth`. A reference only |
-| `training_pipeline.py` | The federated loop, without Ray. `run_experiment(results_suffix, strategy_name)`: sample 20 clients, train each, apply colluding attacks, aggregate, score on the test set, append to `round_results<suffix>.csv` and `trust_scores<suffix>.csv`, save the final model. Malicious clients are chosen with a fixed seed |
+| `training_pipeline.py` | The federated loop, without Ray. `run_experiment(results_suffix, strategy_name, seed)`: sample 20 clients, train each, apply colluding attacks, aggregate, score on the test set, append to `round_results<suffix>.csv` (with an `asr` column in backdoor runs), `trust_scores<suffix>.csv` and, for our defences, `client_detection<suffix>.csv` (is malicious, flagged, weight per sampled client). After the last round it writes `metrics<suffix>.csv` and saves the final model. The seed sets the starting weights, the malicious clients, the sampling and the training randomness; the client data split does not change |
 | `attack_pipeline.py` | `run_attack_sweep()` over `experiment.attacker_ratios`. Its other helpers duplicate the training pipeline |
 | `evaluation_pipeline.py` | Plots. Looks for file names that current runs do not produce |
 

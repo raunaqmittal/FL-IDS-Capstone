@@ -1,5 +1,6 @@
 import sys
 import math
+import pickle
 import random
 
 import numpy as np
@@ -8,7 +9,7 @@ from flwr.common import FitRes, Status, Code, ndarrays_to_parameters, parameters
 from flwr.server.client_proxy import ClientProxy
 
 from src.configs.config import CONFIG
-from src.configs.paths import DATA_DIR, MODELS_DIR, RESULTS_DIR, ensure_dirs
+from src.configs.paths import DATA_DIR, MODELS_DIR, PREPROCESSED_DIR, RESULTS_DIR, ensure_dirs
 from src.logging.logger import logging
 from src.exception.exception import FLIDSException
 from src.components.model.model import MLPClassifier, get_model_parameters, set_model_parameters
@@ -22,7 +23,9 @@ from src.components.server.ssfg_aggregator import SSFGAggregator
 from src.components.server.triage_aggregator import TriageAggregator
 from src.components.server.ablation_aggregators import FullModelCosineAggregator, FinalLayerNoSimplexAggregator
 from src.components.server.server import get_initial_parameters, server_evaluate_fn
-from src.components.evaluation.evaluator import log_round_results, log_trust_scores
+from src.components.evaluation.evaluator import (
+    log_round_results, log_trust_scores, log_client_detection, save_metrics_table,
+)
 
 
 class _SimpleProxy(ClientProxy):
@@ -41,7 +44,7 @@ def _select_malicious_ids(num_clients: int, attacker_ratio: float, seed: int = 4
     return set(rng.sample(range(num_clients), num_attackers))
 
 
-def _make_client(cid: int, is_poisoned: bool, model_cfg: dict, fed_cfg: dict, attack_cfg: dict) -> FLIDSClient:
+def _make_client(cid: int, is_poisoned: bool, model_cfg: dict, fed_cfg: dict, attack_cfg: dict, seed: int = 42) -> FLIDSClient:
     X_train, y_train, X_val, y_val = load_partition(cid)
 
     batch_size = fed_cfg["batch_size"]
@@ -63,6 +66,7 @@ def _make_client(cid: int, is_poisoned: bool, model_cfg: dict, fed_cfg: dict, at
         "num_classes": model_cfg["num_classes"],
         "weight_cap": 10.0,
         "is_poisoned": is_poisoned,
+        "seed": seed,
         "attack_type": attack_cfg["attack_type"],
         "attack_start_round": attack_cfg["attack_start_round"],
         "source_class": attack_cfg["source_class"],
@@ -140,8 +144,15 @@ def _build_strategy(strategy_name: str, initial_parameters):
         return get_baseline_strategy(strategy_name)
 
 
-def run_experiment(results_suffix: str = "", strategy_name: str = "robust") -> None:
+def run_experiment(results_suffix: str = "", strategy_name: str = "robust", seed: int = None) -> None:
+    """
+    One federated run. `seed` sets the starting weights, which clients are malicious,
+    which clients are sampled each round and the training randomness. The data split
+    between clients stays the same for every seed.
+    """
     try:
+        seed = CONFIG["data"]["random_seed"] if seed is None else seed
+        np.random.seed(seed)
         ensure_dirs()
         RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -154,26 +165,27 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust") -> N
         num_rounds = fed_cfg["num_rounds"]
         attacker_ratio = float(attack_cfg["attacker_ratio"])
 
-        malicious_ids = _select_malicious_ids(num_clients, attacker_ratio)
+        malicious_ids = _select_malicious_ids(num_clients, attacker_ratio, seed)
         if malicious_ids:
             logging.info(f"[Pipeline] Malicious client IDs: {sorted(malicious_ids)}")
         else:
             logging.info("[Pipeline] Phase 1 — no malicious clients (attacker_ratio=0.0).")
 
-        initial_parameters = get_initial_parameters()
+        initial_parameters = get_initial_parameters(seed)
         strategy = _build_strategy(strategy_name, initial_parameters)
         logging.info(f"[Pipeline] Strategy: {strategy_name}")
         global_params = parameters_to_ndarrays(initial_parameters)
 
         results_file = f"round_results{results_suffix}.csv"
         trust_file = f"trust_scores{results_suffix}.csv"
+        detection_file = f"client_detection{results_suffix}.csv"
 
         logging.info(
             f"[Pipeline] Starting FL loop — {num_clients} clients, "
             f"{clients_per_round} per round, {num_rounds} rounds."
         )
 
-        rng = random.Random(CONFIG["data"]["random_seed"])
+        rng = random.Random(seed)
 
         for server_round in range(1, num_rounds + 1):
             logging.info(f"\n[Pipeline] ===== Round {server_round}/{num_rounds} =====")
@@ -196,6 +208,7 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust") -> N
                     model_cfg=model_cfg,
                     fed_cfg=fed_cfg,
                     attack_cfg=attack_cfg,
+                    seed=seed,
                 )
                 client_params, num_examples, metrics = client.fit(global_params, fit_config)
                 raw_results.append((cid, client_params, num_examples, metrics))
@@ -235,6 +248,13 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust") -> N
                 if reputation:
                     log_trust_scores(server_round, reputation, filename=trust_file)
 
+                # Our defences also record who they flagged and the weight each client got
+                if hasattr(strategy, "last_weights"):
+                    log_client_detection(
+                        server_round, [r[0] for r in raw_results], malicious_ids,
+                        strategy.last_flagged, strategy.last_weights, filename=detection_file,
+                    )
+
             # Server-side evaluation + CSV logging
             eval_result = server_evaluate_fn(server_round, ndarrays_to_parameters(global_params), {})
             if eval_result:
@@ -246,6 +266,12 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust") -> N
                     f"loss={loss:.4f}"
                 )
                 log_round_results(server_round, eval_metrics, filename=results_file)
+
+        # Per-class precision / recall / F1 of the final model on the test set
+        with open(PREPROCESSED_DIR / "label_encoder.pkl", "rb") as f:
+            class_names = [str(c) for c in pickle.load(f).classes_]
+        y_test = np.load(PREPROCESSED_DIR / "test_set.npz")["y_test"]
+        save_metrics_table(y_test, eval_metrics["predictions"], class_names, RESULTS_DIR / f"metrics{results_suffix}.csv")
 
         # Save final global model
         final_model = MLPClassifier(

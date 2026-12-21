@@ -120,6 +120,7 @@ class AEAggregator(_BaseAblation):
             rep = self._ema(ids, mad)
             trust = temperature_scaled_softmax(rep, self.temperature)
             final = project_capped_simplex(trust, self.cap_t)
+            self.last_flagged, self.last_weights = ~trusted, final
 
             agg = [
                 np.average(np.stack([w[i] for w in weights]), axis=0, weights=final)

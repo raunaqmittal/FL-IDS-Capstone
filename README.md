@@ -6,7 +6,7 @@ A final-year capstone and research project. 50 simulated IoT gateways train a sm
 
 ## How it works
 
-- **Clients:** 50 gateways, 20 sampled per round, 30 rounds. Each trains an MLP (256, 128, 64, LayerNorm) on its own traffic for 3 local epochs. Data is split non-IID with a Dirichlet distribution (alpha 0.5).
+- **Clients:** 50 gateways, 20 sampled per round, 50 rounds. Each trains an MLP (256, 128, 64, LayerNorm) on its own traffic for 3 local epochs. Data is split non-IID with a Dirichlet distribution (alpha 0.5).
 - **Server:** receives weights only. It holds no data for scoring clients.
 - **Attackers:** 10% to 50% of clients. Attacks: label flip, sign flip, backdoor, LIE, Min-Max, Min-Sum, and trust-then-strike.
 - **Main metric:** macro F1, because the classes are imbalanced.

@@ -92,6 +92,7 @@ class SSFGAggregator(fl.server.strategy.Strategy):
             reputation = self._update_ema_reputation(client_ids, mad_scores)
             trust_weights = temperature_scaled_softmax(reputation, self.temperature)
             final_weights = project_capped_simplex(trust_weights, self.cap_t)
+            self.last_flagged, self.last_weights = mad_scores < self.mad_threshold, final_weights
 
             global_params = [
                 np.average(
