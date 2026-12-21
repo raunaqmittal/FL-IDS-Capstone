@@ -45,7 +45,8 @@ def _select_malicious_ids(num_clients: int, attacker_ratio: float, seed: int = 4
 
 
 def _make_client(cid: int, is_poisoned: bool, model_cfg: dict, fed_cfg: dict, attack_cfg: dict, seed: int = 42) -> FLIDSClient:
-    X_train, y_train, X_val, y_val = load_partition(cid)
+    # data.partition_dir is only set by the Dirichlet-alpha sensitivity runs; normally it is the default split.
+    X_train, y_train, X_val, y_val = load_partition(cid, data_dir=CONFIG["data"].get("partition_dir"))
 
     batch_size = fed_cfg["batch_size"]
     train_loader = make_dataloader(X_train, y_train, batch_size=batch_size, shuffle=True)
@@ -71,6 +72,8 @@ def _make_client(cid: int, is_poisoned: bool, model_cfg: dict, fed_cfg: dict, at
         "attack_start_round": attack_cfg["attack_start_round"],
         "source_class": attack_cfg["source_class"],
         "target_class": attack_cfg["target_class"],
+        "label_flip_rate": attack_cfg.get("label_flip_rate", 1.0),
+        "sign_flip_scale": attack_cfg.get("sign_flip_scale", 1.0),
         "trigger_feature_idx": attack_cfg["trigger_feature_idx"],
         "trigger_values": attack_cfg["trigger_values"],
         "inject_ratio": attack_cfg["inject_ratio"],

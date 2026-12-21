@@ -1,7 +1,7 @@
 import numpy as np
 import flwr as fl
-from flwr.common import Parameters, FitRes, EvaluateRes, ndarrays_to_parameters, parameters_to_ndarrays
-from typing import List, Tuple, Optional, Union
+from flwr.common import Parameters, ndarrays_to_parameters, parameters_to_ndarrays
+from typing import List, Tuple
 
 from src.configs.config import CONFIG
 

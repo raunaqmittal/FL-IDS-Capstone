@@ -35,3 +35,13 @@ def test_summary_averages_seeds_and_reports_detection(tmp_path, monkeypatch):
     assert round(row["honest_flagged"], 4) == round(1 / 6, 4)
     assert table.loc[("perclass_ae", "clean"), "seeds"] == 1
     assert (tmp_path / "summary.csv").exists()
+
+
+def test_sensitivity_runs_are_summarised_as_their_own_setting(tmp_path, monkeypatch):
+    monkeypatch.setattr(ep, "RESULTS_DIR", tmp_path)
+    _write_run(tmp_path, "robust_label_flip_30pct_s1", f1=0.50, flagged_attackers=2)
+    _write_run(tmp_path, "robust_label_flip_30pct_alpha0p1_s1", f1=0.40, flagged_attackers=2)
+
+    table = ep.summarise().set_index(["strategy", "setting"])
+    assert round(table.loc[("robust", "label_flip_30pct"), "macro_f1"], 4) == 0.5
+    assert round(table.loc[("robust", "label_flip_30pct_alpha0p1"), "macro_f1"], 4) == 0.4

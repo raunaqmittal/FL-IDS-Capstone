@@ -56,6 +56,8 @@ attack:
   # These two indices are placeholders: overwritten by meta.json.
   source_class: 4
   target_class: 0
+  label_flip_rate: 1.0        # share of the source-class rows an attacker relabels
+  sign_flip_scale: 1.0        # sign flip sends global - scale * (local update)
   # Backdoor: trigger_feature_idx and trigger_values come from datasets.<name> above.
   inject_ratio: 0.1           # Fraction of local data poisoned with trigger
   scale_to_benign_norm: true  # Rescale the poisoned model to the norm of the global model it received (a very small change)

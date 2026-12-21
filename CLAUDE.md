@@ -79,7 +79,7 @@ src/
   logs/           one log file per run (git-ignored)
 tests/            see "Tests"
 notebooks/        01 dataset overview, 02 client split, 03 results (current datasets)
-run_experiments.py         THE experiment runner: suites baseline, clean, sanity, main, ablation
+run_experiments.py         THE experiment runner: suites baseline, clean, sanity, main, ablation, sensitivity
 run_refined_queue.py, run_gpu_queue.ps1, prepare_non_iid_partitions.py   Aarush's Ray campaign (needs Ray)
 prepare_paper_results.py, balanced_accuracy_table.py, newres.py           plot/table scripts for the Ray campaign's run folders
 run_*_queue.ps1            older Ray batches
@@ -152,7 +152,7 @@ Remove an entry once it is fixed.
 11. **Local clutter, git-ignored:** a 2.5 GB torch installer in the repo root, about 320 log files in `src/logs/`, and a `venv` that still points at the old folder `Videos\FL IDS` (it works only when commands are run from the repo root).
 
 ## Tests
-`python -m pytest` is safe and green (140 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
+`python -m pytest` is safe and green (146 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
 
 Every run of any `src` code creates a log file in `src/logs/`; delete the ones you create.
 
@@ -163,9 +163,10 @@ venv\Scripts\activate
 # Tests
 python -m pytest -q
 
-# Experiments on both datasets (long). Finished runs are skipped. Suites: baseline, clean, sanity, main, ablation
+# Experiments on both datasets (long). Finished runs are skipped. Suites: baseline, clean, sanity, main, ablation, sensitivity
 python run_experiments.py --suite sanity
 python run_experiments.py --suite main --seeds 42 43 44 --attacks label_flip lie
+python run_experiments.py --suite sensitivity --studies alpha defence     # studies: alpha, defence, flip_rate, flip_class, sign_scale
 # Summary table (accuracy, precision, recall, F1, detection rates) and plots for the current dataset
 python -m src.pipelines.evaluation_pipeline
 # One experiment by hand
@@ -178,4 +179,4 @@ python -m src.pipelines.centralized_training_pipeline
 # Same commands for the second dataset
 $env:FL_DATASET = "ciciot2023"; python -m src.pipelines.data_pipeline; Remove-Item Env:FL_DATASET
 ```
-Result files are named `<kind>_<strategy>_<attack>_<NN>pct_s<seed>.csv` (or `..._clean_s<seed>.csv`). Round CSVs are **appended to**: `run_experiments.py` removes the leftovers of an interrupted run before repeating it; when calling `run_experiment()` by hand, use a new `results_suffix`.
+Result files are named `<kind>_<strategy>_<attack>_<NN>pct_s<seed>.csv` (or `..._clean_s<seed>.csv`); sensitivity runs add a tag such as `_alpha0p1` before the seed. The alpha study builds its client splits once in `artifacts/<dataset>/data_sweeps/` (git-ignored) with `prepare_non_iid_partitions.py`. Round CSVs are **appended to**: `run_experiments.py` removes the leftovers of an interrupted run before repeating it; when calling `run_experiment()` by hand, use a new `results_suffix`.

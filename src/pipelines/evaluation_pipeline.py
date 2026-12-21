@@ -3,7 +3,7 @@
 #
 #     python -m src.pipelines.evaluation_pipeline
 #
-# Reads   artifacts/<dataset>/results/round_results_<strategy>_<setting>_s<seed>.csv
+# Reads   artifacts/<dataset>/results/round_results_<strategy>_<setting>[_<tag>]_s<seed>.csv
 #         and the matching client_detection_... files (our defences and HRA only).
 # Writes  artifacts/<dataset>/results/summary.csv   and   artifacts/<dataset>/plots/f1_<setting>.png
 
@@ -20,7 +20,8 @@ from src.logging.logger import logging
 
 LAST_ROUNDS = 5     # a run's score is the mean of its last 5 rounds: single rounds are noisy
 RUN_NAME = re.compile(
-    r"round_results_(?P<strategy>.+)_(?P<setting>clean|(?:label_flip|sign_flip|backdoor|lie|min_max|min_sum)_\d+pct)"
+    r"round_results_(?P<strategy>.+)_(?P<setting>(?:clean|(?:label_flip|sign_flip|backdoor|lie|min_max|min_sum)_\d+pct)"
+    r"(?:_[a-z0-9]+)?)"          # sensitivity runs add a tag such as _alpha0p1
     r"_s(?P<seed>\d+)\.csv"
 )
 

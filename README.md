@@ -75,6 +75,7 @@ python run_experiments.py --suite clean                    # every strategy, no 
 python run_experiments.py --suite sanity                   # does each attack hurt plain averaging?
 python run_experiments.py --suite main --seeds 42 43 44    # baselines and our defences, all attacks, 10/30/50% attackers
 python run_experiments.py --suite ablation --seeds 42 43 44
+python run_experiments.py --suite sensitivity              # one setting changed at a time: alpha, defence settings, attack strength
 
 # Summary table (accuracy, precision, recall, F1, detection rates) and plots for the current dataset
 python -m src.pipelines.evaluation_pipeline
@@ -90,7 +91,7 @@ src/components/     data, model, client (training + attacks), server (strategies
 src/pipelines/      data, centralized baseline, federated training, evaluation (summary table and plots)
 run_experiments.py  the experiment runner
 notebooks/          dataset overview, client split, results
-tests/              140 tests
+tests/              146 tests
 docs/               living docs at the top, research/ and archive/ below
 artifacts/          raw downloads, one folder per dataset, old results
 ```

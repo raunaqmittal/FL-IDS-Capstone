@@ -30,3 +30,35 @@ def test_ratios_option_limits_the_attacker_shares():
     jobs = rx.build_jobs("main", seeds=[42], attacks=["lie"], ratios=[0.3])
     assert len(jobs) == len(rx.MAIN_STRATEGIES)
     assert all(j["suffix"].endswith("_lie_30pct_s42") for j in jobs)
+
+
+CLASSES = ["Benign", "ddos", "mitm"]
+
+
+def _sensitivity(study):
+    return [j for j in rx.build_jobs("sensitivity", seeds=[42], classes=CLASSES) if j["study"] == study]
+
+
+def test_sensitivity_jobs_have_unique_output_names():
+    jobs = rx.build_jobs("sensitivity", seeds=[1, 2], classes=CLASSES)
+    assert len({j["suffix"] for j in jobs}) == len(jobs)
+    assert {j["study"] for j in jobs} == set(rx.STUDIES)
+
+
+def test_alpha_study_points_each_run_at_its_own_client_split():
+    jobs = _sensitivity("alpha")
+    assert {j["alpha"] for j in jobs} == set(rx.ALPHAS)
+    assert all(j["suffix"].endswith(f"_alpha{str(j['alpha']).replace('.', 'p')}_s42") for j in jobs)
+
+
+def test_defence_setting_study_skips_the_undefended_baseline():
+    jobs = _sensitivity("defence")
+    assert "fedavg_uniform" not in {j["strategy"] for j in jobs}
+    assert {key for j in jobs for key in j["overrides"]["defense"]} == {"ema_momentum", "temperature", "mad_threshold"}
+
+
+def test_attack_strength_studies_change_only_their_own_setting():
+    assert all(j["attack"] == "sign_flip" and "sign_flip_scale" in j["overrides"]["attack"] for j in _sensitivity("sign_scale"))
+    assert all(j["attack"] == "label_flip" and "label_flip_rate" in j["overrides"]["attack"] for j in _sensitivity("flip_rate"))
+    # every attack class except benign (index 0) takes a turn as the relabelled class
+    assert {j["overrides"]["attack"]["source_class"] for j in _sensitivity("flip_class")} == {1, 2}

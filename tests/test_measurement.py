@@ -104,3 +104,23 @@ def test_backdoor_trigger_comes_from_the_current_datasets_settings():
     assert CONFIG["attack"]["trigger_feature_idx"] == settings["trigger_feature_idx"]
     assert CONFIG["attack"]["trigger_values"] == settings["trigger_values"]
     assert max(abs(v) for v in CONFIG["attack"]["trigger_values"]) <= 10     # inside the clipped data range
+
+
+def test_attack_strength_settings_reach_the_client(monkeypatch):
+    import src.pipelines.training_pipeline as tp
+    from src.configs.config import CONFIG
+
+    seen = {}
+    def fake_load(cid, data_dir=None):
+        seen["dir"] = data_dir
+        X = np.zeros((8, CONFIG["model"]["input_dim"]), dtype=np.float32)
+        return X, np.zeros(8, dtype=np.int64), X, np.zeros(8, dtype=np.int64)
+
+    monkeypatch.setattr(tp, "load_partition", fake_load)
+    monkeypatch.setitem(CONFIG["data"], "partition_dir", "some/alpha/folder")
+    attack = {**CONFIG["attack"], "label_flip_rate": 0.25, "sign_flip_scale": 5.0}
+    client = tp._make_client(0, True, CONFIG["model"], CONFIG["federated"], attack)
+
+    assert seen["dir"] == "some/alpha/folder"
+    assert client.config["label_flip_rate"] == 0.25
+    assert client.config["sign_flip_scale"] == 5.0

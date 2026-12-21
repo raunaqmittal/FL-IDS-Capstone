@@ -8,15 +8,18 @@ so the same command can be repeated after an interruption.
     python run_experiments.py --suite sanity              # does each attack hurt plain averaging?
     python run_experiments.py --suite main --seeds 42 43 44
     python run_experiments.py --suite ablation --seeds 42 43 44
+    python run_experiments.py --suite sensitivity --studies alpha defence
 
 Options: --datasets nf_ton_iot_v2 ciciot2023   --attacks lie min_max   --ratios 0.3   --seeds 42 43
 
 Output files in artifacts/<dataset>/results/ are named
     <kind>_<strategy>_<attack>_<NN>pct_s<seed>.csv     (or ..._clean_s<seed>.csv)
 where <kind> is round_results, metrics, trust_scores or client_detection.
+Sensitivity runs add a tag for the setting they change, e.g. ..._30pct_alpha0p1_s42.csv.
 """
 import argparse
 import ctypes
+import json
 import os
 import subprocess
 import sys
@@ -41,22 +44,66 @@ SUITES = {
     "ablation": (["robust"] + ABLATIONS, ATTACKS, [0.3]),
 }
 
+# Sensitivity studies: change ONE setting at a time, at 30% attackers.
+SENSITIVITY_STRATEGIES = ["fedavg_uniform", "robust", "perclass"]
+ALPHAS = [0.1, 0.3, 1.0]                 # how non-IID the client split is (default 0.5)
+DEFENCE_SETTINGS = {                     # config key: (short tag, values to try); defaults 0.9, 2.0, -3.0
+    "ema_momentum": ("ema", [0.5, 0.8, 0.95]),
+    "temperature": ("temp", [0.5, 1.0, 5.0]),
+    "mad_threshold": ("mad", [-2.0, -4.0]),
+}
+FLIP_RATES = [0.25, 0.5, 0.75]           # share of the source class an attacker relabels (default 1.0)
+SIGN_SCALES = [0.5, 2.0, 5.0, 10.0]      # size of the sign-flipped update (default 1.0)
+STUDIES = ["alpha", "defence", "flip_rate", "flip_class", "sign_scale"]
+
 RUN_CODE = """
 from src.configs.config import CONFIG
 from src.pipelines.training_pipeline import run_experiment
 CONFIG["attack"].update(attack_type="{attack}", attacker_ratio={ratio})
+for section, values in {overrides!r}.items():
+    CONFIG[section].update(values)
 run_experiment(results_suffix="{suffix}", strategy_name="{strategy}", seed={seed})
 """
 BASELINE_CODE = "from src.pipelines.centralized_training_pipeline import run_centralized_training as r; r()"
 
 
-def job(strategy: str, attack: str, ratio: float, seed: int) -> dict:
+def job(strategy: str, attack: str, ratio: float, seed: int, tag: str = "", overrides: dict = None,
+        study: str = None, alpha: float = None) -> dict:
     setting = "clean" if ratio == 0 else f"{attack}_{int(ratio * 100)}pct"
-    return {"strategy": strategy, "attack": attack, "ratio": ratio, "seed": seed,
-            "suffix": f"_{strategy}_{setting}_s{seed}"}
+    if tag:
+        setting += "_" + tag.replace(".", "p").replace("-", "m")     # alpha 0.1 -> alpha0p1, mad -2.0 -> madm2p0
+    return {"strategy": strategy, "attack": attack, "ratio": ratio, "seed": seed, "study": study,
+            "alpha": alpha, "overrides": overrides or {}, "suffix": f"_{strategy}_{setting}_s{seed}"}
 
 
-def build_jobs(suite: str, seeds: list, attacks: list = None, ratios: list = None) -> list:
+def sensitivity_jobs(seeds: list, classes: list, attack: str = "label_flip") -> list:
+    """One job per (study value, strategy, seed). `attack` is used by the alpha and defence studies."""
+    defences = [s for s in SENSITIVITY_STRATEGIES if s != "fedavg_uniform"]
+    attack_classes = [i for i, name in enumerate(classes) if "benign" not in name.lower()]
+    jobs = []
+    for seed in seeds:
+        for strategy in SENSITIVITY_STRATEGIES:
+            for alpha in ALPHAS:
+                jobs.append(job(strategy, attack, 0.3, seed, f"alpha{alpha}", study="alpha", alpha=alpha))
+            for rate in FLIP_RATES:
+                jobs.append(job(strategy, "label_flip", 0.3, seed, f"fliprate{rate}",
+                                {"attack": {"label_flip_rate": rate}}, "flip_rate"))
+            for index in attack_classes:        # which attack class is relabelled as benign
+                jobs.append(job(strategy, "label_flip", 0.3, seed, f"flipclass{index}",
+                                {"attack": {"source_class": index}}, "flip_class"))
+            for scale in SIGN_SCALES:
+                jobs.append(job(strategy, "sign_flip", 0.3, seed, f"signscale{scale}",
+                                {"attack": {"sign_flip_scale": scale}}, "sign_scale"))
+        for strategy in defences:               # plain averaging has no defence settings
+            for key, (short, values) in DEFENCE_SETTINGS.items():
+                for value in values:
+                    jobs.append(job(strategy, attack, 0.3, seed, f"{short}{value}", {"defense": {key: value}}, "defence"))
+    return jobs
+
+
+def build_jobs(suite: str, seeds: list, attacks: list = None, ratios: list = None, classes: list = None) -> list:
+    if suite == "sensitivity":
+        return sensitivity_jobs(seeds, classes, (attacks or ["label_flip"])[0])
     if suite == "sanity":
         # Plain averaging: one clean run to compare against, then every attack at 30%.
         return [job("fedavg_uniform", "label_flip", 0.0, s) for s in seeds] + [
@@ -87,7 +134,8 @@ def run(dataset: str, name: str, done_file: Path, code: str, partial_files=()) -
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="FL-IDS experiment runner")
-    parser.add_argument("--suite", required=True, choices=["baseline", "sanity"] + list(SUITES))
+    parser.add_argument("--suite", required=True, choices=["baseline", "sanity", "sensitivity"] + list(SUITES))
+    parser.add_argument("--studies", nargs="+", choices=STUDIES, default=STUDIES, help="sensitivity suite only")
     parser.add_argument("--datasets", nargs="+", default=DATASETS, choices=DATASETS)
     parser.add_argument("--seeds", nargs="+", type=int, default=[42])
     parser.add_argument("--attacks", nargs="+", choices=ATTACKS, help="only these attacks")
@@ -103,7 +151,25 @@ if __name__ == "__main__":
         if args.suite == "baseline":
             run(dataset, "centralized baseline", results / "baseline_metrics.csv", BASELINE_CODE)
             continue
-        for j in build_jobs(args.suite, args.seeds, args.attacks, args.ratios):
+
+        classes = json.loads((ROOT / "artifacts" / dataset / "preprocessed" / "meta.json").read_text())["classes"]
+        jobs = build_jobs(args.suite, args.seeds, args.attacks, args.ratios, classes)
+        if args.suite == "sensitivity":
+            jobs = [j for j in jobs if j["study"] in args.studies]
+
+        # The alpha study needs its own client splits: built once from the current shards, then reused.
+        sweeps = ROOT / "artifacts" / dataset / "data_sweeps"
+        alphas = sorted({j["alpha"] for j in jobs if j["alpha"] is not None})
+        if alphas:
+            subprocess.run(
+                [sys.executable, "prepare_non_iid_partitions.py", "--alphas", *map(str, alphas)],
+                cwd=ROOT, env={**os.environ, "FL_DATASET": dataset}, check=True, capture_output=True,
+            )
+
+        for j in jobs:
+            if j["alpha"] is not None:
+                folder = sweeps / ("alpha_" + str(j["alpha"]).replace(".", "p"))
+                j["overrides"] = {"data": {"partition_dir": str(folder)}}
             kinds = ["round_results", "trust_scores", "client_detection"]
             run(
                 dataset, j["suffix"].lstrip("_"), results / f"metrics{j['suffix']}.csv", RUN_CODE.format(**j),

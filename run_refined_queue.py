@@ -6,10 +6,9 @@ import time
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 
-from src.configs.config import CONFIG
 from src.configs.paths import DATASET_DIR, PREPROCESSED_DIR, RESULTS_DIR
 
 PROJECT_ROOT = Path(__file__).resolve().parent

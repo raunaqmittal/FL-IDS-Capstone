@@ -68,4 +68,4 @@ Run with `run_experiments.py`; summarise with `python -m src.pipelines.evaluatio
 - **Main comparison** (`--suite main`): the baselines, AL-CMT and the per-class defences, each attack, 10% / 30% / 50% attackers, 3 to 5 seeds, 50 rounds with attacks from round 11.
 - **Report:** macro F1 (mean and spread over the last rounds), recall on the attacked class, attack success rate, the share of malicious clients flagged, and the share of honest clients wrongly flagged.
 - **Ablations** (`--suite ablation`, 30% attackers): final layer vs whole model, with and without the cap, MSFT, SSFG and the autoencoder.
-- **Sensitivity:** Dirichlet alpha 0.1 / 0.3 / 1.0, and the main defence settings.
+- **Sensitivity** (`--suite sensitivity`): Dirichlet alpha 0.1 / 0.3 / 1.0, the main defence settings (EMA momentum, temperature, MAD threshold), label-flip rate, which class is relabelled, and sign-flip scale. One setting changes at a time, at 30% attackers.
