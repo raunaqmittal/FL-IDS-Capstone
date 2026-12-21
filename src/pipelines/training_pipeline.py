@@ -126,6 +126,13 @@ def _build_strategy(strategy_name: str, initial_parameters):
         return FullModelCosineAggregator(initial_parameters=initial_parameters)
     elif strategy_name == "final_no_simplex":
         return FinalLayerNoSimplexAggregator(initial_parameters=initial_parameters)
+    elif strategy_name == "ae":
+        from src.components.server.ae_scorer import AEAggregator
+        return AEAggregator(initial_parameters=initial_parameters)
+    elif strategy_name in ("perclass", "perclass_ae"):
+        from src.components.server.perclass_aggregator import PerClassAggregator, PerClassAEAggregator
+        cls = PerClassAggregator if strategy_name == "perclass" else PerClassAEAggregator
+        return cls(initial_parameters=initial_parameters)
     elif strategy_name == "hra":
         from src.components.server.hra_aggregator import HRABaseline
         return HRABaseline(initial_parameters=initial_parameters)

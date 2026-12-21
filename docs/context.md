@@ -22,7 +22,7 @@
 | `defense` | `mad_threshold` -3, `max_byzantine_fraction` 0.3, `ema_momentum` 0.9, `temperature` 2.0, `triage_soft_threshold` -2, `triage_svd_penalty` 2.0, `svd_keep_ratio` 0.9, `hra_t_low` 0.3, `hra_t_high` 0.7 |
 | `centralized` | 50 epochs, batch 256, learning rate 0.001, weight decay 1e-5, class-weight cap 10 |
 
-Unused keys still in the file: `experiment.*`, `evaluation.*`, `logging.*`, `data.num_workers`, `defense.analyze_layers`, `defense.sparsity_s`, `defense.ae_*`.
+Unused keys still in the file: `experiment.*`, `evaluation.*`, `logging.*`, `data.num_workers`, `defense.analyze_layers`, `defense.sparsity_s`.
 
 `src/configs/config.py` loads the file, applies the `FL_DATASET` environment variable if set, and copies `input_dim`, `num_classes`, `source_class` and `target_class` from `artifacts/<dataset>/preprocessed/meta.json`.
 
@@ -101,7 +101,8 @@ Client config keys: `device`, `local_epochs`, `lr`, `weight_decay`, `num_classes
 | `ablation_aggregators.py` | `FullModelCosineAggregator`, `FinalLayerNoSimplexAggregator` |
 | `hra_aggregator.py` | `HRABaseline` |
 | `baselines.py` | `FedAvgBaseline` (with `uniform` option), `FedTrimmedMeanBaseline`, `KrumBaseline`, `GeoMedianBaseline`, `LayerwiseCosineKrumBaseline`, `get_baseline_strategy()` |
-| `ae_scorer.py` | `AEScorer`, an autoencoder scorer. Not used by any strategy |
+| `perclass_aggregator.py` | `PerClassAggregator` (key `perclass`): cosine + MAD on every class row of the final layer, each client judged by its worst row (`worst_row_scores()`). `PerClassAEAggregator` (key `perclass_ae`): the same with an autoencoder scoring the rows |
+| `ae_scorer.py` | `AEScorer` and `AEAggregator` (key `ae`): AL-CMT with the cosine step replaced by autoencoder reconstruction error on each client's final-layer deviation from the round median. The autoencoder scores first, then trains on the unflagged clients |
 | `server.py` | `get_initial_parameters()` (seeded random weights) and `server_evaluate_fn()` (scores the global model on `test_set.npz`) |
 
 ## 7. Evaluation: `src/components/evaluation/evaluator.py`

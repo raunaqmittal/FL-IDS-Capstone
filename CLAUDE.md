@@ -31,13 +31,14 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 | `robust` | AL-CMT (Variant A): clip, cosine, MAD, EMA, softmax, capped simplex | `aggregator.py` |
 | `triage` | **MSFT, the main novelty**: AL-CMT + an SVD penalty for suspicious clients only (`triage_scores()`) | `triage_aggregator.py` |
 | `ssfg` | Variant C: SVD filter on all clients | `ssfg_aggregator.py` |
+| `perclass` | AL-CMT with cosine + MAD scored per class row of the final layer; each client judged by its worst row | `perclass_aggregator.py` |
+| `perclass_ae` | Same, with an autoencoder scoring each class row instead of cosine | `perclass_aggregator.py` |
+| `ae` | Variant B: AL-CMT with cosine replaced by autoencoder reconstruction error | `ae_scorer.py` |
 | `hra` | HRA 2026 competitor | `hra_aggregator.py` |
 | `fedavg`, `fedavg_uniform`, `trimmed_mean`, `krum`, `geomed`, `layerwise_cosine_krum` | Baselines | `baselines.py` |
 | `full_model_cosine`, `final_no_simplex` | Ablations of AL-CMT | `ablation_aggregators.py` |
 
 `fedavg` weights clients by data size; our defences weight them equally, so compare defences against `fedavg_uniform`.
-
-Variant B (`ae_scorer.py`, autoencoder scoring) exists but is not wired to any strategy key.
 
 ## Working rules
 
@@ -141,7 +142,7 @@ Remove an entry once it is fixed.
 8. **`scripts/reset_artifacts.py`, the four `run_*_queue.ps1`, the three paper scripts and the notebooks use old paths or arguments.**
 
 ## Tests
-`python -m pytest` is safe and green (115 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
+`python -m pytest` is safe and green (120 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
 
 Every run of any `src` code creates a log file in `src/logs/`; delete the ones you create.
 
