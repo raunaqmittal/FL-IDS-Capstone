@@ -4,9 +4,12 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-RESULTS_ROOT = PROJECT_ROOT / "artifacts" / "results" / "2026-09-02"
-OUTPUT_DIR = PROJECT_ROOT / "paper_analysis" / "plots" / "main"
+from src.configs.paths import DATASET_DIR, RESULTS_DIR
+
+# The newest dated campaign folder (YYYY-MM-DD) written by run_refined_queue.py for the current dataset.
+_campaigns = sorted(p for p in RESULTS_DIR.glob("20??-??-??") if p.is_dir())
+RESULTS_ROOT = _campaigns[-1] if _campaigns else RESULTS_DIR / "no-campaign-found"
+OUTPUT_DIR = DATASET_DIR / "paper_analysis" / "plots" / "main"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 

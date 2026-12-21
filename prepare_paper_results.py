@@ -11,10 +11,10 @@ import matplotlib.pyplot as plt
 # CONFIG
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-ALL_RESULTS_ROOT = PROJECT_ROOT / "artifacts" / "results"
+from src.configs.paths import DATASET_DIR, RESULTS_DIR
 
-OUTPUT_ROOT = PROJECT_ROOT / "paper_analysis"
+ALL_RESULTS_ROOT = RESULTS_DIR                   # artifacts/<dataset>/results, holds the dated campaign folders
+OUTPUT_ROOT = DATASET_DIR / "paper_analysis"     # rebuilt from scratch on every run
 
 PLOT_DATA = OUTPUT_ROOT / "plot_data"
 TABLE_DATA = OUTPUT_ROOT / "table_data"

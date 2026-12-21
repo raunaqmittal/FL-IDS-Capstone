@@ -19,12 +19,12 @@ A Federated Learning intrusion detection system for IoT networks that stays accu
 | **One client can dominate.** A confident-looking attacker can take most of the weight in the average. | A **capped simplex** limits each client to at most 1/(K - f) of the total. |
 | **Hard accept/reject is brittle.** One odd round gets an honest client banned. | A **reputation** per client (exponential moving average) turned into soft weights. |
 
-The combined method is called **AL-CMT**. **MSFT** extends it with an SVD-based penalty for suspicious clients. How each step works: [approach_pipeline_analysis.md](approach_pipeline_analysis.md).
+The combined method is called **AL-CMT**. Four variants change only how clients are scored: per class row of the final layer (`perclass`, `perclass_ae`), with an SVD penalty for suspicious clients (**MSFT**), with an autoencoder (`ae`), or with an SVD filter (`ssfg`). How each step works: [approach_pipeline_analysis.md](approach_pipeline_analysis.md).
 
 ## What is and is not new
 Each building block already exists in published work: final-layer scoring (LFighter), MAD with reputation (LASA, HRA and others), capped-simplex weights (FedLAW). We do not claim them as inventions.
 
-Our contribution is the combination, running with **no data on the server**, aimed at two problems of IoT intrusion detection: label flipping hidden by class imbalance, and honest non-IID clients being wrongly flagged.
+Our contribution is the combination, running with **no data on the server**, aimed at two problems of IoT intrusion detection: label flipping hidden by class imbalance, and honest non-IID clients being wrongly flagged. Per-class scoring is the candidate answer to the first problem. Whether it becomes the main contribution depends on the experiments: a first check found it flags few real label flippers.
 
 ## Rules we keep
 - All defence logic runs on the server and sees only model weights.
@@ -33,6 +33,6 @@ Our contribution is the combination, running with **no data on the server**, aim
 - Every number we report comes from a saved result file, on leak-free data, with several random seeds.
 
 ## Where the project stands
-- Done: code, attacks, defences, baselines, leak-free data pipeline, two datasets built.
-- Not done: baselines on the new datasets, the planned defence upgrades, and the full experiments.
+- Done: code, attacks, defences (including per-class and autoencoder scoring), baselines, leak-free data pipeline, two datasets built, centralized reference scores (macro F1 0.722 and 0.686), one experiment runner with seeds and detection logging.
+- Not done: the attack sanity check, the full experiments with several seeds, and the investigation of why per-class scoring detects few label flippers.
 - Old results (CIC-IDS2017 and CSE-CIC-IDS2018) are kept in `artifacts/ids2018_old_results/` as a record only.

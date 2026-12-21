@@ -155,6 +155,7 @@ class FLIDSClient(fl.client.NumPyClient):
                         trigger_idx,
                         trigger_vals,
                         inject_ratio,
+                        target_class,
                     )
                     poisoned_dataset = TensorDataset(
                         torch.tensor(X_poisoned, dtype=torch.float32),

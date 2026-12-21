@@ -20,6 +20,11 @@ def apply_meta(config: dict, meta: dict) -> None:
     config["attack"]["target_class"] = meta["target_class"]
 
 
+# The backdoor trigger is chosen per dataset.
+_dataset = CONFIG["datasets"][CONFIG["data"]["dataset"]]
+CONFIG["attack"]["trigger_feature_idx"] = _dataset["trigger_feature_idx"]
+CONFIG["attack"]["trigger_values"] = _dataset["trigger_values"]
+
 _meta = CONFIG_YAML.parents[2] / "artifacts" / CONFIG["data"]["dataset"] / "preprocessed" / "meta.json"
 if _meta.exists():
     apply_meta(CONFIG, json.loads(_meta.read_text()))

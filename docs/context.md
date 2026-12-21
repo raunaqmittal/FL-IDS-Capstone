@@ -8,7 +8,7 @@
 
 - Stack: PyTorch, Flower (`flwr`), NumPy, SciPy, scikit-learn, pandas, pyarrow.
 - Main metric: macro F1.
-- No final results exist yet on the current datasets.
+- Centralized reference scores exist for both datasets (test macro F1 0.722 and 0.686). No federated results at 50 rounds exist yet; the first 30-round runs are in `results/old_30_rounds/`.
 
 ## 2. Settings (`src/configs/config.yaml`)
 
@@ -17,12 +17,12 @@
 | `model` | hidden layers 256, 128, 64; dropout 0.2. `input_dim` and `num_classes` are placeholders, replaced from the dataset's `meta.json` |
 | `federated` | 50 clients, 20 per round, 50 rounds, 3 local epochs, Adam, learning rate 0.001, batch 512 |
 | `data` | `dataset` (default `nf_ton_iot_v2`), Dirichlet alpha 0.5, client validation share 0.2, seed 42 |
-| `datasets` | per dataset: `benign_class`, `flip_source_class`, optional `max_rows_per_class` (200,000) |
-| `attack` | `attacker_ratio` (0 by default), `attack_start_round` 11, `attack_type`, backdoor trigger settings, `lie_z_clip` 2.0, `trust_rounds` 5, `strike_attack_type` |
-| `defense` | `mad_threshold` -3, `max_byzantine_fraction` 0.3, `ema_momentum` 0.9, `temperature` 2.0, `triage_soft_threshold` -2, `triage_svd_penalty` 2.0, `svd_keep_ratio` 0.9, `hra_t_low` 0.3, `hra_t_high` 0.7 |
+| `datasets` | per dataset: `benign_class`, `flip_source_class`, optional `max_rows_per_class` (200,000), backdoor `trigger_feature_idx` and `trigger_values` |
+| `attack` | `attacker_ratio` (0 by default), `attack_start_round` 11, `attack_type`, backdoor trigger settings, `lie_z_clip` 2.0. The backdoor trigger (`trigger_feature_idx`, `trigger_values`) is set per dataset under `datasets` |
+| `defense` | `mad_threshold` -3, `max_byzantine_fraction` 0.3, `ema_momentum` 0.9, `temperature` 2.0, `triage_soft_threshold` -2, `triage_svd_penalty` 2.0, `svd_keep_ratio` 0.9, `initial_reputation` 0, `ae_hidden_factor` 4, `ae_train_epochs` 5, `hra_t_low` 0.3, `hra_t_high` 0.7 |
 | `centralized` | 50 epochs, batch 256, learning rate 0.001, weight decay 1e-5, class-weight cap 10 |
 
-Unused keys still in the file: `experiment.*`, `evaluation.*`, `logging.*`, `data.num_workers`, `defense.analyze_layers`, `defense.sparsity_s`.
+Every key in the file is read by the code. The client's weight decay (1e-5) and class-weight cap (10) are set in `training_pipeline._make_client()`.
 
 `src/configs/config.py` loads the file, applies the `FL_DATASET` environment variable if set, and copies `input_dim`, `num_classes`, `source_class` and `target_class` from `artifacts/<dataset>/preprocessed/meta.json`.
 
@@ -52,7 +52,7 @@ Each writer produces one file, `artifacts/raw/<dataset>_raw.parquet`, with featu
 
 ### 3.3 Other data files
 - `data_preprocessor.py`: `variance_filter`, `correlation_filter`.
-- `data_partitioner.py`: `partition_iid`, `partition_non_iid` (Dirichlet), `save_partitions` (each client split 80/20 into `X_train`, `y_train`, `X_val`, `y_val`), `load_partition`, `load_partition_dataloaders`, `run_partitioning`. Functions accept an optional folder, alpha, seed and mode.
+- `data_partitioner.py`: `partition_iid`, `partition_non_iid` (Dirichlet), `save_partitions` (each client split 80/20 into `X_train`, `y_train`, `X_val`, `y_val`), `load_partition`, `run_partitioning`. Functions accept an optional folder, alpha, seed and mode.
 - `torch_dataset.py`: `make_dataloader`.
 
 ### 3.4 Built datasets
@@ -87,7 +87,6 @@ Client config keys: `device`, `local_epochs`, `lr`, `weight_decay`, `num_classes
 | `both` | client | Label flip and backdoor together |
 | `lie` | pipeline | All sampled attackers send mean + z x std of their own honest updates |
 | `min_max`, `min_sum` | pipeline | mean - gamma x std, with the largest gamma that stays inside the benign spread |
-| `trust_then_strike` | pipeline | Honest for `trust_rounds` rounds, then `strike_attack_type` |
 
 "Pipeline" attacks need several attackers' updates, so they are applied by `apply_colluding_attack()` in `training_pipeline.py`. The maths is in `src/components/client/attacker.py`.
 
@@ -95,12 +94,12 @@ Client config keys: `device`, `local_epochs`, `lr`, `weight_decay`, `num_classes
 
 | File | Contents |
 |---|---|
-| `aggregator.py` | Shared helpers (`clip_to_median_norm`, `extract_final_layer`, `compute_layer_wise_cosine_similarity`, `compute_mad_scores`, `update_ema`, `temperature_scaled_softmax`, `project_capped_simplex`) and `RobustFLIDSStrategy` (AL-CMT). Optional constructor overrides, and a `telemetry_dir` that writes `client_detection.csv` |
+| `aggregator.py` | Shared helpers (`clip_to_median_norm`, `extract_final_layer`, `compute_layer_wise_cosine_similarity`, `compute_mad_scores`, `update_ema`, `temperature_scaled_softmax`, `project_capped_simplex`). `TrustAggregator`: the base class of all our defences; its `aggregate_fit()` runs clip, `score_clients()`, flag, EMA, `trust_weights()`, weighted average, and keeps `last_flagged` / `last_weights` for the detection log. `RobustFLIDSStrategy` (AL-CMT), which also has the constructor overrides, `telemetry_dir` and Flower sampling methods the Ray runner needs |
 | `triage_aggregator.py` | `triage_scores()` and `TriageAggregator` (MSFT) |
 | `ssfg_aggregator.py` | `_spectral_filter()` and `SSFGAggregator` |
-| `ablation_aggregators.py` | `FullModelCosineAggregator`, `FinalLayerNoSimplexAggregator` |
-| `hra_aggregator.py` | `HRABaseline` |
-| `baselines.py` | `FedAvgBaseline` (with `uniform` option), `FedTrimmedMeanBaseline`, `KrumBaseline`, `GeoMedianBaseline`, `LayerwiseCosineKrumBaseline`, `get_baseline_strategy()` |
+| `ablation_aggregators.py` | `FullModelCosineAggregator` (scores the whole model), `FinalLayerNoSimplexAggregator` (AL-CMT with `trust_weights()` returning the plain softmax) |
+| `hra_aggregator.py` | `HRABaseline`, the competitor. Not a `TrustAggregator`: it has its own reputation formula. Also keeps `last_flagged` / `last_weights` |
+| `baselines.py` | `FedAvgBaseline` (with `uniform` option), `FedTrimmedMeanBaseline` (trims `max_byzantine_fraction` of the clients per side), `KrumBaseline`, `GeoMedianBaseline`, `LayerwiseCosineKrumBaseline`, `get_baseline_strategy()` |
 | `perclass_aggregator.py` | `PerClassAggregator` (key `perclass`): cosine + MAD on every class row of the final layer, each client judged by its worst row (`worst_row_scores()`). `PerClassAEAggregator` (key `perclass_ae`): the same with an autoencoder scoring the rows |
 | `ae_scorer.py` | `AEScorer` and `AEAggregator` (key `ae`): AL-CMT with the cosine step replaced by autoencoder reconstruction error on each client's final-layer deviation from the round median. The autoencoder scores first, then trains on the unflagged clients |
 | `server.py` | `get_initial_parameters()` (seeded random weights) and `server_evaluate_fn()` (scores the global model on `test_set.npz`) |
@@ -115,18 +114,17 @@ Client config keys: `device`, `local_epochs`, `lr`, `weight_decay`, `num_classes
 | `data_pipeline.py` | Section 3.2 |
 | `centralized_training_pipeline.py` | Trains the MLP on all clients' training rows. Chooses the best epoch on `val_set.npz`, reports the test score once, saves `baseline_mlp.pth`. A reference only |
 | `training_pipeline.py` | The federated loop, without Ray. `run_experiment(results_suffix, strategy_name, seed)`: sample 20 clients, train each, apply colluding attacks, aggregate, score on the test set, append to `round_results<suffix>.csv` (with an `asr` column in backdoor runs), `trust_scores<suffix>.csv` and, for our defences, `client_detection<suffix>.csv` (is malicious, flagged, weight per sampled client). After the last round it writes `metrics<suffix>.csv` and saves the final model. The seed sets the starting weights, the malicious clients, the sampling and the training randomness; the client data split does not change |
-| `attack_pipeline.py` | `run_attack_sweep()` over `experiment.attacker_ratios`. Its other helpers duplicate the training pipeline |
-| `evaluation_pipeline.py` | Plots. Looks for file names that current runs do not produce |
+| `evaluation_pipeline.py` | `summarise()` reads every finished run of the current dataset and writes `summary.csv`: per strategy and setting, the mean over seeds of macro F1 (last 5 rounds), accuracy, macro precision and recall, weighted F1, false-positive rate, backdoor success rate, and the share of attackers and of honest clients flagged. `plot_f1_curves()` writes one macro-F1-per-round plot per setting |
 
 ## 9. Running experiments
-- `run_all_experiments.py --exp <suite>`: suites `clean`, `label_flip`, `backdoor`, `min_max`, `lie`, `mimicry`, `ablation`, `all`. Uses the training pipeline and supports every strategy.
-- `tests/test_50_client_simulation.py`: a command-line runner using Flower's Ray simulation, for `fedavg` and `robust` only. Writes a folder per run with `rounds.csv`, class and family metrics, confusion matrices, `summary.json`. Needs Ray, which is not installed; not verified since the merge.
-- `run_refined_queue.py`, `run_gpu_queue.ps1`: an 80-run campaign for the Ray runner.
+- `run_experiments.py --suite <suite>`: the experiment runner. Suites: `baseline` (centralized), `clean` (all 15 strategies, no attackers), `sanity` (`fedavg_uniform`, each attack at 30%), `main` (6 baselines + `robust`, `perclass`, `perclass_ae`; each attack; 10/30/50%), `ablation` (the other defences at 30%). Options `--datasets`, `--seeds`, `--attacks`. Each run is its own process; finished runs are skipped. Files are named `<kind>_<strategy>_<attack>_<NN>pct_s<seed>.csv`.
+- `tests/test_50_client_simulation.py`: a command-line runner using Flower's Ray simulation, for `fedavg` and `robust` only. Writes a folder per run with `rounds.csv`, class and family metrics, confusion matrices, `summary.json`. Needs Ray, which is not installed: on the new datasets it has only been checked up to the point where Ray starts.
+- `run_refined_queue.py`, `run_gpu_queue.ps1`: a campaign for the Ray runner. Its label-flip targets are the current dataset's classes, and it writes to `artifacts/<dataset>/results/<date>/`.
 
 The two runners start, attack and score differently, so their numbers cannot be compared.
 
 ## 10. Tests
-`python -m pytest` runs 115 tests on synthetic data. `tests/conftest.py` holds shared fixtures and excludes the Ray runner. Only `test_labels.py` reads a real shard, read-only.
+`python -m pytest` runs 140 tests on synthetic data. `tests/conftest.py` holds shared fixtures and excludes the Ray runner. Only `test_labels.py` reads a real shard, read-only.
 
 ## 11. History
 - April to July 2026: built on CIC-IDS2017, then CSE-CIC-IDS2018.

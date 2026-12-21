@@ -20,7 +20,7 @@ from src.components.client.client import FLIDSClient
 from src.components.model.model import MLPClassifier, get_model_parameters
 from src.components.server.aggregator import RobustFLIDSStrategy
 from src.configs.config import CONFIG
-from src.configs.paths import DATA_DIR, PREPROCESSED_DIR
+from src.configs.paths import DATA_DIR, PREPROCESSED_DIR, RESULTS_DIR
 
 
 def parse_args():
@@ -28,18 +28,14 @@ def parse_args():
     parser.add_argument("--experiment-name", required=True)
     parser.add_argument("--experiment-group", required=True)
     parser.add_argument("--experiment-path", default="")
-    parser.add_argument("--output-root", default="artifacts/results")
+    parser.add_argument("--output-root", default=None, help="Default: artifacts/<dataset>/results")
     parser.add_argument("--campaign-date", default=None, help="Pin all runs to one YYYY-MM-DD folder.")
 
     parser.add_argument("--strategy", required=True, choices=["fedavg", "robust"])
     parser.add_argument("--attack", default="none", choices=["none", "label_flip", "sign_flip"])
     parser.add_argument("--poison-fraction", type=float, default=0.0)
     parser.add_argument("--source-class", type=int, default=None)
-    parser.add_argument(
-        "--target-family",
-        default=None,
-        choices=["ddos", "dos", "bot", "brute_force", "infiltration", "injection"],
-    )
+    parser.add_argument("--target-family", default=None, help="An attack family or a class name of the current dataset")
     parser.add_argument("--target-class", type=int, default=0)
     parser.add_argument("--label-flip-rate", type=float, default=1.0)
     parser.add_argument("--sign-flip-scale", type=float, default=1.0)
@@ -128,14 +124,13 @@ def family_for_label(label: str) -> str:
         return "Injection"
     if "brute" in compact or "ftp" in compact or "ssh" in compact:
         return "Brute Force"
-    raise ValueError(f"Could not map label to attack family: {label!r}")
+    return label        # any other class (e.g. Mirai, ransomware) is a family of its own
 
 
 CLASS_FAMILIES = [family_for_label(name) for name in CLASS_NAMES]
-FAMILY_ORDER = [
-    name
-    for name in ["Benign", "DDoS", "DoS", "Bot", "Brute Force", "Infiltration", "Injection"]
-    if name in CLASS_FAMILIES
+_KNOWN_ORDER = ["Benign", "DDoS", "DoS", "Bot", "Brute Force", "Infiltration", "Injection"]
+FAMILY_ORDER = [name for name in _KNOWN_ORDER if name in CLASS_FAMILIES] + [
+    name for name in dict.fromkeys(CLASS_FAMILIES) if name not in _KNOWN_ORDER
 ]
 FAMILY_TO_INDEX = {name: i for i, name in enumerate(FAMILY_ORDER)}
 CLASS_TO_FAMILY_INDEX = np.asarray(
@@ -145,19 +140,14 @@ CLASS_TO_FAMILY_INDEX = np.asarray(
 
 def resolve_source_classes() -> List[int]:
     if ARGS.target_family:
-        wanted = ARGS.target_family.replace("_", " ").lower()
-        aliases = {
-            "ddos": "ddos",
-            "dos": "dos",
-            "bot": "bot",
-            "brute force": "brute force",
-            "infiltration": "infiltration",
-            "injection": "injection",
-        }
-        canonical = aliases[wanted]
+        # Match the family or the class name, ignoring case, spaces and underscores.
+        def plain(text):
+            return re.sub(r"[^a-z0-9]", "", text.lower())
+
+        wanted = plain(ARGS.target_family)
         result = [
-            i for i, fam in enumerate(CLASS_FAMILIES)
-            if fam.lower() == canonical
+            i for i, (fam, name) in enumerate(zip(CLASS_FAMILIES, CLASS_NAMES))
+            if wanted in (plain(fam), plain(name))
         ]
         if not result:
             raise ValueError(f"No encoded classes found for family {ARGS.target_family}")
@@ -201,7 +191,7 @@ def validate():
 
 def build_run_dir() -> Path:
     campaign_date = ARGS.campaign_date or date.today().isoformat()
-    run_dir = Path(ARGS.output_root) / campaign_date / ARGS.experiment_group
+    run_dir = Path(ARGS.output_root or RESULTS_DIR) / campaign_date / ARGS.experiment_group
     if ARGS.experiment_path:
         run_dir = run_dir / Path(ARGS.experiment_path)
     else:

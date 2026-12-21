@@ -1,140 +1,36 @@
-import sys
-import numpy as np
-import flwr as fl
-from flwr.common import Parameters, FitRes, ndarrays_to_parameters, parameters_to_ndarrays
+# Ablations of AL-CMT: each one changes exactly one step, to show that step matters.
 
-from src.configs.config import CONFIG
-from src.logging.logger import logging
-from src.exception.exception import FLIDSException
+import numpy as np
+
 from src.components.server.aggregator import (
+    RobustFLIDSStrategy,
+    TrustAggregator,
     compute_layer_wise_cosine_similarity,
     compute_mad_scores,
     temperature_scaled_softmax,
-    project_capped_simplex,
-    extract_final_layer,
-    clip_to_median_norm,
-    update_ema,
 )
 
 
-def _flat_model(ndarrays):
-    return np.concatenate([a.flatten() for a in ndarrays])
-
-
-class _BaseAblation(fl.server.strategy.Strategy):
-    def __init__(self, initial_parameters: Parameters):
-        super().__init__()
-        self.initial_parameters = initial_parameters
-
-        d = CONFIG["defense"]
-        f = CONFIG["federated"]
-
-        self.ema_momentum = d["ema_momentum"]
-        self.temperature = d["temperature"]
-        self.mad_threshold = d["mad_threshold"]
-        self.initial_rep = d["initial_reputation"]
-
-        K = f["clients_per_round"]
-        b = int(d["max_byzantine_fraction"] * K)
-        self.cap_t = 1.0 / max(K - b, 1)
-
-        self.reputation: dict = {}
-
-    def initialize_parameters(self, client_manager):
-        return self.initial_parameters
-
-    def configure_fit(self, server_round, parameters, client_manager):
-        return []
-
-    def configure_evaluate(self, server_round, parameters, client_manager):
-        return []
-
-    def _ema(self, ids, scores):
-        return update_ema(
-            self.reputation, ids, scores,
-            self.ema_momentum, self.initial_rep, self.mad_threshold,
-        )
-
-    def aggregate_evaluate(self, server_round, results, failures):
-        return None, {}
-
-    def evaluate(self, server_round, parameters):
-        return None
-
-
-class FullModelCosineAggregator(_BaseAblation):
+class FullModelCosineAggregator(TrustAggregator):
     """
-    Ablation 1: Cosine similarity on the FULL flattened model instead of final layer.
-    Expected to fail on Non-IID data — benign clients with rare traffic look like outliers.
-    Proves that final-layer-only scoring is the correct design choice.
+    Ablation 1 (key "full_model_cosine"): cosine similarity on the whole flattened model
+    instead of the final layer only.
     """
 
-    def aggregate_fit(self, server_round, results, failures):
-        try:
-            if not results:
-                return None, {}
+    name = "FullModelCosine"
 
-            ids = [str(p.cid) for p, _ in results]
-            weights = [parameters_to_ndarrays(r.parameters) for _, r in results]
-            weights = clip_to_median_norm(weights)
-
-            vecs = np.stack([_flat_model(w) for w in weights])
-            sim = compute_layer_wise_cosine_similarity(vecs)
-            mad = compute_mad_scores(sim)
-
-            rep = self._ema(ids, mad)
-            trust = temperature_scaled_softmax(rep, self.temperature)
-            final = project_capped_simplex(trust, self.cap_t)
-            self.last_flagged, self.last_weights = mad < self.mad_threshold, final
-
-            agg = [
-                np.average(np.stack([w[i] for w in weights]), axis=0, weights=final)
-                for i in range(len(weights[0]))
-            ]
-
-            flagged = int((mad < self.mad_threshold).sum())
-            logging.info(f"[FullModelCosine] Round {server_round}: {flagged}/{len(ids)} flagged.")
-
-            return ndarrays_to_parameters(agg), {"round": server_round, "flagged": flagged}
-
-        except Exception as e:
-            raise FLIDSException(e, sys)
+    def score_clients(self, weights):
+        models = np.stack([np.concatenate([a.flatten() for a in w]) for w in weights])
+        return compute_mad_scores(compute_layer_wise_cosine_similarity(models))
 
 
-class FinalLayerNoSimplexAggregator(_BaseAblation):
+class FinalLayerNoSimplexAggregator(RobustFLIDSStrategy):
     """
-    Ablation 2: Final-layer cosine + MAD but using plain softmax instead of capped simplex.
-    Expected to underperform — without the simplex cap, extreme attackers can still dominate.
-    Proves the capped simplex projection is a necessary component.
+    Ablation 2 (key "final_no_simplex"): AL-CMT without the capped simplex, so nothing
+    limits the weight a single client can get.
     """
 
-    def aggregate_fit(self, server_round, results, failures):
-        try:
-            if not results:
-                return None, {}
+    name = "FinalLayerNoSimplex"
 
-            ids = [str(p.cid) for p, _ in results]
-            weights = [parameters_to_ndarrays(r.parameters) for _, r in results]
-            weights = clip_to_median_norm(weights)
-
-            layers = np.stack([extract_final_layer(w) for w in weights])
-            sim = compute_layer_wise_cosine_similarity(layers)
-            mad = compute_mad_scores(sim)
-
-            rep = self._ema(ids, mad)
-            # Plain softmax — no capped simplex (this is the ablated component)
-            final = temperature_scaled_softmax(rep, self.temperature)
-            self.last_flagged, self.last_weights = mad < self.mad_threshold, final
-
-            agg = [
-                np.average(np.stack([w[i] for w in weights]), axis=0, weights=final)
-                for i in range(len(weights[0]))
-            ]
-
-            flagged = int((mad < self.mad_threshold).sum())
-            logging.info(f"[FinalLayerNoSimplex] Round {server_round}: {flagged}/{len(ids)} flagged.")
-
-            return ndarrays_to_parameters(agg), {"round": server_round, "flagged": flagged}
-
-        except Exception as e:
-            raise FLIDSException(e, sys)
+    def trust_weights(self, reputation):
+        return temperature_scaled_softmax(reputation, self.temperature)

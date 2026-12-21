@@ -3,13 +3,13 @@ from pathlib import Path
 
 import numpy as np
 
-from src.configs.paths import DATA_DIR
+from src.configs.paths import DATA_DIR, DATASET_DIR
 
 
 def parse_args():
     p = argparse.ArgumentParser(description="Prepare alternate Dirichlet partitions for non-IID sensitivity runs.")
     p.add_argument("--source-dir", default=str(DATA_DIR))
-    p.add_argument("--output-root", default="artifacts/data_sweeps")
+    p.add_argument("--output-root", default=str(DATASET_DIR / "data_sweeps"))
     p.add_argument("--alphas", nargs="+", type=float, default=[0.1, 0.3, 1.0])
     p.add_argument("--num-clients", type=int, default=50)
     p.add_argument("--val-ratio", type=float, default=0.2)

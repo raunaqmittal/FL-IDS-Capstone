@@ -52,11 +52,13 @@ def test_ema_reputation_penalises_bad_client(initial_params):
 
     ids = ["0", "1", "2", "3", "4"]
     mad = np.array([0.5, 0.4, 0.3, -0.1, -5.0])
-    strategy._update_ema_reputation(ids, mad)
-    rep = strategy._update_ema_reputation(ids, mad)
+    from src.components.server.aggregator import update_ema
+    for _ in range(2):
+        rep = update_ema(strategy.reputation, ids, mad, strategy.ema_momentum,
+                         strategy.initial_reputation, strategy.mad_threshold)
 
     assert rep[4] < rep[:4].mean()
-    assert set(ids) == set(strategy.reputation_scores)
+    assert set(ids) == set(strategy.reputation)
 
 
 def test_clipping_ignores_integer_counters():
@@ -77,3 +79,14 @@ def test_clipping_shrinks_oversized_update():
     clients = [[np.ones(4, dtype=np.float32)], [np.ones(4, dtype=np.float32)], [np.full(4, 50.0, dtype=np.float32)]]
     clipped = clip_to_median_norm(clients)
     assert np.allclose(clipped[2][0], 1.0)
+
+
+def test_alcmt_telemetry_file_has_one_row_per_client(initial_params, make_results, tmp_path):
+    # The Ray runner relies on this file and on these metric names.
+    strategy = RobustFLIDSStrategy(initial_parameters=initial_params, telemetry_dir=str(tmp_path))
+    _, metrics = strategy.aggregate_fit(1, make_results(NUM_CLIENTS), [])
+
+    lines = (tmp_path / "client_detection.csv").read_text().strip().split("\n")
+    assert lines[0] == "round,client_id,is_malicious,flagged,mad_score,ema_reputation,softmax_weight,aggregation_weight"
+    assert len(lines) == 1 + NUM_CLIENTS
+    assert {"clients", "detection_tp", "detection_fp", "detection_fn", "detection_tn", "aggregation_time_seconds"} <= set(metrics)

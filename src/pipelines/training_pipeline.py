@@ -9,10 +9,10 @@ from flwr.common import FitRes, Status, Code, ndarrays_to_parameters, parameters
 from flwr.server.client_proxy import ClientProxy
 
 from src.configs.config import CONFIG
-from src.configs.paths import DATA_DIR, MODELS_DIR, PREPROCESSED_DIR, RESULTS_DIR, ensure_dirs
+from src.configs.paths import MODELS_DIR, PREPROCESSED_DIR, RESULTS_DIR, ensure_dirs
 from src.logging.logger import logging
 from src.exception.exception import FLIDSException
-from src.components.model.model import MLPClassifier, get_model_parameters, set_model_parameters
+from src.components.model.model import MLPClassifier, set_model_parameters
 from src.components.data.data_partitioner import load_partition
 from src.components.data.torch_dataset import make_dataloader
 from src.components.client.client import FLIDSClient
@@ -92,13 +92,11 @@ def apply_colluding_attack(raw_results: list, malicious_ids: set, server_round: 
     """
     Min-Max, Min-Sum and LIE need several updates to work with. The sampled attackers
     train honestly, pool their updates, and all send the same poisoned update instead.
-    trust_then_strike does the same, but only after `trust_rounds` honest rounds.
+    Attackers are honest until attack_start_round, so every attack already has a
+    trust-building phase first.
     """
     attack = attack_cfg["attack_type"]
     start = attack_cfg["attack_start_round"]
-    if attack == "trust_then_strike":
-        attack = attack_cfg["strike_attack_type"]
-        start = max(start, attack_cfg["trust_rounds"] + 1)
 
     attackers = [i for i, r in enumerate(raw_results) if r[0] in malicious_ids]
     if attack not in ("min_max", "min_sum", "lie") or server_round < start or len(attackers) < 2:
@@ -137,11 +135,8 @@ def _build_strategy(strategy_name: str, initial_parameters):
         from src.components.server.perclass_aggregator import PerClassAggregator, PerClassAEAggregator
         cls = PerClassAggregator if strategy_name == "perclass" else PerClassAEAggregator
         return cls(initial_parameters=initial_parameters)
-    elif strategy_name == "hra":
-        from src.components.server.hra_aggregator import HRABaseline
-        return HRABaseline(initial_parameters=initial_parameters)
     else:
-        return get_baseline_strategy(strategy_name)
+        return get_baseline_strategy(strategy_name, initial_parameters)
 
 
 def run_experiment(results_suffix: str = "", strategy_name: str = "robust", seed: int = None) -> None:
@@ -186,6 +181,7 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust", seed
         )
 
         rng = random.Random(seed)
+        predictions = None      # test-set predictions of the latest global model
 
         for server_round in range(1, num_rounds + 1):
             logging.info(f"\n[Pipeline] ===== Round {server_round}/{num_rounds} =====")
@@ -244,7 +240,7 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust", seed
                 )
 
                 # Log trust scores for heatmap (only for strategies that track reputation)
-                reputation = getattr(strategy, "reputation", None) or getattr(strategy, "reputation_scores", None)
+                reputation = getattr(strategy, "reputation", None)
                 if reputation:
                     log_trust_scores(server_round, reputation, filename=trust_file)
 
@@ -259,6 +255,7 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust", seed
             eval_result = server_evaluate_fn(server_round, ndarrays_to_parameters(global_params), {})
             if eval_result:
                 loss, eval_metrics = eval_result
+                predictions = eval_metrics["predictions"]
                 logging.info(
                     f"[Pipeline] Round {server_round} eval — "
                     f"macro_f1={eval_metrics.get('macro_f1', 0):.4f}, "
@@ -268,10 +265,11 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust", seed
                 log_round_results(server_round, eval_metrics, filename=results_file)
 
         # Per-class precision / recall / F1 of the final model on the test set
-        with open(PREPROCESSED_DIR / "label_encoder.pkl", "rb") as f:
-            class_names = [str(c) for c in pickle.load(f).classes_]
-        y_test = np.load(PREPROCESSED_DIR / "test_set.npz")["y_test"]
-        save_metrics_table(y_test, eval_metrics["predictions"], class_names, RESULTS_DIR / f"metrics{results_suffix}.csv")
+        if predictions is not None:
+            with open(PREPROCESSED_DIR / "label_encoder.pkl", "rb") as f:
+                class_names = [str(c) for c in pickle.load(f).classes_]
+            y_test = np.load(PREPROCESSED_DIR / "test_set.npz")["y_test"]
+            save_metrics_table(y_test, predictions, class_names, RESULTS_DIR / f"metrics{results_suffix}.csv")
 
         # Save final global model
         final_model = MLPClassifier(

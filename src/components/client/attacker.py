@@ -7,49 +7,10 @@ from src.exception.exception import FLIDSException
 
 
 # ═══════════════════════════════════════════════════════
-# ATTACK 1: Targeted Semantic Label-Flipping
-# ═══════════════════════════════════════════════════════
-#   Selectively flips ONE source class → target class.
-#   Default: DDoS (3) → Benign (0).
-#   NOT random noise — FedAvg naturally averages random noise out.
-#   This is a focused, semantically meaningful attack that degrades
-#   the model's ability to detect one specific critical attack type.
-
-def flip_labels(
-    y: np.ndarray,
-    source_class: int,
-    target_class: int,
-) -> np.ndarray:
-    """
-    Flip all instances of source_class to target_class in label array.
-
-    Args:
-        y:            Label array (int64 NumPy array).
-        source_class: Class index to flip FROM (e.g., DDoS = 3).
-        target_class: Class index to flip TO   (e.g., Benign = 0).
-
-    Returns:
-        y_flipped: Modified label array (copy — original is unchanged).
-    """
-    try:
-        y_flipped = y.copy()
-        mask = y_flipped == source_class
-        n_flipped = int(mask.sum())
-        y_flipped[mask] = target_class
-        logging.info(
-            f"[Attacker] Label flip: {n_flipped} samples "
-            f"class {source_class} → class {target_class}"
-        )
-        return y_flipped
-    except Exception as e:
-        raise FLIDSException(e, sys)
-
-
-# ═══════════════════════════════════════════════════════
 # ATTACK 2: Stealthy Backdoor Trigger Injection
 # ═══════════════════════════════════════════════════════
 #   Injects synthetic traffic rows with a specific anomalous feature
-#   signature (e.g., Flow_Duration=999999 AND ACK_Flag_Count=1).
+#   signature (the trigger features and values set per dataset in config.yaml).
 #   Mislabels these injected rows as Benign.
 #   At inference time, any traffic matching this signature is
 #   misclassified as Benign regardless of true attack type.
@@ -199,7 +160,7 @@ def min_sum_attack(all_updates: List[List[np.ndarray]]) -> List[np.ndarray]:
 
 
 # ═══════════════════════════════════════════════════════
-# ATTACK 6: LIE "Little Is Enough" Attack (FedLAW 2026)
+# ATTACK 6: LIE "A Little Is Enough" Attack (Baruch et al., NeurIPS 2019)
 # ═══════════════════════════════════════════════════════
 #   Injects b_{k,j} = mu_k + z * sigma_k per parameter, where z puts
 #   the update just outside the benign variance bound. Specifically designed

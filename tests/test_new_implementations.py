@@ -422,18 +422,6 @@ class TestSharedPieces:
         assert not np.allclose(_flat(after[0][1]), _flat(ups[0]))
         assert np.array_equal(_flat(after[0][1]), _flat(after[2][1]))
 
-    def test_mimicry_strikes_only_after_trust_rounds(self):
-        from src.pipelines.training_pipeline import apply_colluding_attack
-        ups = _colluders(4)
-        raw = [(cid, u, 100, {}) for cid, u in enumerate(ups)]
-        cfg = {"attack_type": "trust_then_strike", "attack_start_round": 1, "trust_rounds": 5,
-               "strike_attack_type": "min_max"}
-
-        quiet = apply_colluding_attack(raw, {0, 1}, server_round=5, attack_cfg=cfg)
-        strike = apply_colluding_attack(raw, {0, 1}, server_round=6, attack_cfg=cfg)
-        assert np.array_equal(_flat(quiet[0][1]), _flat(ups[0]))
-        assert not np.allclose(_flat(strike[0][1]), _flat(ups[0]))
-
 
 # ─── 10. Integration pipeline ─────────────────────────────────────────────────
 

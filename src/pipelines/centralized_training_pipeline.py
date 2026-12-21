@@ -14,14 +14,13 @@ from src.configs.config import CONFIG
 from src.configs.paths import PREPROCESSED_DIR, MODELS_DIR, DATA_DIR, RESULTS_DIR, ensure_dirs
 from src.components.model.model import MLPClassifier
 from src.components.data.torch_dataset import make_dataloader
-from src.components.data.data_partitioner import load_partition
 from src.components.evaluation.evaluator import save_metrics_table
 
 
 # ─── Loss Function ────────────────────────────────────────────────────────────
 
 def get_weighted_loss_fn(y_train: np.ndarray, device: torch.device) -> nn.CrossEntropyLoss:
-    """Capped inverse-frequency class weights to handle CIC-IDS2017 imbalance."""
+    """Capped inverse-frequency class weights, because the classes are very imbalanced."""
     cap = CONFIG["centralized"]["weight_cap"]
     classes = np.unique(y_train)
     raw_weights = compute_class_weight(class_weight="balanced", classes=classes, y=y_train)
@@ -72,6 +71,7 @@ def run_centralized_training():
         ensure_dirs()
 
         cfg = CONFIG["centralized"]
+        torch.manual_seed(CONFIG["data"]["random_seed"])     # same starting weights and batch order every run
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         print(f"[Device]  {device}" + (f"  ({torch.cuda.get_device_name(0)})" if torch.cuda.is_available() else "  (no GPU found)"))
         logging.info(f"Device: {device}")

@@ -5,22 +5,15 @@
 # layer is flattened into one vector (AL-CMT). Here every class row is scored on its
 # own and each client is judged by its worst row (the idea behind LFighter).
 
-import sys
 import numpy as np
-from flwr.common import ndarrays_to_parameters, parameters_to_ndarrays
 
 from src.configs.config import CONFIG
-from src.logging.logger import logging
-from src.exception.exception import FLIDSException
 from src.components.server.aggregator import (
-    clip_to_median_norm,
+    TrustAggregator,
     compute_layer_wise_cosine_similarity,
     compute_mad_scores,
-    temperature_scaled_softmax,
-    project_capped_simplex,
 )
-from src.components.server.ablation_aggregators import _BaseAblation
-from src.components.server.ae_scorer import AEScorer
+from src.components.server.ae_scorer import AEScorer, deviation_from_typical
 
 
 def worst_row_scores(row_scores: np.ndarray) -> np.ndarray:
@@ -33,8 +26,10 @@ def worst_row_scores(row_scores: np.ndarray) -> np.ndarray:
     return compute_mad_scores(row_scores.min(axis=1)[:, None])
 
 
-class PerClassAggregator(_BaseAblation):
+class PerClassAggregator(TrustAggregator):
     """AL-CMT with the cosine + MAD score computed per class row (strategy key "perclass")."""
+
+    name = "PerClass"
 
     def row_scores(self, rows: np.ndarray) -> np.ndarray:
         """rows[k, c] is client k's weight row for class c. Returns one score per client and class."""
@@ -43,46 +38,9 @@ class PerClassAggregator(_BaseAblation):
             for c in range(rows.shape[1])
         ])
 
-    def after_scoring(self, trusted: np.ndarray) -> None:
-        pass
-
-    def aggregate_fit(self, server_round, results, failures):
-        try:
-            if not results:
-                return None, {}
-
-            ids = [str(p.cid) for p, _ in results]
-            weights = [parameters_to_ndarrays(r.parameters) for _, r in results]
-            weights = clip_to_median_norm(weights)
-
-            rows = np.stack([w[-2] for w in weights])          # clients x classes x hidden units
-            scores = worst_row_scores(self.row_scores(rows))
-            trusted = scores >= self.mad_threshold
-            self.after_scoring(trusted)
-
-            flagged_ids = ",".join(c for c, ok in zip(ids, trusted) if not ok)
-            logging.info(f"[PerClass] Round {server_round}: flagged clients [{flagged_ids}]")
-
-            rep = self._ema(ids, scores)
-            trust = temperature_scaled_softmax(rep, self.temperature)
-            final = project_capped_simplex(trust, self.cap_t)
-            self.last_flagged, self.last_weights = ~trusted, final
-
-            agg = [
-                np.average(np.stack([w[i] for w in weights]), axis=0, weights=final)
-                for i in range(len(weights[0]))
-            ]
-
-            return ndarrays_to_parameters(agg), {
-                "round": server_round,
-                "flagged": int((~trusted).sum()),
-                "flagged_ids": flagged_ids,
-                "min_trust": float(final.min()),
-                "max_trust": float(final.max()),
-            }
-
-        except Exception as e:
-            raise FLIDSException(e, sys)
+    def score_clients(self, weights):
+        rows = np.stack([w[-2] for w in weights])          # clients x classes x hidden units
+        return worst_row_scores(self.row_scores(rows))
 
 
 class PerClassAEAggregator(PerClassAggregator):
@@ -92,6 +50,8 @@ class PerClassAEAggregator(PerClassAggregator):
     class rows of trusted clients look like; a row it reconstructs badly scores low.
     """
 
+    name = "PerClassAE"
+
     def __init__(self, initial_parameters):
         super().__init__(initial_parameters)
         self.hidden_factor = CONFIG["defense"]["ae_hidden_factor"]
@@ -100,16 +60,12 @@ class PerClassAEAggregator(PerClassAggregator):
 
     def row_scores(self, rows: np.ndarray) -> np.ndarray:
         clients, classes, width = rows.shape
-        # The global model moves every round, so describe each row by how far it is
-        # from this round's typical row, in units of the typical distance.
-        deviations = rows - np.median(rows, axis=0)
-        self.deviations = deviations / (np.median(np.abs(deviations)) + 1e-9)
-
+        self.deviations = deviation_from_typical(rows)
         if self.scorer is None:
             self.scorer = AEScorer(width, self.hidden_factor, self.train_epochs)
         errors = self.scorer.score(self.deviations.reshape(-1, width)).reshape(clients, classes)
         return np.column_stack([compute_mad_scores(errors[:, [c]]) for c in range(classes)])
 
-    def after_scoring(self, trusted: np.ndarray) -> None:
+    def after_scoring(self, flagged):
         # Train only after scoring, and only on the rows of unflagged clients.
-        self.scorer.fit(self.deviations[trusted].reshape(-1, self.deviations.shape[2]))
+        self.scorer.fit(self.deviations[~flagged].reshape(-1, self.deviations.shape[2]))

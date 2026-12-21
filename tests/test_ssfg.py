@@ -26,4 +26,4 @@ def test_aggregate_fit_output_and_reputation(initial_params, make_results):
     ref = parameters_to_ndarrays(results[0][1].parameters)
     assert [a.shape for a in agg] == [r.shape for r in ref]
     assert {"flagged", "min_trust", "max_trust"} <= set(metrics)
-    assert len(strategy.reputation_scores) == NUM_CLIENTS
+    assert len(strategy.reputation) == NUM_CLIENTS

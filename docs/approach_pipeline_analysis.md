@@ -1,12 +1,12 @@
 # Defence pipeline: how it works, what is weak, what is planned
 
-> Last updated: 2026-12-21. Describes the code as it is now. Planned changes are marked **Planned** and are not implemented.
+> Last updated: 2026-12-21. Describes the code as it is now. Changes marked **Planned** are not implemented.
 
 ## 1. The pipeline in one paragraph
 Each round the server receives 20 client models. It never trusts them equally. It limits how large any update can be, scores each client by how well its final layer agrees with the others, remembers that score over time, and gives low-scoring clients less weight in the average. No client can take more than a fixed share.
 
 ## 2. Steps (AL-CMT, strategy key `robust`)
-Code: `src/components/server/aggregator.py`.
+Code: `src/components/server/aggregator.py`. The class `TrustAggregator` runs these steps for every one of our defences; each defence only supplies its own scoring (steps 2-3).
 
 | Step | Function | What it does | Why |
 |---|---|---|---|
@@ -26,6 +26,9 @@ Code: `triage_scores()` in `src/components/server/triage_aggregator.py`.
 After step 3, clients scoring below -2 are "suspicious". If there are at least two, the server runs an SVD on only their final-layer vectors. Each suspicious client loses up to 2 more points, in proportion to how strongly it lines up with the group's main direction. A suspicious client can only lose score, never gain.
 
 ## 4. Other strategies
+- `perclass` (`perclass_aggregator.py`): the final layer has one row of weights per traffic class. Steps 2-3 are run on each class row separately, each client keeps its worst row score, and those are put back on the MAD scale (`worst_row_scores()`). Aimed at label flipping, which changes only a few rows.
+- `perclass_ae`: the same, but an autoencoder scores each row by how badly it reconstructs it. The autoencoder trains a little every round on the rows of unflagged clients, after scoring.
+- `ae` (`ae_scorer.py`): AL-CMT with the autoencoder scoring the whole final layer instead of cosine similarity.
 - `ssfg`: AL-CMT with an SVD filter applied to all clients' final layers before step 2.
 - `full_model_cosine`: AL-CMT scoring the whole model. Ablation for the "final layer only" choice.
 - `final_no_simplex`: AL-CMT without step 6. Ablation for the cap.
@@ -35,34 +38,34 @@ Our defences give every client the same starting weight, while `fedavg` weights 
 
 ## 5. Known weaknesses
 
-1. **Label flipping is barely detected.** In the old runs AL-CMT flagged about 2% of label-flipping clients. Likely reason: a flip changes only two rows of the final layer (the attacked class and the benign class). Flattening all rows into one vector hides that change among the unaffected rows.
+1. **Label flipping is barely detected.** In a first check on `nf_ton_iot_v2` (30% attackers, 30 rounds, one seed, files in `results/old_30_rounds/`), `perclass` flagged 12% of attackers and 6% of honest clients, and `perclass_ae` 19% and 9%. In the old runs AL-CMT flagged about 2% of label-flipping clients. Likely reason: a flip changes only two rows of the final layer (the attacked class and the benign class). Flattening all rows into one vector hides that change among the unaffected rows.
 2. **Honest clients get flagged.** About 10% of honest clients were flagged in clean rounds in the old runs, because clients holding rare classes send unusual but honest updates.
 3. **MSFT looks in the wrong place for label flippers.** Its SVD stage only examines clients that already failed step 3. Label flippers pass step 3.
 4. **The reputation floor limits MSFT.** Any score below -3 counts as -3, so the extra penalty only matters for clients scoring between -2 and -3.
 5. **Only the final layer is checked.** An attacker who knows this could poison hidden layers and keep the final layer clean.
 6. **Half or more attackers in a round cannot be handled.** With 20 of 50 clients sampled, the chance that at least 10 sampled clients are malicious is 1.4% at 30% attackers, 18.8% at 40% and 61.3% at 50%. In those rounds the median itself is controlled by attackers. This is a limit of any method that has no server data.
 
-Weaknesses 1 and 2 were measured before the December 2026 fixes, on the old dataset. They must be measured again.
+Weakness 2 and the AL-CMT number in weakness 1 were measured before the December 2026 fixes, on the old dataset. They must be measured again.
 
 ## 6. Planned changes
-Source: the December 2026 literature review in `research/`. None of these is implemented.
+Source: the December 2026 literature review in `research/`. Change 1 is implemented; the others are not.
 
 | # | Change | Targets weakness | Based on |
 |---|---|---|---|
-| 1 | **Planned:** score each class row of the final layer separately and use the worst one | 1, 3 | LFighter (Neural Networks 2023) |
+| 1 | **Implemented** (`perclass`, `perclass_ae`), but not yet effective, see weakness 1: score each class row of the final layer separately and use the worst one | 1, 3 | LFighter (Neural Networks 2023) |
 | 2 | **Planned:** average each update with its nearest neighbours before scoring | 2 | Nearest Neighbor Mixing (ICML 2023) |
 | 3 | **Planned:** lower reputation fast and raise it slowly; give flagged clients zero weight | trust-then-strike attacks | Several 2025-2026 preprints; needs an experiment, because it removes the floor in step 4 |
 | 4 | **Planned:** state the breakdown point in the paper using the numbers in weakness 6 | 6 | Standard result |
 
-Change 1 would replace the SVD stage as the main contribution. Not planned for now: per-layer and frequency-domain checks, and time-series filtering.
+Change 1 was meant to replace MSFT's SVD stage as the main contribution. That decision waits for the experiments. Not planned for now: per-layer and frequency-domain checks, and time-series filtering.
 
 ## 7. Experiment plan
-Nothing below has been run on the new datasets.
+Run with `run_experiments.py`; summarise with `python -m src.pipelines.evaluation_pipeline`. So far only the centralized baselines are done.
 
 - **Datasets:** `nf_ton_iot_v2` for everything; `ciciot2023` for the headline comparisons.
-- **First:** a centralized baseline per dataset, to know the ceiling.
-- **Attack check:** each attack must clearly hurt `fedavg_uniform` at 30% attackers. Drop or retarget any that does not.
-- **Main comparison:** all strategies, each attack, 10% / 30% / 50% attackers, at least 5 seeds.
+- **Done:** a centralized baseline per dataset, to know the ceiling: test macro F1 0.722 (`nf_ton_iot_v2`) and 0.686 (`ciciot2023`), from `baseline_metrics.csv`.
+- **Attack check** (`--suite sanity`): each attack must clearly hurt `fedavg_uniform` at 30% attackers. Drop or retarget any that does not.
+- **Main comparison** (`--suite main`): the baselines, AL-CMT and the per-class defences, each attack, 10% / 30% / 50% attackers, 3 to 5 seeds, 50 rounds with attacks from round 11.
 - **Report:** macro F1 (mean and spread over the last rounds), recall on the attacked class, attack success rate, the share of malicious clients flagged, and the share of honest clients wrongly flagged.
-- **Ablations:** final layer vs whole model, with and without the cap, with and without the new per-class scoring.
+- **Ablations** (`--suite ablation`, 30% attackers): final layer vs whole model, with and without the cap, MSFT, SSFG and the autoencoder.
 - **Sensitivity:** Dirichlet alpha 0.1 / 0.3 / 1.0, and the main defence settings.

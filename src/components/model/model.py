@@ -5,7 +5,6 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from src.logging.logger import logging
 from src.exception.exception import FLIDSException
 
 

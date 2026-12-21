@@ -29,9 +29,9 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 | Key | What it is | File in `src/components/server/` |
 |---|---|---|
 | `robust` | AL-CMT (Variant A): clip, cosine, MAD, EMA, softmax, capped simplex | `aggregator.py` |
-| `triage` | **MSFT, the main novelty**: AL-CMT + an SVD penalty for suspicious clients only (`triage_scores()`) | `triage_aggregator.py` |
+| `triage` | MSFT: AL-CMT + an SVD penalty for suspicious clients only (`triage_scores()`) | `triage_aggregator.py` |
 | `ssfg` | Variant C: SVD filter on all clients | `ssfg_aggregator.py` |
-| `perclass` | AL-CMT with cosine + MAD scored per class row of the final layer; each client judged by its worst row | `perclass_aggregator.py` |
+| `perclass` | **Candidate main contribution** (not decided, see known issue 3): AL-CMT with cosine + MAD scored per class row of the final layer; each client judged by its worst row | `perclass_aggregator.py` |
 | `perclass_ae` | Same, with an autoencoder scoring each class row instead of cosine | `perclass_aggregator.py` |
 | `ae` | Variant B: AL-CMT with cosine replaced by autoencoder reconstruction error | `ae_scorer.py` |
 | `hra` | HRA 2026 competitor | `hra_aggregator.py` |
@@ -39,6 +39,8 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 | `full_model_cosine`, `final_no_simplex` | Ablations of AL-CMT | `ablation_aggregators.py` |
 
 `fedavg` weights clients by data size; our defences weight them equally, so compare defences against `fedavg_uniform`.
+
+All eight of our defences subclass `TrustAggregator` in `aggregator.py`, which runs the shared steps (clip, score, flag, EMA, weights, average). A defence only overrides `score_clients()`.
 
 ## Working rules
 
@@ -48,7 +50,7 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 4. **Honest results:** every number in a doc or reply must come from a result file you opened; name the file. Call something "better" only when a run shows it, and mention missing seeds or short runs.
 5. **Comparable results:** compare runs only when dataset, starting weights, attack start round, evaluation data and round count all match.
 6. **Protect data:** before running a script or test, check what it writes. Get the user's approval before deleting or overwriting anything in `artifacts/`.
-7. **Long runs:** a 50-round experiment takes about 5 to 6 minutes on GPU, a full suite takes hours. Ask before starting one; use 2 rounds for a smoke test.
+7. **Long runs:** a 50-round experiment is estimated at 5 to 6 minutes on GPU (not yet timed), a full suite takes hours. Ask before starting one; use 2 rounds for a smoke test.
 8. **Docs:** update a doc only when your change makes it wrong or the user asks.
 9. **Reports:** short and plain. Say what changed, how it was checked, and what is still unverified.
 
@@ -57,9 +59,10 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 - **Settings** live in `src/configs/config.yaml`, read through `CONFIG`. **Paths** come from `src/configs/paths.py`.
 - **All defense logic runs on the server** and uses only client weights: no server-side data for scoring, no defense code on clients.
 - **Clients run only the MLP.** CNNs, transformers, LLMs, blockchain and homomorphic encryption are out of scope (too heavy for IoT).
-- **Attacks** are functions in `attacker.py`. Single-client attacks (label flip, sign flip, backdoor) are called from `FLIDSClient.fit()`. Colluding attacks (Min-Max, Min-Sum, LIE, trust-then-strike) are applied in `apply_colluding_attack()` in `training_pipeline.py`, because they need several attackers' updates.
-- **EMA reputation** goes through `update_ema()` in `aggregator.py` for every defence.
-- **A new strategy** is a Flower `Strategy` class registered in `_build_strategy()` in `training_pipeline.py`.
+- **Attacks:** label flip and sign flip are inside `FLIDSClient.fit()`; the backdoor trigger and the colluding-attack maths are functions in `attacker.py`. Colluding attacks (Min-Max, Min-Sum, LIE) are applied in `apply_colluding_attack()` in `training_pipeline.py`, because they need several attackers' updates.
+- **EMA reputation** goes through `update_ema()` in `aggregator.py` for every one of our defences (HRA has its own).
+- **A new defence** is a `TrustAggregator` subclass with a `score_clients()` method, registered in `_build_strategy()` in `training_pipeline.py` and listed in `run_experiments.py`.
+- **Refactors** of the aggregation code must be checked with a fixed-seed run before and after: the result CSVs must be identical.
 - Use `from src.logging.logger import logging`, and wrap errors in `FLIDSException`.
 
 ## File structure
@@ -72,39 +75,43 @@ src/
     client/       client.py (training + single-client attacks), attacker.py (attack maths)
     server/       all aggregation strategies, server.py (initial weights, test-set evaluation)
     evaluation/   metrics and result CSV writers
-  pipelines/      data, centralized_training, training (FL loop), attack, evaluation
+  pipelines/      data, centralized_training, training (FL loop), evaluation (summary table + plots)
+  logs/           one log file per run (git-ignored)
 tests/            see "Tests"
-notebooks/        older EDA and result plots (IDS2017/2018 era)
-run_all_experiments.py     experiment suites for the training pipeline
-run_refined_queue.py, run_gpu_queue.ps1, prepare_non_iid_partitions.py   Aarush's Ray campaign
-prepare_paper_results.py, balanced_accuracy_table.py, newres.py           his plot/table scripts (old paths)
-run_*_queue.ps1            older batches; their arguments no longer match the Ray runner
-scripts/reset_artifacts.py   DELETES shards, preprocessed files and models (old flat layout)
+notebooks/        01 dataset overview, 02 client split, 03 results (current datasets)
+run_experiments.py         THE experiment runner: suites baseline, clean, sanity, main, ablation
+run_refined_queue.py, run_gpu_queue.ps1, prepare_non_iid_partitions.py   Aarush's Ray campaign (needs Ray)
+prepare_paper_results.py, balanced_accuracy_table.py, newres.py           plot/table scripts for the Ray campaign's run folders
+run_*_queue.ps1            older Ray batches
+experiment_logs/           console logs of the old IDS2018 Ray runs (record only)
 artifacts/
   raw/                     raw downloads and one <dataset>_raw.parquet each (git-ignored)
   <dataset>/data           client_0000.npz ... client_0049.npz
   <dataset>/preprocessed   scaler, label encoder, feature list, meta.json, val_set.npz, test_set.npz
   <dataset>/models, results, plots
-  ids2018_old_results/     old IDS2017/IDS2018 runs (Aarush's 80 runs, paper_analysis, early_runs): record only, never compare
+  <dataset>/results/old_30_rounds   first 30-round runs, before the change to 50 rounds: record only
+  ids2018_old_results/     old IDS2017/IDS2018 runs (2026-09-02 = Aarush's 80 runs, paper_analysis, early_runs): record only, never compare
 ```
 `meta.json` holds the dataset's feature count, class list and label-flip classes; `config.py` copies them into `CONFIG`, so the values in `config.yaml` are only placeholders.
 
 ## Two ways to run experiments
 | | Training pipeline | Ray simulation |
 |---|---|---|
-| Entry | `run_all_experiments.py`, `src/pipelines/training_pipeline.py` | `tests/test_50_client_simulation.py` (a CLI script, not a test) |
+| Entry | `run_experiments.py`, `src/pipelines/training_pipeline.py` | `tests/test_50_client_simulation.py` (a CLI script, not a test) |
 | Strategies | All | `fedavg`, `robust` |
 | Starts from | Seeded random weights | Random weights |
 | Attack starts | Round 11 | Round 1 |
 | Malicious clients | Random, seeded | Lowest client IDs |
 | Scored on | Server test set | Clients' validation data |
 | Needs Ray | No | Yes (not installed in `venv`) |
-| Verified after the merge | Yes | No |
+| Verified | Yes | Only up to the point where Ray starts: it loads both datasets and builds its strategy, but has never completed a run on them |
 
 ## Aarush's work
 Merged through pull request #5 (2026-12-21). `client.py` is his version (multi-class label flip with `source_classes` and `label_flip_rate`, confusion-matrix `evaluate()`) plus our fixes. `aggregator.py` has his constructor overrides and `client_detection.csv` telemetry. His Ray runner is `tests/test_50_client_simulation.py`.
 
 The main runner (`training_pipeline.py`) has its own versions of these: a `seed` argument, `metrics<suffix>.csv` (per-class table), `client_detection<suffix>.csv` (every one of our defences) and an `asr` column for backdoor runs. Not used: his run folders.
+
+The Ray scripts were pointed at the per-dataset folders on 2026-12-21: results go to `artifacts/<dataset>/results/<date>/`, label-flip families are the dataset's own classes, and the paper scripts read the newest dated folder. The paper scripts still contain IDS2018 family lists and are untested on the new datasets.
 
 ## Docs folder
 When a doc and the code disagree, trust the code and `config.yaml`.
@@ -132,17 +139,20 @@ docs/
 ## Known issues (checked 2026-12-21)
 Remove an entry once it is fixed.
 
-1. **No attack results yet.** The new datasets have only clean, single-seed runs (`run_baselines.py`): centralized test macro F1 0.722 (`nf_ton_iot_v2`) and 0.686 (`ciciot2023`), from `baseline_metrics.csv`. Everything in `artifacts/ids2018_old_results/` is from the old leaky IDS2018/IDS2017 setups.
-2. **Clean FL is below the centralized baseline,** and on `nf_ton_iot_v2` our defences score about 0.02 macro F1 below `fedavg_uniform` with no attackers (`round_results_clean_*.csv`, one seed).
-3. **Rare classes in `nf_ton_iot_v2`:** backdoor has 82 training rows (2 clients) and ransomware 391 (14 clients). 94% of its raw rows were duplicates.
-4. **AL-CMT rarely detects label flipping** (about 2% flagged in the old runs). Likely cause: a flip changes only two rows of the final layer, and flattening the layer hides it. Planned fix: score each class row separately (LFighter).
-5. **MSFT stage 2 only looks at clients that already failed stage 1,** so it cannot catch label flippers. Planned to be replaced by per-class row scoring.
-6. **Some features are nearly constant** after clipping (7 across the two main datasets); a log transform on byte/packet counters is untested.
-7. **`evaluation_pipeline.py` looks for file names that current runs do not produce.**
-8. **`scripts/reset_artifacts.py`, the four `run_*_queue.ps1`, the three paper scripts and the notebooks use old paths or arguments.**
+1. **No federated results at 50 rounds yet.** Only the centralized baselines are current: test macro F1 0.722 (`nf_ton_iot_v2`) and 0.686 (`ciciot2023`), from `baseline_metrics.csv`. The first federated runs (30 rounds, one seed, old file names) are in `results/old_30_rounds/`. Everything in `artifacts/ids2018_old_results/` is from the old leaky IDS2018/IDS2017 setups.
+2. **Clean FL is below the centralized baseline,** and on `nf_ton_iot_v2` our defences scored about 0.02 macro F1 below `fedavg_uniform` with no attackers (30 rounds, one seed, `old_30_rounds/round_results_clean_*.csv`).
+3. **Per-class scoring detects few real label flippers.** `perclass` flagged 12% of attackers and 6% of honest clients, `perclass_ae` 19% and 9% (`nf_ton_iot_v2`, 30% label flip, 30 rounds, one seed, counted from the run logs). It is implemented but not yet shown to work, so the main contribution is undecided. The old AL-CMT figure was about 2%.
+4. **It is not known which attacks hurt plain averaging.** `python run_experiments.py --suite sanity` has not been run. An attack that does not lower `fedavg_uniform` macro F1 should be dropped or retargeted before the main suite.
+5. **MSFT stage 2 only looks at clients that already failed stage 1,** so it cannot catch label flippers.
+6. **Rare classes in `nf_ton_iot_v2`:** backdoor has 65 client-training rows, held by 21 clients but only 2 with 10 rows or more; ransomware has 312, on 36 clients (13 with 10 or more). 94% of the raw rows were duplicates.
+7. **Some features are nearly constant** after clipping; a log transform on byte/packet counters is untested.
+8. **Each client's validation split (20% of its rows) is used only by the Ray runner.** Adding it to training was measured with a centralized model (8 epochs, 2 seeds, scored on `val_set.npz`): macro F1 changed by +0.018 and +0.003 on `nf_ton_iot_v2` and -0.003 and +0.001 on `ciciot2023`, which is within seed noise, so the split was kept.
+9. **The backdoor's norm rescaling is nearly a no-op:** it rescales the whole poisoned model to the norm of the global model, and the two are almost equal. It is a plain data-poisoning backdoor, not a boosted one. Triggers are set per dataset in `config.yaml`.
+10. **The Ray campaign scripts are untested on the new datasets** (Ray is not installed), and the three paper scripts still contain IDS2018 family lists.
+11. **Local clutter, git-ignored:** a 2.5 GB torch installer in the repo root, about 320 log files in `src/logs/`, and a `venv` that still points at the old folder `Videos\FL IDS` (it works only when commands are run from the repo root).
 
 ## Tests
-`python -m pytest` is safe and green (132 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
+`python -m pytest` is safe and green (140 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
 
 Every run of any `src` code creates a log file in `src/logs/`; delete the ones you create.
 
@@ -153,12 +163,13 @@ venv\Scripts\activate
 # Tests
 python -m pytest -q
 
-# One experiment, then a suite (long). Suites: clean, label_flip, backdoor, min_max, lie, mimicry, ablation, all
-python -c "from src.pipelines.training_pipeline import run_experiment; run_experiment(results_suffix='_my_run', strategy_name='triage')"
-python run_all_experiments.py --exp clean
-# Clean baselines for every strategy, then the attack sanity check (fedavg_uniform, 30% attackers), both datasets
-python run_baselines.py
-python run_attack_sanity.py
+# Experiments on both datasets (long). Finished runs are skipped. Suites: baseline, clean, sanity, main, ablation
+python run_experiments.py --suite sanity
+python run_experiments.py --suite main --seeds 42 43 44 --attacks label_flip lie
+# Summary table (accuracy, precision, recall, F1, detection rates) and plots for the current dataset
+python -m src.pipelines.evaluation_pipeline
+# One experiment by hand
+python -c "from src.pipelines.training_pipeline import run_experiment; run_experiment(results_suffix='_my_run', strategy_name='perclass', seed=42)"
 
 # Rebuild the current dataset (1-2 min once its raw parquet exists; overwrites its shards and preprocessed files)
 python -m src.pipelines.data_pipeline
@@ -167,4 +178,4 @@ python -m src.pipelines.centralized_training_pipeline
 # Same commands for the second dataset
 $env:FL_DATASET = "ciciot2023"; python -m src.pipelines.data_pipeline; Remove-Item Env:FL_DATASET
 ```
-Result CSVs are **appended to**, so use a new `results_suffix` for each run. `run_all_experiments.py` uses fixed names; move old CSVs away before repeating a suite.
+Result files are named `<kind>_<strategy>_<attack>_<NN>pct_s<seed>.csv` (or `..._clean_s<seed>.csv`). Round CSVs are **appended to**: `run_experiments.py` removes the leftovers of an interrupted run before repeating it; when calling `run_experiment()` by hand, use a new `results_suffix`.

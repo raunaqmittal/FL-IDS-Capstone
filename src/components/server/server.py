@@ -1,7 +1,6 @@
 import sys
 from typing import Dict, Optional, Tuple
 
-import flwr as fl
 import numpy as np
 import torch
 from flwr.common import Parameters, Scalar, ndarrays_to_parameters, parameters_to_ndarrays
@@ -12,7 +11,6 @@ from src.configs.paths import PREPROCESSED_DIR
 from src.logging.logger import logging
 from src.exception.exception import FLIDSException
 from src.components.model.model import MLPClassifier, get_model_parameters, set_model_parameters
-from src.components.server.aggregator import RobustFLIDSStrategy
 
 
 def get_initial_parameters(seed: Optional[int] = None) -> Parameters:
@@ -99,20 +97,3 @@ def server_evaluate_fn(
         raise FLIDSException(e, sys)
 
 
-def build_strategy() -> RobustFLIDSStrategy:
-    initial_parameters = get_initial_parameters()
-    return RobustFLIDSStrategy(initial_parameters=initial_parameters)
-
-
-if __name__ == "__main__":
-    try:
-        strategy = build_strategy()
-
-        fl.server.start_server(
-            server_address="0.0.0.0:8080",
-            config=fl.server.ServerConfig(num_rounds=CONFIG["federated"]["num_rounds"]),
-            strategy=strategy,
-        )
-
-    except Exception as e:
-        raise FLIDSException(e, sys)

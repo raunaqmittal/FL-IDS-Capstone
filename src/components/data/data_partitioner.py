@@ -1,15 +1,11 @@
-# data_partitioner.py — Dirichlet-based Non-IID data partitioning for CSE-CIC-IDS2018.
-#
-# Splits the preprocessed CSE-CIC-IDS2018 dataset across N simulated IoT clients
-# in IID or Dirichlet-based Non-IID fashion.
+# data_partitioner.py — splits the training rows across N simulated IoT clients,
+# either IID or Non-IID with a Dirichlet distribution.
 
 import sys
 from pathlib import Path
 from typing import List, Tuple, Optional, Union
 
 import numpy as np
-import torch
-from torch.utils.data import TensorDataset, DataLoader
 
 from src.logging.logger import logging
 from src.exception.exception import FLIDSException
@@ -183,61 +179,6 @@ def load_partition(
             X[val_idx],
             y[val_idx],
         )
-
-    except Exception as e:
-        raise FLIDSException(e, sys)
-
-
-def load_partition_dataloaders(
-    client_id: int,
-    batch_size: int = 64,
-    data_dir: Optional[PathLike] = None,
-):
-    try:
-        X_train, y_train, X_val, y_val = (
-            load_partition(
-                client_id,
-                data_dir=data_dir,
-            )
-        )
-
-        train_dataset = TensorDataset(
-            torch.tensor(
-                X_train,
-                dtype=torch.float32,
-            ),
-            torch.tensor(
-                y_train,
-                dtype=torch.long,
-            ),
-        )
-
-        val_dataset = TensorDataset(
-            torch.tensor(
-                X_val,
-                dtype=torch.float32,
-            ),
-            torch.tensor(
-                y_val,
-                dtype=torch.long,
-            ),
-        )
-
-        train_loader = DataLoader(
-            train_dataset,
-            batch_size=batch_size,
-            shuffle=True,
-            drop_last=True,
-        )
-
-        val_loader = DataLoader(
-            val_dataset,
-            batch_size=batch_size,
-            shuffle=False,
-            drop_last=False,
-        )
-
-        return train_loader, val_loader
 
     except Exception as e:
         raise FLIDSException(e, sys)

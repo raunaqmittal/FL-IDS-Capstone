@@ -143,7 +143,8 @@ def get_baseline_strategy(name: str, initial_parameters=None) -> fl.server.strat
     elif name == "fedavg_uniform":
         return FedAvgBaseline(initial_parameters, uniform=True)
     elif name == "trimmed_mean":
-        return FedTrimmedMeanBaseline(initial_parameters, beta=0.2)
+        # Trim as many clients per side as the defences assume can be malicious.
+        return FedTrimmedMeanBaseline(initial_parameters, beta=defense_cfg["max_byzantine_fraction"])
     elif name == "krum":
         num_byzantine = int(defense_cfg["max_byzantine_fraction"] * fed_cfg["clients_per_round"])
         return KrumBaseline(initial_parameters, num_byzantine=num_byzantine, multi_k=1)

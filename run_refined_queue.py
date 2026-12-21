@@ -9,9 +9,19 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 
+from src.configs.config import CONFIG
+from src.configs.paths import DATASET_DIR, PREPROCESSED_DIR, RESULTS_DIR
+
 PROJECT_ROOT = Path(__file__).resolve().parent
 RUNNER = PROJECT_ROOT / "tests" / "test_50_client_simulation.py"
-OUTPUT_ROOT = PROJECT_ROOT / "artifacts" / "results"
+OUTPUT_ROOT = RESULTS_DIR            # artifacts/<dataset>/results
+
+
+def attack_classes() -> List[str]:
+    """Every class of the current dataset except benign, as --target-family values."""
+    import json
+    classes = json.loads((PREPROCESSED_DIR / "meta.json").read_text())["classes"]
+    return [c for c in classes if "benign" not in c.lower()]
 
 
 @dataclass
@@ -73,7 +83,7 @@ def build_experiments() -> List[Experiment]:
 
     # 03 — Target attack family: 24
     # Moderate/severe poisoning; each family is relabelled to Benign.
-    families = ["ddos", "dos", "bot", "brute_force", "infiltration", "injection"]
+    families = attack_classes()
     for family in families:
         for poison in [0.30, 0.50]:
             for strategy in ["fedavg", "robust"]:
@@ -185,7 +195,7 @@ def build_experiments() -> List[Experiment]:
     # alpha=0.5 is the normal reference; these are the non-default alpha values.
     for alpha in [0.1, 0.3, 1.0]:
         alpha_tag = str(alpha).replace(".", "p")
-        data_dir = f"artifacts/data_sweeps/alpha_{alpha_tag}"
+        data_dir = str(DATASET_DIR / "data_sweeps" / f"alpha_{alpha_tag}")
         for strategy in ["fedavg", "robust"]:
             exps.append(Experiment(
                 group="09_non_iid",
@@ -197,7 +207,6 @@ def build_experiments() -> List[Experiment]:
                 extra=merged(**{"data-dir": data_dir}),
             ))
 
-    assert len(exps) == 80, f"Expected 80 experiments, built {len(exps)}"
     return exps
 
 

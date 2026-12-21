@@ -94,6 +94,7 @@ class HRABaseline(fl.server.strategy.Strategy):
                 final_weights = raw_weights / total
 
             flagged = int((phis == 0.0).sum())
+            self.last_flagged, self.last_weights = phis == 0.0, final_weights
             logging.info(f"[HRA] Round {server_round}: {flagged}/{len(ids)} fully penalised.")
 
             agg = [

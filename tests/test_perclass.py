@@ -56,4 +56,4 @@ def test_label_flippers_are_flagged(strategy_class, initial_params):
 
     assert [a.shape for a in parameters_to_ndarrays(aggregated)] == [a.shape for a in model]
     assert {"flagged", "min_trust", "max_trust"} <= set(metrics)
-    assert metrics["flagged_ids"] == "0,1,2"
+    assert np.where(strategy.last_flagged)[0].tolist() == [0, 1, 2]

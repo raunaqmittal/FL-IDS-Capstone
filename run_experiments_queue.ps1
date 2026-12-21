@@ -68,6 +68,7 @@ foreach ($experiment in $experiments) {
 
         python -u -m tests.test_50_client_simulation `
             --experiment-name $name `
+            --experiment-group "ps1_queue" `
             --strategy $strategy `
             --attack $attack `
             --poison-fraction $poisonFraction `
@@ -79,6 +80,7 @@ foreach ($experiment in $experiments) {
 
         python -u -m tests.test_50_client_simulation `
             --experiment-name $name `
+            --experiment-group "ps1_queue" `
             --strategy $strategy `
             --attack $attack `
             --poison-fraction $poisonFraction `

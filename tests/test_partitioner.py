@@ -21,8 +21,3 @@ def test_partition_save_and_load(tmp_path, monkeypatch):
     assert len(X_train) == len(y_train)
     assert len(X_val) == len(y_val)
     assert len(X_train) + len(X_val) == len(partitions[0][0])
-
-    train_loader, _ = dp.load_partition_dataloaders(0, batch_size=8)
-    xb, yb = next(iter(train_loader))
-    assert xb.shape == (8, 78)
-    assert yb.shape == (8,)

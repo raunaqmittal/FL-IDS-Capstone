@@ -2,13 +2,13 @@
 
 A final-year capstone and research project. 50 simulated IoT gateways train a small intrusion-detection model together with Federated Learning. Some gateways are malicious, and the server must limit the damage they do, using only the model weights it receives.
 
-> **Status (2026-12-21):** the code and both datasets are ready, and the data is leak-free. **No final results exist yet.** Everything measured before December 2026 used a dataset with duplicate rows shared between training and test data, and is kept only as a record in `artifacts/ids2018_old_results/`.
+> **Status (2026-12-21):** the code and both datasets are ready, and the data is leak-free. Centralized reference scores exist for both datasets; **no final federated results exist yet.** Everything measured before December 2026 used a dataset with duplicate rows shared between training and test data, and is kept only as a record in `artifacts/ids2018_old_results/`.
 
 ## How it works
 
 - **Clients:** 50 gateways, 20 sampled per round, 50 rounds. Each trains an MLP (256, 128, 64, LayerNorm) on its own traffic for 3 local epochs. Data is split non-IID with a Dirichlet distribution (alpha 0.5).
 - **Server:** receives weights only. It holds no data for scoring clients.
-- **Attackers:** 10% to 50% of clients. Attacks: label flip, sign flip, backdoor, LIE, Min-Max, Min-Sum, and trust-then-strike.
+- **Attackers:** 10% to 50% of clients. Attacks: label flip, sign flip, backdoor, LIE, Min-Max and Min-Sum. Attackers behave honestly for the first 10 rounds.
 - **Main metric:** macro F1, because the classes are imbalanced.
 
 ### The defence (AL-CMT), run every round on the server
@@ -19,9 +19,12 @@ A final-year capstone and research project. 50 simulated IoT gateways train a sm
 5. Turn reputations into weights (softmax), and cap any single client's weight (capped simplex).
 6. Average the full models with those weights.
 
-**MSFT** (strategy key `triage`) adds one step after step 3: clients with a low score get an extra penalty based on an SVD of their final-layer vectors.
+Every other defence of ours changes only step 2-3, the scoring:
+- **Per-class** (`perclass`): scores each class row of the final layer separately and judges a client by its worst row. `perclass_ae` does the same with an autoencoder in place of cosine similarity.
+- **MSFT** (`triage`): clients with a low score get an extra penalty based on an SVD of their final-layer vectors.
+- **Autoencoder** (`ae`) and **SSFG** (`ssfg`): an autoencoder, or an SVD filter, in place of plain cosine similarity.
 
-Details, known weaknesses and planned changes: [docs/approach_pipeline_analysis.md](docs/approach_pipeline_analysis.md).
+Which of these is the paper's main contribution is decided by the experiments. Details and known weaknesses: [docs/approach_pipeline_analysis.md](docs/approach_pipeline_analysis.md).
 
 ## Datasets
 
@@ -43,8 +46,10 @@ Choose a dataset with `data.dataset` in [src/configs/config.yaml](src/configs/co
 | `trimmed_mean`, `krum`, `geomed`, `layerwise_cosine_krum` | Classical robust baselines |
 | `hra` | Hybrid Reputation Aggregation, a recent competitor |
 | `robust` | AL-CMT (ours) |
+| `perclass`, `perclass_ae` | Ours: AL-CMT scored per class row, with cosine similarity or an autoencoder |
 | `triage` | MSFT (ours): AL-CMT plus the SVD penalty |
 | `ssfg` | Ours: AL-CMT with an SVD filter on all clients |
+| `ae` | Ours: AL-CMT with an autoencoder in place of cosine similarity |
 | `full_model_cosine`, `final_no_simplex` | Ablations of AL-CMT |
 
 ## Quick start (Windows)
@@ -64,25 +69,28 @@ python -m src.pipelines.data_pipeline
 # Build the second dataset (downloads from Kaggle automatically; a large download)
 $env:FL_DATASET = "ciciot2023"; python -m src.pipelines.data_pipeline; Remove-Item Env:FL_DATASET
 
-# Centralized baseline for the current dataset (a reference score, not used by FL)
-python -m src.pipelines.centralized_training_pipeline
+# Experiments, on both datasets. Finished runs are skipped, so a command can be repeated.
+python run_experiments.py --suite baseline                 # centralized reference score
+python run_experiments.py --suite clean                    # every strategy, no attackers
+python run_experiments.py --suite sanity                   # does each attack hurt plain averaging?
+python run_experiments.py --suite main --seeds 42 43 44    # baselines and our defences, all attacks, 10/30/50% attackers
+python run_experiments.py --suite ablation --seeds 42 43 44
 
-# One federated experiment
-python -c "from src.pipelines.training_pipeline import run_experiment; run_experiment(results_suffix='_my_run', strategy_name='robust')"
-
-# A suite of experiments: clean, label_flip, backdoor, min_max, lie, mimicry, ablation, all
-python run_all_experiments.py --exp clean
+# Summary table (accuracy, precision, recall, F1, detection rates) and plots for the current dataset
+python -m src.pipelines.evaluation_pipeline
 ```
 
-Results are written to `artifacts/<dataset>/results/`. Result CSVs are appended to, so use a new `results_suffix` for each run.
+Results are written to `artifacts/<dataset>/results/`: per-round scores, a per-class metrics table, reputation scores and, for our defences and HRA, which clients were flagged.
 
 ## Project layout
 
 ```
 src/configs/        config.yaml, dataset selection, paths
 src/components/     data, model, client (training + attacks), server (strategies), evaluation
-src/pipelines/      data, centralized baseline, federated training
-tests/              115 tests
+src/pipelines/      data, centralized baseline, federated training, evaluation (summary table and plots)
+run_experiments.py  the experiment runner
+notebooks/          dataset overview, client split, results
+tests/              140 tests
 docs/               living docs at the top, research/ and archive/ below
 artifacts/          raw downloads, one folder per dataset, old results
 ```
