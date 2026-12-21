@@ -117,14 +117,14 @@ Client config keys: `device`, `local_epochs`, `lr`, `weight_decay`, `num_classes
 | `evaluation_pipeline.py` | `summarise()` reads every finished run of the current dataset and writes `summary.csv`: per strategy and setting, the mean over seeds of macro F1 (last 5 rounds), accuracy, macro precision and recall, weighted F1, false-positive rate, recall of the attacked class, backdoor success rate, the share of attackers and of honest clients flagged, and the mean aggregation time per round. `plot_f1_curves()` writes one macro-F1-per-round plot per setting |
 
 ## 9. Running experiments
-- `run_experiments.py --suite <suite>`: the experiment runner. Suites: `baseline` (centralized), `clean` (all 15 strategies, no attackers), `sanity` (`fedavg_uniform`, each attack at 30%), `main` (6 baselines + `robust`, `perclass`, `perclass_ae`; each attack; 10/30/50%), `ablation` (the other defences at 30%), `sensitivity` (`fedavg_uniform`, `robust`, `perclass` at 30% attackers, one setting changed at a time: Dirichlet alpha 0.1 / 0.3 / 1.0, EMA momentum, temperature, MAD threshold, label-flip rate, which class is relabelled, sign-flip scale, BatchNorm and gradient clipping; choose with `--studies`). Options `--datasets`, `--seeds`, `--attacks`, `--ratios`, `--studies`. Each run is its own process; finished runs are skipped. Files are named `<kind>_<strategy>_<attack>_<NN>pct_s<seed>.csv`.
+- `run_experiments.py --suite <suite>`: the experiment runner. Suites: `baseline` (centralized), `clean` (all 15 strategies, no attackers), `sanity` (`fedavg_uniform`, each attack at 30%), `main` (6 baselines + `robust`, `perclass`, `perclass_ae`; each attack; 10/30/50%), `ablation` (the other defences at 30%), `sensitivity` (`fedavg_uniform`, `robust`, `perclass` at 30% attackers, one setting changed at a time: Dirichlet alpha 0.1 / 0.3 / 1.0, EMA momentum, temperature, MAD threshold, label-flip rate, which class is relabelled, sign-flip scale, BatchNorm and gradient clipping; choose with `--studies`). Options `--datasets`, `--seeds`, `--attacks`, `--ratios`, `--studies`, `--workers` (experiments run at the same time). Each run is its own process; finished runs are skipped. Files are named `<kind>_<strategy>_<attack>_<NN>pct_s<seed>.csv`.
 - `tests/test_50_client_simulation.py`: a command-line runner using Flower's Ray simulation, for `fedavg` and `robust` only. Writes a folder per run with `rounds.csv`, class and family metrics, confusion matrices, `summary.json`. Needs Ray, which is not installed: on the new datasets it has only been checked up to the point where Ray starts.
 - `run_refined_queue.py`, `run_gpu_queue.ps1`: a campaign for the Ray runner. Its label-flip targets are the current dataset's classes, and it writes to `artifacts/<dataset>/results/<date>/`.
 
 The two runners start, attack and score differently, so their numbers cannot be compared.
 
 ## 10. Tests
-`python -m pytest` runs 149 tests on synthetic data. `tests/conftest.py` holds shared fixtures and excludes the Ray runner. Only `test_labels.py` reads a real shard, read-only.
+`python -m pytest` runs 150 tests on synthetic data. `tests/conftest.py` holds shared fixtures and excludes the Ray runner. Only `test_labels.py` reads a real shard, read-only.
 
 ## 11. History
 - April to July 2026: built on CIC-IDS2017, then CSE-CIC-IDS2018.

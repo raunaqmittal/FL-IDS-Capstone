@@ -70,6 +70,7 @@ python -m src.pipelines.data_pipeline
 $env:FL_DATASET = "ciciot2023"; python -m src.pipelines.data_pipeline; Remove-Item Env:FL_DATASET
 
 # Experiments, on both datasets. Finished runs are skipped, so a command can be repeated.
+# Add --workers 3 to run three experiments at the same time (same results, less waiting).
 python run_experiments.py --suite baseline                 # centralized reference score
 python run_experiments.py --suite clean                    # every strategy, no attackers
 python run_experiments.py --suite sanity                   # does each attack hurt plain averaging?
@@ -91,7 +92,7 @@ src/components/     data, model, client (training + attacks), server (strategies
 src/pipelines/      data, centralized baseline, federated training, evaluation (summary table and plots)
 run_experiments.py  the experiment runner
 notebooks/          dataset overview, client split, results
-tests/              149 tests
+tests/              150 tests
 docs/               living docs at the top, research/ and archive/ below
 artifacts/          raw downloads, one folder per dataset, old results
 ```

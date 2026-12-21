@@ -11,6 +11,7 @@ so the same command can be repeated after an interruption.
     python run_experiments.py --suite sensitivity --studies alpha defence
 
 Options: --datasets nf_ton_iot_v2 ciciot2023   --attacks lie min_max   --ratios 0.3   --seeds 42 43
+         --workers 3     run three experiments at the same time (same results, less waiting)
 
 Output files in artifacts/<dataset>/results/ are named
     <kind>_<strategy>_<attack>_<NN>pct_s<seed>.csv     (or ..._clean_s<seed>.csv)
@@ -20,6 +21,7 @@ Sensitivity runs add a tag for the setting they change, e.g. ..._30pct_alpha0p1_
 import argparse
 import ctypes
 import json
+from concurrent.futures import ThreadPoolExecutor
 import os
 import subprocess
 import sys
@@ -139,6 +141,16 @@ def run(dataset: str, name: str, done_file: Path, code: str, partial_files=()) -
         print(result.stderr[-1500:], flush=True)
 
 
+def run_all(tasks: list, workers: int = 1) -> None:
+    """
+    Run every task (the arguments of run()). With workers > 1 that many experiments run
+    at the same time. Each one is still its own process with its own files, so the
+    results are the same as running them one by one.
+    """
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(lambda task: run(*task), tasks))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="FL-IDS experiment runner")
     parser.add_argument("--suite", required=True, choices=["baseline", "sanity", "sensitivity"] + list(SUITES))
@@ -147,16 +159,18 @@ if __name__ == "__main__":
     parser.add_argument("--seeds", nargs="+", type=int, default=[42])
     parser.add_argument("--attacks", nargs="+", choices=ATTACKS, help="only these attacks")
     parser.add_argument("--ratios", nargs="+", type=float, help="only these attacker shares, e.g. 0.3")
+    parser.add_argument("--workers", type=int, default=1, help="how many experiments to run at the same time")
     args = parser.parse_args()
 
     # Keep Windows awake while this script runs. No system setting is changed.
     if os.name == "nt":
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
 
+    tasks = []
     for dataset in args.datasets:
         results = ROOT / "artifacts" / dataset / "results"
         if args.suite == "baseline":
-            run(dataset, "centralized baseline", results / "baseline_metrics.csv", BASELINE_CODE)
+            tasks.append((dataset, "centralized baseline", results / "baseline_metrics.csv", BASELINE_CODE))
             continue
 
         classes = json.loads((ROOT / "artifacts" / dataset / "preprocessed" / "meta.json").read_text())["classes"]
@@ -178,8 +192,10 @@ if __name__ == "__main__":
                 folder = sweeps / ("alpha_" + str(j["alpha"]).replace(".", "p"))
                 j["overrides"] = {"data": {"partition_dir": str(folder)}}
             kinds = ["round_results", "trust_scores", "client_detection"]
-            run(
+            tasks.append((
                 dataset, j["suffix"].lstrip("_"), results / f"metrics{j['suffix']}.csv", RUN_CODE.format(**j),
-                partial_files=[results / f"{kind}{j['suffix']}.csv" for kind in kinds],
-            )
+                [results / f"{kind}{j['suffix']}.csv" for kind in kinds],
+            ))
+
+    run_all(tasks, args.workers)
     print("QUEUE FINISHED", flush=True)

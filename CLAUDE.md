@@ -50,7 +50,7 @@ All eight of our defences subclass `TrustAggregator` in `aggregator.py`, which r
 4. **Honest results:** every number in a doc or reply must come from a result file you opened; name the file. Call something "better" only when a run shows it, and mention missing seeds or short runs.
 5. **Comparable results:** compare runs only when dataset, starting weights, attack start round, evaluation data and round count all match.
 6. **Protect data:** before running a script or test, check what it writes. Get the user's approval before deleting or overwriting anything in `artifacts/`.
-7. **Long runs:** a 50-round experiment is estimated at 5 to 6 minutes on GPU (not yet timed), a full suite takes hours. Ask before starting one; use 2 rounds for a smoke test.
+7. **Long runs:** a 50-round experiment is estimated at 5 to 6 minutes on GPU (not yet timed), a full suite takes hours. `--workers` shortens a queue: in a trial of six 6-round runs on `nf_ton_iot_v2`, 3 workers were 2.5 times faster and 6 workers 3.1 times faster than one by one, with identical results. Ask before starting one; use 2 rounds for a smoke test.
 8. **Docs:** update a doc only when your change makes it wrong or the user asks.
 9. **Reports:** short and plain. Say what changed, how it was checked, and what is still unverified.
 
@@ -152,7 +152,7 @@ Remove an entry once it is fixed.
 11. **Local clutter, git-ignored:** a 2.5 GB torch installer in the repo root (kept on purpose, it may be needed for a reinstall) and a `venv` that still points at the old folder `Videos\FL IDS` (it works only when commands are run from the repo root).
 
 ## Tests
-`python -m pytest` is safe and green (149 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
+`python -m pytest` is safe and green (150 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
 
 Every run of any `src` code creates a log file in `src/logs/`; delete the ones you create.
 
@@ -164,7 +164,7 @@ venv\Scripts\activate
 python -m pytest -q
 
 # Experiments on both datasets (long). Finished runs are skipped. Suites: baseline, clean, sanity, main, ablation, sensitivity
-python run_experiments.py --suite sanity
+python run_experiments.py --suite sanity --workers 3      # --workers N runs N experiments at once; results are identical
 python run_experiments.py --suite main --seeds 42 43 44 --attacks label_flip lie
 python run_experiments.py --suite sensitivity --studies alpha defence     # studies: alpha, defence, flip_rate, flip_class, sign_scale, training
 # Summary table (accuracy, precision, recall, F1, detection rates) and plots for the current dataset

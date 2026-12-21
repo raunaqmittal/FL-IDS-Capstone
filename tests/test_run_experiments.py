@@ -68,3 +68,12 @@ def test_training_study_tries_batchnorm_and_gradient_clipping():
     jobs = _sensitivity("training")
     assert {"normalization": "batchnorm"} in [j["overrides"].get("model") for j in jobs]
     assert {"gradient_clip_norm": 1.0} in [j["overrides"].get("federated") for j in jobs]
+
+
+def test_run_all_runs_every_task_whatever_the_number_of_workers(monkeypatch):
+    for workers in (1, 3):
+        seen = []
+        monkeypatch.setattr(rx, "run", lambda *task: seen.append(task))
+        tasks = [("nf_ton_iot_v2", f"job{i}", None, "code") for i in range(7)]
+        rx.run_all(tasks, workers)
+        assert sorted(seen) == sorted(tasks)
