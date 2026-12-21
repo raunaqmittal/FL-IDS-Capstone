@@ -6,15 +6,16 @@ import torch.nn as nn
 from torch.optim import Adam
 from torch.optim.lr_scheduler import ReduceLROnPlateau
 from sklearn.utils.class_weight import compute_class_weight
-from sklearn.metrics import f1_score, classification_report
+from sklearn.metrics import f1_score
 
 from src.logging.logger import logging
 from src.exception.exception import FLIDSException
 from src.configs.config import CONFIG
-from src.configs.paths import PREPROCESSED_DIR, MODELS_DIR, DATA_DIR, ensure_dirs
+from src.configs.paths import PREPROCESSED_DIR, MODELS_DIR, DATA_DIR, RESULTS_DIR, ensure_dirs
 from src.components.model.model import MLPClassifier
 from src.components.data.torch_dataset import make_dataloader
 from src.components.data.data_partitioner import load_partition
+from src.components.evaluation.evaluator import save_metrics_table
 
 
 # ─── Loss Function ────────────────────────────────────────────────────────────
@@ -172,8 +173,14 @@ def run_centralized_training():
         print(f"[Saved]   {save_path}")
         print("="*60)
         logging.info(f"Training complete. Best Val Macro F1: {best_macro_f1:.4f} | Test Macro F1: {test_f1:.4f}")
-        print("\n--- Test Classification Report ---")
-        print(classification_report(targets, preds, zero_division=0))
+        # Per-class precision / recall / F1 table, printed and saved for the report.
+        with open(PREPROCESSED_DIR / "label_encoder.pkl", "rb") as f:
+            class_names = [str(c) for c in pickle.load(f).classes_]
+        metrics_path = RESULTS_DIR / "baseline_metrics.csv"
+        table = save_metrics_table(targets, preds, class_names, metrics_path)
+        print("\n--- Test metrics (best checkpoint) ---")
+        print(table.round(4).to_string())
+        print(f"[Saved]   {metrics_path}")
 
     except Exception as e:
         raise FLIDSException(e, sys)

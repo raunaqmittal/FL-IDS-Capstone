@@ -38,3 +38,21 @@ def test_csv_loggers_write_header_and_rows(tmp_path, monkeypatch):
 
     evaluator.log_trust_scores(1, {"0": 0.5, "1": 0.3, "2": -0.8}, filename="trust.csv")
     assert len((tmp_path / "trust.csv").read_text().strip().split("\n")) == 4
+
+
+def test_metrics_table_has_per_class_rows_and_overall_rows(tmp_path):
+    import pandas as pd
+
+    y_true = np.array([0, 0, 0, 0, 1, 1])
+    y_pred = np.array([0, 0, 0, 1, 1, 1])     # class 0: 3 of 4 found; class 1: both found, 1 false alarm
+    path = tmp_path / "metrics.csv"
+
+    evaluator.save_metrics_table(y_true, y_pred, ["Benign", "ddos"], path)
+
+    t = pd.read_csv(path, index_col=0)
+    assert list(t.index) == ["Benign", "ddos", "accuracy", "macro avg", "weighted avg"]
+    assert t.loc["Benign", ["precision", "recall", "support"]].tolist() == [1.0, 0.75, 4]
+    assert t.loc["ddos", "recall"] == 1.0
+    assert round(t.loc["ddos", "precision"], 4) == 0.6667
+    assert round(t.loc["accuracy", "f1-score"], 4) == 0.8333
+    assert round(t.loc["macro avg", "recall"], 4) == 0.875

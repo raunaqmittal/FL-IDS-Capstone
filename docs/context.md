@@ -62,7 +62,7 @@ Each writer produces one file, `artifacts/raw/<dataset>_raw.parquet`, with featu
 |---|---|---|---|
 | Raw rows | 16,940,496 | 46,686,579 | 461,043 |
 | Unique rows | 1,034,305 | 28,098,546 | not logged |
-| Train / val / test | 657,881 / 91,253 / 182,275 | 866,524 / 123,714 / 247,420 | 130,448 / 18,204 / 36,380 |
+| Train / val / test | 657,881 / 91,237 / 182,228 | 866,524 / 123,712 / 247,410 | 130,448 / 18,204 / 36,380 |
 | Features / classes | 34 / 10 | 37 / 8 | 91 / 10 |
 | Smallest training class | backdoor, 82 rows | BruteForce, 9,144 rows | ransomware, 143 rows |
 
@@ -126,7 +126,7 @@ Client config keys: `device`, `local_epochs`, `lr`, `weight_decay`, `num_classes
 The two runners start, attack and score differently, so their numbers cannot be compared.
 
 ## 10. Tests
-`python -m pytest` runs 114 tests on synthetic data. `tests/conftest.py` holds shared fixtures and excludes the Ray runner. Only `test_labels.py` reads a real shard, read-only.
+`python -m pytest` runs 115 tests on synthetic data. `tests/conftest.py` holds shared fixtures and excludes the Ray runner. Only `test_labels.py` reads a real shard, read-only.
 
 ## 11. History
 - April to July 2026: built on CIC-IDS2017, then CSE-CIC-IDS2018.

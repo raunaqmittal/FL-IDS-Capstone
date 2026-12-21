@@ -1,7 +1,8 @@
 import csv
 import os
 import numpy as np
-from sklearn.metrics import f1_score, confusion_matrix, accuracy_score
+import pandas as pd
+from sklearn.metrics import f1_score, confusion_matrix, accuracy_score, classification_report
 
 from src.logging.logger import logging
 from src.configs.paths import RESULTS_DIR
@@ -32,6 +33,26 @@ def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
         "per_class_f1": per_class_f1,
         "confusion_matrix": cm,
     }
+
+
+def save_metrics_table(y_true, y_pred, class_names: list, path) -> pd.DataFrame:
+    """
+    Save precision, recall, F1 and row count for every class, plus overall accuracy and
+    macro / weighted averages, as a CSV table. "macro avg" recall is the balanced accuracy.
+    """
+    report = classification_report(
+        y_true, y_pred,
+        labels=list(range(len(class_names))),
+        target_names=class_names,
+        output_dict=True,
+        zero_division=0,
+    )
+    accuracy = report.pop("accuracy")
+    table = pd.DataFrame(report).T
+    table.loc["accuracy"] = [None, None, accuracy, len(y_true)]
+    table = table.loc[class_names + ["accuracy", "macro avg", "weighted avg"]]
+    table.to_csv(path)
+    return table
 
 
 def compute_asr(model, trigger_loader, benign_class_idx: int = 0) -> float:

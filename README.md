@@ -27,8 +27,8 @@ Details, known weaknesses and planned changes: [docs/approach_pipeline_analysis.
 
 | Name | Role | Train / val / test rows | Features | Classes |
 |---|---|---|---|---|
-| `nf_ton_iot_v2` | Main | 657,881 / 91,253 / 182,275 | 34 | 10 |
-| `ciciot2023` | Second: traffic from real IoT devices | 866,524 / 123,714 / 247,420 | 37 | 8 attack families |
+| `nf_ton_iot_v2` | Main | 657,881 / 91,237 / 182,228 | 34 | 10 |
+| `ciciot2023` | Second: traffic from real IoT devices | 866,524 / 123,712 / 247,410 | 37 | 8 attack families |
 | `ton_iot` | Small fallback version | 130,448 / 18,204 / 36,380 | 91 | 10 |
 
 The data pipeline removes duplicate rows, splits 70/10/20, and only then fits the scaler and feature filters, on training rows only. No row appears in two splits.
@@ -83,7 +83,7 @@ Results are written to `artifacts/<dataset>/results/`. Result CSVs are appended 
 src/configs/        config.yaml, dataset selection, paths
 src/components/     data, model, client (training + attacks), server (strategies), evaluation
 src/pipelines/      data, centralized baseline, federated training
-tests/              114 tests
+tests/              115 tests
 docs/               living docs at the top, research/ and archive/ below
 artifacts/          raw downloads, one folder per dataset, old results
 ```

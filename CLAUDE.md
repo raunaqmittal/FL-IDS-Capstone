@@ -10,8 +10,8 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 
   | Name | Role | Train / val / test rows | Features | Classes |
   |---|---|---|---|---|
-  | `nf_ton_iot_v2` | Main (default) | 657,881 / 91,253 / 182,275 | 34 | 10 |
-  | `ciciot2023` | Second: real IoT devices | 866,524 / 123,714 / 247,420 | 37 | 8 families |
+  | `nf_ton_iot_v2` | Main (default) | 657,881 / 91,237 / 182,228 | 34 | 10 |
+  | `ciciot2023` | Second: real IoT devices | 866,524 / 123,712 / 247,410 | 37 | 8 families |
   | `ton_iot` | Small Zeek version, fallback only | 130,448 / 18,204 / 36,380 | 91 | 10 |
 
 - Raw data: `ciciot2023` and `ton_iot` download from Kaggle automatically; `nf_ton_iot_v2` is downloaded by hand from the University of Queensland into `artifacts/raw/TON IoT/data/` (link in `data_loader.py`).
@@ -142,7 +142,7 @@ Remove an entry once it is fixed.
 8. **`scripts/reset_artifacts.py`, the four `run_*_queue.ps1`, the three paper scripts and the notebooks use old paths or arguments.**
 
 ## Tests
-`python -m pytest` is safe and green (114 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
+`python -m pytest` is safe and green (115 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
 
 Every run of any `src` code creates a log file in `src/logs/`; delete the ones you create.
 
