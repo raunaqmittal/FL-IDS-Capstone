@@ -4,7 +4,8 @@ from src.pipelines import evaluation_pipeline as ep
 
 
 def _write_run(folder, name, f1, flagged_attackers):
-    rounds = pd.DataFrame({"round": range(1, 21), "accuracy": 0.9, "macro_f1": f1, "weighted_f1": 0.9, "fpr": 0.01, "asr": ""})
+    rounds = pd.DataFrame({"round": range(1, 21), "accuracy": 0.9, "macro_f1": f1, "weighted_f1": 0.9, "fpr": 0.01,
+                           "attacked_class_recall": f1 / 2, "aggregation_seconds": 0.02, "asr": ""})
     rounds.to_csv(folder / f"round_results_{name}.csv", index=False)
     # Round 12: clients 0-3 are malicious, `flagged_attackers` of them are flagged; honest client 4 is flagged too.
     rows = [(12, c, int(c < 4), int(c < flagged_attackers or c == 4), 0.1) for c in range(10)]
@@ -31,6 +32,8 @@ def test_summary_averages_seeds_and_reports_detection(tmp_path, monkeypatch):
     assert round(row["macro_f1"], 4) == 0.55
     assert (row["precision"], row["recall"]) == (0.7, 0.6)     # macro averages of the final model
     assert row["weighted_f1"] == 0.9
+    assert round(row["attacked_class_recall"], 4) == 0.275     # mean of 0.25 and 0.30
+    assert round(row["aggregation_seconds"], 4) == 0.02
     assert round(row["attackers_flagged"], 4) == 0.75        # (2 + 4) of 8 attackers
     assert round(row["honest_flagged"], 4) == round(1 / 6, 4)
     assert table.loc[("perclass_ae", "clean"), "seeds"] == 1

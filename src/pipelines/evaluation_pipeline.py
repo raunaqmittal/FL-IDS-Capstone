@@ -50,11 +50,17 @@ def summarise() -> pd.DataFrame:
     rows = []
     for run in load_runs():
         last = run["rounds"].tail(LAST_ROUNDS)
+
+        def mean(frame, column):        # empty cells and missing columns count as "not measured"
+            return pd.to_numeric(frame[column], errors="coerce").mean() if column in frame else None
+
         row = {
             "strategy": run["strategy"], "setting": run["setting"],
             "macro_f1": last["macro_f1"].mean(), "weighted_f1": last["weighted_f1"].mean(),
             "accuracy": last["accuracy"].mean(),
-            "fpr": last["fpr"].mean(), "asr": pd.to_numeric(last["asr"], errors="coerce").mean(),
+            "fpr": last["fpr"].mean(), "asr": mean(last, "asr"),
+            "attacked_class_recall": mean(last, "attacked_class_recall"),
+            "aggregation_seconds": mean(run["rounds"], "aggregation_seconds"),      # over all rounds
             "precision": None, "recall": None,
             "attackers": 0, "attackers_caught": 0, "honest": 0, "honest_caught": 0,
         }
@@ -69,13 +75,16 @@ def summarise() -> pd.DataFrame:
         rows.append(row)
 
     columns = ["strategy", "setting", "seeds", "macro_f1", "macro_f1_std", "accuracy", "precision", "recall",
-               "weighted_f1", "fpr", "asr", "attackers_flagged", "honest_flagged"]
+               "weighted_f1", "fpr", "attacked_class_recall", "asr", "attackers_flagged", "honest_flagged",
+               "aggregation_seconds"]
     if not rows:
         return pd.DataFrame(columns=columns)
 
-    frame = pd.DataFrame(rows).astype({"precision": float, "recall": float})
+    measured = ["macro_f1", "accuracy", "precision", "recall", "weighted_f1", "fpr", "attacked_class_recall", "asr",
+                "aggregation_seconds"]
+    frame = pd.DataFrame(rows).astype({name: float for name in measured})
     groups = frame.groupby(["strategy", "setting"])
-    table = groups[["macro_f1", "accuracy", "precision", "recall", "weighted_f1", "fpr", "asr"]].mean()
+    table = groups[measured].mean()
     table["macro_f1_std"] = groups["macro_f1"].std()
     table["seeds"] = groups.size()
     counts = groups[["attackers", "attackers_caught", "honest", "honest_caught"]].sum()

@@ -6,7 +6,7 @@ from sklearn.metrics import f1_score, confusion_matrix, accuracy_score, classifi
 from src.configs.paths import RESULTS_DIR
 
 
-def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
+def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray, attacked_class: int = None) -> dict:
     acc = accuracy_score(y_true, y_pred)
     macro_f1 = f1_score(y_true, y_pred, average="macro", zero_division=0)
     weighted_f1 = f1_score(y_true, y_pred, average="weighted", zero_division=0)
@@ -23,7 +23,7 @@ def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
         fprs.append(fpr_c)
     macro_fpr = float(np.mean(fprs))
 
-    return {
+    metrics = {
         "accuracy": float(acc),
         "macro_f1": float(macro_f1),
         "weighted_f1": float(weighted_f1),
@@ -31,6 +31,12 @@ def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
         "per_class_f1": per_class_f1,
         "confusion_matrix": cm,
     }
+    if attacked_class is not None:
+        # Share of the attacked class's rows that are still recognised. A label flip can
+        # collapse this while macro F1 barely moves.
+        rows = y_true == attacked_class
+        metrics["attacked_class_recall"] = float((y_pred[rows] == attacked_class).mean()) if rows.any() else 0.0
+    return metrics
 
 
 def save_metrics_table(y_true, y_pred, class_names: list, path) -> pd.DataFrame:
@@ -91,13 +97,16 @@ def log_round_results(server_round: int, metrics: dict, filename: str = "round_r
     with open(path, "a", newline="") as f:
         writer = csv.writer(f)
         if not file_exists:
-            writer.writerow(["round", "accuracy", "macro_f1", "weighted_f1", "fpr", "asr"])
+            writer.writerow(["round", "accuracy", "macro_f1", "weighted_f1", "fpr",
+                             "attacked_class_recall", "aggregation_seconds", "asr"])
         writer.writerow([
             server_round,
             round(metrics.get("accuracy", 0), 6),
             round(metrics.get("macro_f1", 0), 6),
             round(metrics.get("weighted_f1", 0), 6),
             round(metrics.get("fpr", 0), 6),
+            round(metrics["attacked_class_recall"], 6) if "attacked_class_recall" in metrics else "",
+            round(metrics["aggregation_seconds"], 6) if "aggregation_seconds" in metrics else "",
             round(metrics["asr"], 6) if "asr" in metrics else "",   # backdoor runs only
         ])
 

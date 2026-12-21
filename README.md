@@ -91,7 +91,7 @@ src/components/     data, model, client (training + attacks), server (strategies
 src/pipelines/      data, centralized baseline, federated training, evaluation (summary table and plots)
 run_experiments.py  the experiment runner
 notebooks/          dataset overview, client split, results
-tests/              148 tests
+tests/              149 tests
 docs/               living docs at the top, research/ and archive/ below
 artifacts/          raw downloads, one folder per dataset, old results
 ```

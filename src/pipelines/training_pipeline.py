@@ -2,6 +2,7 @@ import sys
 import math
 import pickle
 import random
+import time
 
 import numpy as np
 import torch
@@ -236,7 +237,9 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust", seed
                 flower_results.append((proxy, fit_res))
 
             # Aggregate
+            aggregation_start = time.perf_counter()
             aggregated, agg_metrics = strategy.aggregate_fit(server_round, flower_results, [])
+            aggregation_seconds = time.perf_counter() - aggregation_start      # the defence's cost per round
             if aggregated is not None:
                 global_params = parameters_to_ndarrays(aggregated)
                 logging.info(
@@ -263,6 +266,7 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust", seed
             if eval_result:
                 loss, eval_metrics = eval_result
                 predictions = eval_metrics["predictions"]
+                eval_metrics["aggregation_seconds"] = aggregation_seconds
                 logging.info(
                     f"[Pipeline] Round {server_round} eval — "
                     f"macro_f1={eval_metrics.get('macro_f1', 0):.4f}, "

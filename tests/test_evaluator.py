@@ -60,11 +60,18 @@ def test_metrics_table_has_per_class_rows_and_overall_rows(tmp_path):
 
 def test_round_results_include_backdoor_success_rate(tmp_path, monkeypatch):
     monkeypatch.setattr(evaluator, "RESULTS_DIR", tmp_path)
-    row = {"accuracy": 0.9, "macro_f1": 0.5, "weighted_f1": 0.9, "fpr": 0.01, "asr": 0.25}
+    row = {"accuracy": 0.9, "macro_f1": 0.5, "weighted_f1": 0.9, "fpr": 0.01, "asr": 0.25,
+           "attacked_class_recall": 0.4, "aggregation_seconds": 0.0123}
     evaluator.log_round_results(1, row, filename="rounds.csv")
     header, line = (tmp_path / "rounds.csv").read_text().strip().split("\n")
-    assert header.split(",")[-1] == "asr"
-    assert line.split(",")[-1] == "0.25"
+    assert header.split(",")[-3:] == ["attacked_class_recall", "aggregation_seconds", "asr"]
+    assert line.split(",")[-3:] == ["0.4", "0.0123", "0.25"]
+
+
+def test_recall_of_one_class_from_the_predictions():
+    y_true = np.array([0, 0, 1, 1, 1, 1])
+    y_pred = np.array([0, 0, 1, 0, 0, 0])      # 1 of the 4 rows of class 1 is found
+    assert evaluator.compute_metrics(y_true, y_pred, attacked_class=1)["attacked_class_recall"] == 0.25
 
 
 def test_client_detection_log_has_one_row_per_client(tmp_path, monkeypatch):

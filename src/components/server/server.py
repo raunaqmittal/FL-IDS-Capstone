@@ -70,7 +70,8 @@ def server_evaluate_fn(
             ).item()
         )
 
-        metrics = compute_metrics(y_test, preds)
+        # The attacked class is the label-flip source class of this dataset (from meta.json).
+        metrics = compute_metrics(y_test, preds, attacked_class=CONFIG["attack"]["source_class"])
 
         # Backdoor runs also report how often a triggered attack row is called benign.
         extra = {}
@@ -90,6 +91,7 @@ def server_evaluate_fn(
             "weighted_f1": metrics["weighted_f1"],
             "accuracy":    metrics["accuracy"],
             "fpr":         metrics["fpr"],
+            "attacked_class_recall": metrics["attacked_class_recall"],
             "round":       server_round,
             "predictions": preds,      # used for the per-class table after the last round
             **extra,
