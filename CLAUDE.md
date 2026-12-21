@@ -12,9 +12,8 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
   |---|---|---|---|---|
   | `nf_ton_iot_v2` | Main (default) | 657,881 / 91,237 / 182,228 | 34 | 10 |
   | `ciciot2023` | Second: real IoT devices | 866,524 / 123,712 / 247,410 | 37 | 8 families |
-  | `ton_iot` | Small Zeek version, fallback only | 130,448 / 18,204 / 36,380 | 91 | 10 |
 
-- Raw data: `ciciot2023` and `ton_iot` download from Kaggle automatically; `nf_ton_iot_v2` is downloaded by hand from the University of Queensland into `artifacts/raw/TON IoT/data/` (link in `data_loader.py`).
+- Raw data: `ciciot2023` downloads from Kaggle automatically; `nf_ton_iot_v2` is downloaded by hand from the University of Queensland into `artifacts/raw/TON IoT/data/` (link in `data_loader.py`).
 - Data is leak-free (`build_dataset()` in `data_pipeline.py`): duplicates removed, split 70/10/20, then median, feature filters and scaler fitted on training rows only, scaled values clipped to +-10. No row appears in two splits. Big classes are capped at 200,000 unique rows.
 - FL starts from seeded random weights. The centralized baseline is a reference only: selected on `val_set.npz`, tested once.
 - Main metric: **macro F1**, because classes are very imbalanced. Accuracy alone is misleading.
@@ -132,8 +131,8 @@ docs/
 ## Known issues (checked 2026-12-21)
 Remove an entry once it is fixed.
 
-1. **No trustworthy results yet.** Nothing has been run on the new datasets beyond short sanity runs. Everything in `artifacts/ids2018_old_results/` is from the old leaky IDS2018/IDS2017 setups.
-2. **No baseline for the two main datasets yet.** Run `centralized_training_pipeline` per dataset. The small `ton_iot` baseline reached only 0.53 test macro F1.
+1. **No attack results yet.** The new datasets have only clean, single-seed runs (`run_baselines.py`): centralized test macro F1 0.722 (`nf_ton_iot_v2`) and 0.686 (`ciciot2023`), from `baseline_metrics.csv`. Everything in `artifacts/ids2018_old_results/` is from the old leaky IDS2018/IDS2017 setups.
+2. **Clean FL is below the centralized baseline,** and on `nf_ton_iot_v2` our defences score about 0.02 macro F1 below `fedavg_uniform` with no attackers (`round_results_clean_*.csv`, one seed).
 3. **Rare classes in `nf_ton_iot_v2`:** backdoor has 82 training rows (2 clients) and ransomware 391 (14 clients). 94% of its raw rows were duplicates.
 4. **AL-CMT rarely detects label flipping** (about 2% flagged in the old runs). Likely cause: a flip changes only two rows of the final layer, and flattening the layer hides it. Planned fix: score each class row separately (LFighter).
 5. **MSFT stage 2 only looks at clients that already failed stage 1,** so it cannot catch label flippers. Planned to be replaced by per-class row scoring.

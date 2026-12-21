@@ -23,7 +23,7 @@ federated:
 
 # ─── Data Partitioning ───────────────────────────────────────────
 data:
-  dataset: "nf_ton_iot_v2"    # "nf_ton_iot_v2" (main), "ciciot2023" (second) or "ton_iot". FL_DATASET=<name> overrides it for one run.
+  dataset: "nf_ton_iot_v2"    # "nf_ton_iot_v2" (main) or "ciciot2023" (second). FL_DATASET=<name> overrides it for one run.
   partition_mode: "non_iid"   # "iid" or "non_iid"
   alpha_dirichlet: 0.5        # Dirichlet concentration (lower = more heterogeneous)
   val_split_ratio: 0.2        # Validation split per client (local 80/20)
@@ -36,9 +36,6 @@ datasets:
     benign_class: "Benign"
     flip_source_class: "ddos"
     max_rows_per_class: 200000   # after de-duplication; keeps the dataset a workable size
-  ton_iot:
-    benign_class: "normal"
-    flip_source_class: "ddos"
   ciciot2023:
     benign_class: "Benign"
     flip_source_class: "DDoS"

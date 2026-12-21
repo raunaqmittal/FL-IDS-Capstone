@@ -37,7 +37,6 @@ Each writer produces one file, `artifacts/raw/<dataset>_raw.parquet`, with featu
 |---|---|---|
 | `write_nf_ton_iot_v2` | CSV downloaded by hand into `artifacts/raw/TON IoT/data/` | IP addresses, ports, `DNS_QUERY_ID`, binary `Label` (`Attack` becomes the label) |
 | `write_ciciot2023` | Kaggle, 169 CSV files | nothing; 34 labels are mapped to 8 families by `ciciot2023_family()` |
-| `write_ton_iot` | Kaggle, one CSV | timestamps, IPs, ports, free-text columns, binary label |
 
 ### 3.2 Pipeline: `src/pipelines/data_pipeline.py`
 `build_dataset(get_col, columns, labels, seed, max_rows_per_class)` reads one column at a time, so large datasets fit in memory. Order:
@@ -58,13 +57,13 @@ Each writer produces one file, `artifacts/raw/<dataset>_raw.parquet`, with featu
 
 ### 3.4 Built datasets
 
-| | `nf_ton_iot_v2` | `ciciot2023` | `ton_iot` |
-|---|---|---|---|
-| Raw rows | 16,940,496 | 46,686,579 | 461,043 |
-| Unique rows | 1,034,305 | 28,098,546 | not logged |
-| Train / val / test | 657,881 / 91,237 / 182,228 | 866,524 / 123,712 / 247,410 | 130,448 / 18,204 / 36,380 |
-| Features / classes | 34 / 10 | 37 / 8 | 91 / 10 |
-| Smallest training class | backdoor, 82 rows | BruteForce, 9,144 rows | ransomware, 143 rows |
+| | `nf_ton_iot_v2` | `ciciot2023` |
+|---|---|---|
+| Raw rows | 16,940,496 | 46,686,579 |
+| Unique rows | 1,034,305 | 28,098,546 |
+| Train / val / test | 657,881 / 91,237 / 182,228 | 866,524 / 123,712 / 247,410 |
+| Features / classes | 34 / 10 | 37 / 8 |
+| Smallest training class | backdoor, 82 rows | BruteForce, 9,144 rows |
 
 ## 4. Model: `src/components/model/model.py`
 `MLPClassifier(input_dim, hidden_dims, num_classes, dropout_rate=0.2, normalization="layernorm")`. Each hidden layer is Linear, normalisation, LeakyReLU, Dropout. `"batchnorm"` is available as an option. `get_model_parameters` and `set_model_parameters` convert between the model and the list of NumPy arrays Flower uses.

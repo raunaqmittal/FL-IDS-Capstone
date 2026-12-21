@@ -29,7 +29,6 @@ Details, known weaknesses and planned changes: [docs/approach_pipeline_analysis.
 |---|---|---|---|---|
 | `nf_ton_iot_v2` | Main | 657,881 / 91,237 / 182,228 | 34 | 10 |
 | `ciciot2023` | Second: traffic from real IoT devices | 866,524 / 123,712 / 247,410 | 37 | 8 attack families |
-| `ton_iot` | Small fallback version | 130,448 / 18,204 / 36,380 | 91 | 10 |
 
 The data pipeline removes duplicate rows, splits 70/10/20, and only then fits the scaler and feature filters, on training rows only. No row appears in two splits.
 

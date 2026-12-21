@@ -1,4 +1,4 @@
-# data_loader.py — downloads a dataset from Kaggle and writes ONE raw parquet file:
+# data_loader.py — reads a downloaded dataset and writes ONE raw parquet file:
 # feature columns (numbers or short text) plus a text "Label" column.
 # Identifier columns (IPs, ports, timestamps, free text) are dropped here because
 # they let a model memorise the testbed instead of learning attack behaviour.
@@ -13,13 +13,6 @@ import pyarrow.parquet as pq
 from src.logging.logger import logging
 from src.exception.exception import FLIDSException
 from src.configs.paths import RAW_DIR
-
-TON_IOT_KAGGLE = "fadiabuzwayed/ton-iot-train-test-network"
-TON_IOT_DROP = [
-    "ts", "src_ip", "dst_ip", "src_port", "dst_port",                       # identifiers
-    "dns_query", "ssl_subject", "ssl_issuer", "http_uri", "http_user_agent",  # free text
-    "label",                                                                # binary copy of "type"
-]
 
 # NF-ToN-IoT-v2 is downloaded by hand from the University of Queensland:
 # https://rdm.uq.edu.au/files/a4ad7080-ef9c-11ed-a964-b70596e96ad5
@@ -38,18 +31,6 @@ def _download(kaggle_name: str) -> Path:
     path = Path(kagglehub.dataset_download(kaggle_name))
     logging.info(f"Dataset {kaggle_name} available at {path}")
     return path
-
-
-def write_ton_iot(raw_path: Path) -> None:
-    """TON_IoT network subset: 461,043 rows, 10 classes."""
-    try:
-        csv = next(_download(TON_IOT_KAGGLE).rglob("*.csv"))
-        df = pd.read_csv(csv, low_memory=False)
-        df = df.drop(columns=TON_IOT_DROP).rename(columns={"type": "Label"})
-        df.to_parquet(raw_path, index=False)
-        logging.info(f"TON_IoT raw parquet saved: {len(df):,} rows → {raw_path}")
-    except Exception as e:
-        raise FLIDSException(e, sys)
 
 
 def write_nf_ton_iot_v2(raw_path: Path, csv: Path = NF_TON_IOT_CSV) -> None:
@@ -106,4 +87,4 @@ def write_ciciot2023(raw_path: Path) -> None:
         raise FLIDSException(e, sys)
 
 
-WRITERS = {"nf_ton_iot_v2": write_nf_ton_iot_v2, "ton_iot": write_ton_iot, "ciciot2023": write_ciciot2023}
+WRITERS = {"nf_ton_iot_v2": write_nf_ton_iot_v2, "ciciot2023": write_ciciot2023}
