@@ -19,16 +19,8 @@ env/
 # ─── Environment Secrets ─────────────────────────────
 .env
 
-FL-IDS-Capstone-main-aarush/
-
-
 # ─── Artifacts (large files — track with Git LFS if needed) ──────
-artifacts/models/*.pth
-artifacts/data/*.npz
-artifacts/plots/*.png
 artifacts/raw/
-artifacts/preprocessed/
-artifacts/preprocessed/*.parquet
 
 # Per-dataset folders (artifacts/<dataset>/...): data, preprocessed files and models are rebuilt
 # by the pipelines, so only results and plots are kept in git.
@@ -39,12 +31,6 @@ artifacts/*/models/
 # ─── Run logs (a new file is written on every run) ───
 src/logs/
 notebooks/src/logs/
-
-# Keep directory structure
-!artifacts/models/.gitkeep
-!artifacts/results/.gitkeep
-!artifacts/plots/.gitkeep
-!artifacts/data/.gitkeep
 
 # ─── Raw CIC-IDS2017 Data (too large for git) ────────
 data/raw/

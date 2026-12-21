@@ -6,9 +6,17 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 - 50 simulated IoT gateways each train a small MLP on their own network traffic (non-IID, Dirichlet alpha 0.5). 20 are sampled per round.
 - Clients send only model weights. The server never sees raw data.
 - Some clients are poisoned (Byzantine). The server scores every update and down-weights suspicious ones.
-- Dataset: **CSE-CIC-IDS2018**, 40 features after preprocessing, 15 class labels (0 = Benign). It replaced CIC-IDS2017 on 2026-07-17.
-- Data was rebuilt leak-free on 2026-12-21: 16.2M raw rows, 13.4M after removing duplicates, split 70/10/20 into train (9.39M, in the client shards) / `val_set.npz` (1.32M) / `test_set.npz` (2.64M). No row appears in two splits. Scaler and feature filters are fitted on train only (`build_dataset()` in `data_pipeline.py`).
-- FL starts from seeded random weights. The centralized baseline is a reference only: it is selected on `val_set.npz` and tested once.
+- **Datasets** (chosen with `data.dataset` in `config.yaml`, or `FL_DATASET=<name>` for one run):
+
+  | Name | Role | Train / val / test rows | Features | Classes |
+  |---|---|---|---|---|
+  | `nf_ton_iot_v2` | Main (default) | 657,881 / 91,253 / 182,275 | 34 | 10 |
+  | `ciciot2023` | Second: real IoT devices | 866,524 / 123,714 / 247,420 | 37 | 8 families |
+  | `ton_iot` | Small Zeek version, fallback only | 130,448 / 18,204 / 36,380 | 91 | 10 |
+
+- Raw data: `ciciot2023` and `ton_iot` download from Kaggle automatically; `nf_ton_iot_v2` is downloaded by hand from the University of Queensland into `artifacts/raw/TON IoT/data/` (link in `data_loader.py`).
+- Data is leak-free (`build_dataset()` in `data_pipeline.py`): duplicates removed, split 70/10/20, then median, feature filters and scaler fitted on training rows only, scaled values clipped to +-10. No row appears in two splits. Big classes are capped at 200,000 unique rows.
+- FL starts from seeded random weights. The centralized baseline is a reference only: selected on `val_set.npz`, tested once.
 - Main metric: **macro F1**, because classes are very imbalanced. Accuracy alone is misleading.
 
 ### Research gaps and our answers
@@ -57,54 +65,53 @@ Variant B (`ae_scorer.py`, autoencoder scoring) exists but is not wired to any s
 ## File structure
 ```
 src/
-  configs/        config.yaml (all settings), config.py, paths.py
+  configs/        config.yaml (all settings), config.py (dataset choice + meta.json), paths.py
   components/
-    data/         load, preprocess, partition into client shards
-    model/        MLPClassifier [256, 128, 64], LayerNorm by default (BatchNorm optional) + weight get/set helpers
-    client/       client.py (training + attack wiring), attacker.py (attack maths)
+    data/         data_loader.py (one raw parquet per dataset), feature filters, partitioner
+    model/        MLPClassifier [256, 128, 64], LayerNorm by default (BatchNorm optional)
+    client/       client.py (training + single-client attacks), attacker.py (attack maths)
     server/       all aggregation strategies, server.py (initial weights, test-set evaluation)
     evaluation/   metrics and result CSV writers
   pipelines/      data, centralized_training, training (FL loop), attack, evaluation
 tests/            see "Tests"
-notebooks/        EDA, baseline and result plots (08 is the 2018 EDA)
-run_all_experiments.py   experiment suites for the training pipeline
-run_*_queue.ps1          older batches for the Ray runner
-scripts/reset_artifacts.py   DELETES shards, preprocessed files and models
+notebooks/        older EDA and result plots (IDS2017/2018 era)
+run_all_experiments.py     experiment suites for the training pipeline
+run_refined_queue.py, run_gpu_queue.ps1, prepare_non_iid_partitions.py   Aarush's Ray campaign
+prepare_paper_results.py, balanced_accuracy_table.py, newres.py           his plot/table scripts (old paths)
+run_*_queue.ps1            older batches; their arguments no longer match the Ray runner
+scripts/reset_artifacts.py   DELETES shards, preprocessed files and models (old flat layout)
 artifacts/
-  raw/            source parquet files; the 2018 one is needed to rebuild everything
-  preprocessed/   scaler, label encoder, feature list, val_set.npz, test_set.npz
-  data/           client_0000.npz ... client_0049.npz
-  models/  results/  plots/
-experiment_logs/  logs of short 5-round Ray runs
-app.py            comments only, does nothing
-FL-IDS-Capstone-main-aarush/   teammate's copy (git-ignored), see below
+  raw/                     raw downloads and one <dataset>_raw.parquet each (git-ignored)
+  <dataset>/data           client_0000.npz ... client_0049.npz
+  <dataset>/preprocessed   scaler, label encoder, feature list, meta.json, val_set.npz, test_set.npz
+  <dataset>/models, results, plots
+  ids2018_old_results/     old IDS2017/IDS2018 runs (Aarush's 80 runs, paper_analysis, early_runs): record only, never compare
 ```
+`meta.json` holds the dataset's feature count, class list and label-flip classes; `config.py` copies them into `CONFIG`, so the values in `config.yaml` are only placeholders.
 
 ## Two ways to run experiments
 | | Training pipeline | Ray simulation |
 |---|---|---|
 | Entry | `run_all_experiments.py`, `src/pipelines/training_pipeline.py` | `tests/test_50_client_simulation.py` (a CLI script, not a test) |
 | Strategies | All | `fedavg`, `robust` |
-| Starts from | `baseline_mlp.pth` | Random weights |
+| Starts from | Seeded random weights | Random weights |
 | Attack starts | Round 11 | Round 1 |
 | Malicious clients | Random, seeded | Lowest client IDs |
 | Scored on | Server test set | Clients' validation data |
 | Needs Ray | No | Yes (not installed in `venv`) |
+| Verified after the merge | Yes | No |
 
-## Teammate's folder (Aarush)
-`FL-IDS-Capstone-main-aarush/` is a copy of this repo from 2026-07-25 plus his changes. Treat it as read-only; copy from it into the main repo.
+## Aarush's work
+Merged through pull request #5 (2026-12-21). `client.py` is his version (multi-class label flip with `source_classes` and `label_flip_rate`, confusion-matrix `evaluate()`) plus our fixes. `aggregator.py` has his constructor overrides and `client_detection.csv` telemetry. His Ray runner is `tests/test_50_client_simulation.py`.
 
-- **Added:** a GPU Ray runner with many options, LayerNorm option, multi-class label flips, pooled confusion matrices, per-client detection logs, configurable partitioning, and paper table/plot scripts.
-- **Missing from his `client.py`:** the Min-Max, Min-Sum, LIE and trust-then-strike attacks. Merge that file by hand to keep ours.
-- **Results:** 80 runs in `artifacts/results/2026-09-02/`, FedAvg vs AL-CMT only. Each run has `summary.json`; tables are in `paper_analysis/tables/`.
-- `prepare_paper_results.py` deletes and rebuilds all of `paper_analysis/`.
+Not yet used by the main runner (`training_pipeline.py`): his evaluation, telemetry, run folders and seeds. Backdoor success rate (`compute_asr`) is still never called.
 
 ## Docs folder
 When a doc and the code disagree, trust the code and `config.yaml`.
 
 | File in `docs/` | Read it for | Status |
 |---|---|---|
-| `context.md` | Detailed module-by-module reference | Mostly current; its rounds/epochs/batch values are old |
+| `context.md` | Detailed module-by-module reference | Written for IDS2018 before the Dec 2026 changes: datasets, data pipeline, attacks and settings are out of date |
 | `approach_pipeline_analysis.md` | How each MSFT stage works, planned experiments | Current design; "expected results" are predictions |
 | `deep_paper_analysis.md` | Comparison with 10 related papers | Current; says norm clipping is missing, but it was added |
 | `deep_paper_analysis_1`, `paper_analysis_1`, `paper_analysis_2` | Earlier paper notes | Background |
@@ -113,22 +120,25 @@ When a doc and the code disagree, trust the code and `config.yaml`.
 | `experiment_results_analysis.md` | First attack results | **Old 2017 dataset** |
 | `baseline_model_analysis.md` | Centralized baseline | **Old 2017 dataset** (57 features, 27 classes) |
 | `final_experiment_plan.md` | June experiment plan | **Old 2017 dataset** |
-| `gemini researches/` | Long literature reviews | Background |
+| `Byzantine-Robust FL for IoT IDS (latest research).md` | Gemini report (Dec 2026): dataset choice, comparable papers, pipeline upgrades | Current, but several cited preprints are unverified ("RepGuard" could not be found) |
+| `gemini researches/` | Long literature reviews and the research prompt | Background |
 
 `README.md` is a good overview, but its "beats SOTA" claims and expected ranking are not backed by results.
 
 ## Known issues (checked 2026-12-21)
 Remove an entry once it is fixed.
 
-1. **Classes 9 (DoS-SlowHTTPTest) and 11 (FTP-BruteForce) are almost empty** (2 training rows each, 1 and 0 test rows). Their flows have identical features but different labels, so de-duplication removed them. Decide how to handle them before running experiments.
-2. **`baseline_mlp.pth` is stale:** trained on the old leaky data with 44 features and BatchNorm. Retrain with `centralized_training_pipeline` (long run) before quoting a baseline.
-3. **No trustworthy results yet.** Every CSV and model in `artifacts/` (and Aarush's 80 runs) predates the Dec 2026 fixes and the leak-free data, so none is comparable with new runs. `*_lie_30pct` files are effectively clean runs. MSFT has no full run.
-4. **AL-CMT rarely detects label flipping:** about 2% of malicious updates flagged at 30% attackers in Aarush's runs. The HOIC-to-Benign flip barely hurts FedAvg either.
-5. **`artifacts/results/*_ratio_*.csv` and `weighted_v2` use the old 2017 dataset.**
-6. **`evaluation_pipeline.py` looks for file names that current runs do not produce.**
+1. **No trustworthy results yet.** Nothing has been run on the new datasets beyond short sanity runs. Everything in `artifacts/ids2018_old_results/` is from the old leaky IDS2018/IDS2017 setups.
+2. **No baseline for the two main datasets yet.** Run `centralized_training_pipeline` per dataset. The small `ton_iot` baseline reached only 0.53 test macro F1.
+3. **Rare classes in `nf_ton_iot_v2`:** backdoor has 82 training rows (2 clients) and ransomware 391 (14 clients). 94% of its raw rows were duplicates.
+4. **AL-CMT rarely detects label flipping** (about 2% flagged in the old runs). Likely cause: a flip changes only two rows of the final layer, and flattening the layer hides it. Planned fix: score each class row separately (LFighter).
+5. **MSFT stage 2 only looks at clients that already failed stage 1,** so it cannot catch label flippers. Planned to be replaced by per-class row scoring.
+6. **Some features are nearly constant** after clipping (7 across the two main datasets); a log transform on byte/packet counters is untested.
+7. **`evaluation_pipeline.py` looks for file names that current runs do not produce.**
+8. **`scripts/reset_artifacts.py`, the four `run_*_queue.ps1`, the three paper scripts and the notebooks use old paths or arguments.**
 
 ## Tests
-`python -m pytest` is safe and green (97 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
+`python -m pytest` is safe and green (114 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
 
 Every run of any `src` code creates a log file in `src/logs/`; delete the ones you create.
 
@@ -143,8 +153,11 @@ python -m pytest -q
 python -c "from src.pipelines.training_pipeline import run_experiment; run_experiment(results_suffix='_my_run', strategy_name='triage')"
 python run_all_experiments.py --exp clean
 
-# Rebuild data (about 4 min, overwrites all shards and preprocessed files) and baseline (long, overwrites baseline_mlp.pth)
+# Rebuild the current dataset (1-2 min once its raw parquet exists; overwrites its shards and preprocessed files)
 python -m src.pipelines.data_pipeline
+# Baseline for the current dataset (overwrites artifacts/<dataset>/models/baseline_mlp.pth)
 python -m src.pipelines.centralized_training_pipeline
+# Same commands for the second dataset
+$env:FL_DATASET = "ciciot2023"; python -m src.pipelines.data_pipeline; Remove-Item Env:FL_DATASET
 ```
 Result CSVs are **appended to**, so use a new `results_suffix` for each run. `run_all_experiments.py` uses fixed names; move old CSVs away before repeating a suite.
