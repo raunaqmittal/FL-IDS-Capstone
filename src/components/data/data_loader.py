@@ -1,139 +1,109 @@
+# data_loader.py — downloads a dataset from Kaggle and writes ONE raw parquet file:
+# feature columns (numbers or short text) plus a text "Label" column.
+# Identifier columns (IPs, ports, timestamps, free text) are dropped here because
+# they let a model memorise the testbed instead of learning attack behaviour.
+
 import sys
 from pathlib import Path
 
 import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 from src.logging.logger import logging
 from src.exception.exception import FLIDSException
 from src.configs.paths import RAW_DIR
 
-# Kaggle dataset identifier for CSE-CIC-IDS2018
-_KAGGLE_DATASET = "solarmainframe/ids-intrusion-csv"
+TON_IOT_KAGGLE = "fadiabuzwayed/ton-iot-train-test-network"
+TON_IOT_DROP = [
+    "ts", "src_ip", "dst_ip", "src_port", "dst_port",                       # identifiers
+    "dns_query", "ssl_subject", "ssl_issuer", "http_uri", "http_user_agent",  # free text
+    "label",                                                                # binary copy of "type"
+]
+
+# NF-ToN-IoT-v2 is downloaded by hand from the University of Queensland:
+# https://rdm.uq.edu.au/files/a4ad7080-ef9c-11ed-a964-b70596e96ad5
+NF_TON_IOT_CSV = RAW_DIR / "TON IoT" / "data" / "NF-ToN-IoT-v2.csv"
+NF_TON_IOT_DROP = [
+    "IPV4_SRC_ADDR", "IPV4_DST_ADDR", "L4_SRC_PORT", "L4_DST_PORT",   # identifiers
+    "DNS_QUERY_ID",                                                   # random transaction number
+    "Label",                                                          # binary copy of "Attack"
+]
+
+CICIOT2023_KAGGLE = "madhavmalhotra/unb-cic-iot-dataset"
 
 
-def _find_csv_dir() -> Path:
-    """
-    Locate the directory containing IDS2018 CSV files.
+def _download(kaggle_name: str) -> Path:
+    import kagglehub
+    path = Path(kagglehub.dataset_download(kaggle_name))
+    logging.info(f"Dataset {kaggle_name} available at {path}")
+    return path
 
-    Search order:
-      1. artifacts/raw/ids2018/ — if CSVs already placed manually or cached here
-      2. kagglehub download cache — auto-downloaded on first call
-    """
-    local_dir = RAW_DIR / "ids2018"
-    if local_dir.exists() and any(local_dir.glob("*.csv")):
-        logging.info(f"Using locally cached IDS2018 CSVs from {local_dir}")
-        return local_dir
 
-    logging.info(
-        "IDS2018 CSVs not found locally — downloading via kagglehub "
-        f"(dataset: {_KAGGLE_DATASET}) …"
-    )
-    logging.info(
-        "NOTE: First download is ~1.6 GB. Subsequent runs use the kagglehub cache."
-    )
-
+def write_ton_iot(raw_path: Path) -> None:
+    """TON_IoT network subset: 461,043 rows, 10 classes."""
     try:
-        import kagglehub  # noqa: PLC0415
-
-        download_path = Path(kagglehub.dataset_download(_KAGGLE_DATASET))
-        logging.info(f"kagglehub download complete. Files at: {download_path}")
-        return download_path
-
-    except ImportError:
-        raise ImportError(
-            "kagglehub is not installed. Run:  pip install kagglehub\n"
-            "Or manually place the IDS2018 CSVs in artifacts/raw/ids2018/ "
-            "and re-run the pipeline."
-        )
+        csv = next(_download(TON_IOT_KAGGLE).rglob("*.csv"))
+        df = pd.read_csv(csv, low_memory=False)
+        df = df.drop(columns=TON_IOT_DROP).rename(columns={"type": "Label"})
+        df.to_parquet(raw_path, index=False)
+        logging.info(f"TON_IoT raw parquet saved: {len(df):,} rows → {raw_path}")
     except Exception as e:
         raise FLIDSException(e, sys)
 
 
-def load_cicids2018() -> pd.DataFrame:
-    """
-    Load CSE-CIC-IDS2018 by concatenating all day-based CSV files.
-
-    On the first call, automatically downloads the dataset from Kaggle via
-    kagglehub (~1.6 GB). Subsequent calls reuse the kagglehub cache —
-    no repeated downloads.
-
-    If you prefer to manage files manually, place the CSV files in:
-        artifacts/raw/ids2018/
-    and the auto-download is skipped entirely.
-
-    IDS2018 CSV column names have leading/trailing whitespace — stripped automatically.
-    The 'Label' column is present in all files and matches the preprocessor convention.
-
-    Returns:
-        pd.DataFrame: Concatenated dataset (~16 M rows, ~80 columns).
-    """
+def write_nf_ton_iot_v2(raw_path: Path, csv: Path = NF_TON_IOT_CSV) -> None:
+    """NF-ToN-IoT-v2: about 16.9M NetFlow records, 10 classes. Written in chunks to save memory."""
     try:
-        csv_dir = _find_csv_dir()
-        csv_files = sorted(csv_dir.glob("*.csv"))
-
-        if not csv_files:
-            raise FileNotFoundError(
-                f"No CSV files found in {csv_dir} after download attempt.\n"
-                f"Manually place IDS2018 CSVs in artifacts/raw/ids2018/ and retry."
-            )
-
-        logging.info(
-            f"Loading {len(csv_files)} CSV file(s) from {csv_dir} …"
-        )
-
-        dfs = []
-        for csv_path in csv_files:
-            logging.info(f"  Reading {csv_path.name} …")
-            df = pd.read_csv(
-                csv_path,
-                low_memory=False,
-                # IDS2018 has literal "Infinity"/"-Infinity" strings in numeric cols
-                # — treat them as NaN so they survive StandardScaler imputation.
-                na_values=["Infinity", "infinity", "-Infinity", "-infinity", ""],
-                # Some IDS2018 files have the header row repeated mid-file.
-                # on_bad_lines='skip' discards those rows silently.
-                on_bad_lines="skip",
-            )
-
-            # Strip leading/trailing whitespace from column names (IDS2018 quirk).
-            df.columns = df.columns.str.strip()
-
-            # Force all feature columns to numeric dtype.
-            # Keeps 'Label' as-is (string class names).
-            # Any remaining non-numeric values become NaN — handled by impute().
-            label_col = "Label"
-            for col in df.columns:
-                if col != label_col:
-                    df[col] = pd.to_numeric(df[col], errors="coerce")
-
-            dfs.append(df)
-
-
-        combined = pd.concat(dfs, ignore_index=True)
-        logging.info(
-            f"CSE-CIC-IDS2018 loaded: {combined.shape[0]:,} rows, "
-            f"{combined.shape[1]} columns"
-        )
-        return combined
-
+        writer, rows = None, 0
+        for df in pd.read_csv(csv, chunksize=1_000_000):
+            df = df.drop(columns=NF_TON_IOT_DROP).rename(columns={"Attack": "Label"})
+            features = [c for c in df.columns if c != "Label"]
+            df[features] = df[features].astype("float32")
+            table = pa.Table.from_pandas(df, preserve_index=False)
+            writer = writer or pq.ParquetWriter(raw_path, table.schema)
+            writer.write_table(table)
+            rows += len(df)
+        writer.close()
+        logging.info(f"NF-ToN-IoT-v2 raw parquet saved: {rows:,} rows → {raw_path}")
     except Exception as e:
         raise FLIDSException(e, sys)
 
 
-# ---------------------------------------------------------------------------
-# Legacy loader (CIC-IDS2017 via HuggingFace) — kept for reference only.
-# NOT used by the active pipeline.
-# ---------------------------------------------------------------------------
-def load_cicids2017() -> pd.DataFrame:
-    """DEPRECATED — pipeline now uses load_cicids2018()."""
-    try:
-        from datasets import load_dataset  # optional dependency
+def ciciot2023_family(label: str) -> str:
+    """Map the 34 fine CICIoT2023 labels to the 8 families used in the paper."""
+    if label == "BenignTraffic":
+        return "Benign"
+    for family in ("DDoS", "DoS", "Mirai", "Recon"):
+        if label.startswith(family):
+            return family
+    if label == "VulnerabilityScan":
+        return "Recon"
+    if "Spoofing" in label:
+        return "Spoofing"
+    if label == "DictionaryBruteForce":
+        return "BruteForce"
+    return "Web"
 
-        logging.info("Loading CIC-IDS2017 from HuggingFace (deprecated)")
-        ds = load_dataset("bvk/CICIDS-2017")
-        df = ds["train"].to_pandas()
-        logging.info(f"Dataset loaded: {df.shape[0]} rows, {df.shape[1]} columns")
-        return df
+
+def write_ciciot2023(raw_path: Path) -> None:
+    """CICIoT2023: about 46.7M rows in many CSV files, so it is written file by file."""
+    try:
+        files = sorted(_download(CICIOT2023_KAGGLE).rglob("*.csv"))
+        writer, rows = None, 0
+        for csv in files:
+            df = pd.read_csv(csv)
+            df["Label"] = df.pop("label").map(ciciot2023_family)
+            features = [c for c in df.columns if c != "Label"]
+            df[features] = df[features].astype("float32")
+            table = pa.Table.from_pandas(df, preserve_index=False)
+            writer = writer or pq.ParquetWriter(raw_path, table.schema)
+            writer.write_table(table)
+            rows += len(df)
+        writer.close()
+        logging.info(f"CICIoT2023 raw parquet saved: {rows:,} rows from {len(files)} files → {raw_path}")
     except Exception as e:
         raise FLIDSException(e, sys)
-
+
+
+WRITERS = {"nf_ton_iot_v2": write_nf_ton_iot_v2, "ton_iot": write_ton_iot, "ciciot2023": write_ciciot2023}

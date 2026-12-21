@@ -75,7 +75,9 @@ def run_centralized_training():
         print(f"[Device]  {device}" + (f"  ({torch.cuda.get_device_name(0)})" if torch.cuda.is_available() else "  (no GPU found)"))
         logging.info(f"Device: {device}")
 
-        # Load test set
+        # Validation set picks the best epoch; the test set is used once, at the very end.
+        val_data = np.load(PREPROCESSED_DIR / "val_set.npz")
+        X_val, y_val = val_data["X_val"], val_data["y_val"]
         test_data = np.load(PREPROCESSED_DIR / "test_set.npz")
         X_test, y_test = test_data["X_test"], test_data["y_test"]
 
@@ -89,7 +91,7 @@ def run_centralized_training():
         X_train = np.concatenate(X_parts, axis=0)
         y_train = np.concatenate(y_parts, axis=0)
 
-        print(f"[Data]    Train: {len(X_train):,} rows  |  Test: {len(X_test):,} rows")
+        print(f"[Data]    Train: {len(X_train):,} rows  |  Val: {len(X_val):,}  |  Test: {len(X_test):,} rows")
         print(f"[Data]    Features: {X_train.shape[1]}  |  Classes: {len(np.unique(y_train))}")
         logging.info(f"Train size: {len(X_train):,} | Test size: {len(X_test):,}")
         logging.info(f"Features: {X_train.shape[1]} | Classes: {len(np.unique(y_train))}")
@@ -97,6 +99,7 @@ def run_centralized_training():
         # DataLoaders
         batch_size = cfg["batch_size"]
         train_loader = make_dataloader(X_train, y_train, batch_size=batch_size, shuffle=True)
+        val_loader   = make_dataloader(X_val,   y_val,   batch_size=batch_size, shuffle=False)
         test_loader  = make_dataloader(X_test,  y_test,  batch_size=batch_size, shuffle=False)
 
         # Model
@@ -129,7 +132,7 @@ def run_centralized_training():
 
         for epoch in range(cfg["epochs"]):
             train_loss = train_one_epoch(model, train_loader, criterion, optimizer, device)
-            val_loss, val_f1, _, _ = evaluate(model, test_loader, criterion, device)
+            val_loss, val_f1, _, _ = evaluate(model, val_loader, criterion, device)
             scheduler.step(val_loss)
 
             is_best = val_f1 > best_macro_f1
@@ -161,16 +164,15 @@ def run_centralized_training():
                 }, save_path)
                 logging.info(f"  ✅ New best saved → {save_path}")
 
-        # Final evaluation with classification report
+        # Final evaluation: best checkpoint, test set, once.
+        model.load_state_dict(torch.load(save_path, map_location=device)["model_state_dict"])
+        _, test_f1, preds, targets = evaluate(model, test_loader, criterion, device)
         print("-"*60)
-        print(f"[Done]    Best Macro F1: {best_macro_f1:.4f}")
+        print(f"[Done]    Best Val Macro F1: {best_macro_f1:.4f}  |  Test Macro F1: {test_f1:.4f}")
         print(f"[Saved]   {save_path}")
         print("="*60)
-        logging.info(f"\nTraining complete. Best Macro F1: {best_macro_f1:.4f}")
-        logging.info(f"Model saved at: {save_path}")
-
-        _, final_f1, preds, targets = evaluate(model, test_loader, criterion, device)
-        print("\n--- Final Classification Report ---")
+        logging.info(f"Training complete. Best Val Macro F1: {best_macro_f1:.4f} | Test Macro F1: {test_f1:.4f}")
+        print("\n--- Test Classification Report ---")
         print(classification_report(targets, preds, zero_division=0))
 
     except Exception as e:

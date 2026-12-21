@@ -6,9 +6,9 @@
 
 # ─── Model Architecture (PyTorch MLP) ────────────────────────────
 model:
-  input_dim: 44               # Features after preprocessing on CSE-CIC-IDS2018 (verified)
+  input_dim: 40               # placeholder: overwritten by artifacts/<dataset>/preprocessed/meta.json
   hidden_dims: [256, 128, 64] # Architecture unchanged
-  num_classes: 15             # CSE-CIC-IDS2018: Benign + 14 attack types
+  num_classes: 15             # placeholder: overwritten by meta.json
   dropout_rate: 0.2           # Matches centralized baseline
 
 # ─── Federated Learning ──────────────────────────────────────────
@@ -23,28 +23,41 @@ federated:
 
 # ─── Data Partitioning ───────────────────────────────────────────
 data:
+  dataset: "nf_ton_iot_v2"    # "nf_ton_iot_v2" (main), "ciciot2023" (second) or "ton_iot". FL_DATASET=<name> overrides it for one run.
   partition_mode: "non_iid"   # "iid" or "non_iid"
   alpha_dirichlet: 0.5        # Dirichlet concentration (lower = more heterogeneous)
   val_split_ratio: 0.2        # Validation split per client (local 80/20)
   random_seed: 42
   num_workers: 4
 
+# ─── Per-dataset settings ────────────────────────────────────────
+datasets:
+  nf_ton_iot_v2:
+    benign_class: "Benign"
+    flip_source_class: "ddos"
+    max_rows_per_class: 200000   # after de-duplication; keeps the dataset a workable size
+  ton_iot:
+    benign_class: "normal"
+    flip_source_class: "ddos"
+  ciciot2023:
+    benign_class: "Benign"
+    flip_source_class: "DDoS"
+    max_rows_per_class: 200000   # after de-duplication; keeps the dataset a workable size
+
 # ─── Attack Configuration ────────────────────────────────────────
 attack:
   attacker_ratio: 0.0         # Start at 0.0 for Phase 1; set to 0.10 / 0.30 / 0.50 for Phase 2
   attack_start_round: 11      # Byzantine injection begins after clean Phase 1 rounds
   attack_type: "label_flip"   # "label_flip" | "backdoor" | "both" | "sign_flip" | "min_max" | "min_sum" | "lie" | "trust_then_strike"
-  # Label-flip settings (Targeted Semantic Attack: DDOS attack-HOIC → Benign)
-  # IDS2018 LabelEncoder: 0=Benign, 4=DDOS attack-HOIC, 5=DDOS attack-LOIC-UDP
-  source_class: 4             # Class index to flip FROM (DDOS attack-HOIC = 4 in IDS2018)
-  target_class: 0             # Class index to flip TO  (Benign = 0 in IDS2018)
+  # Label flip relabels datasets.<name>.flip_source_class as the benign class.
+  # These two indices are placeholders: overwritten by meta.json.
+  source_class: 4
+  target_class: 0
   # Backdoor trigger settings
   trigger_feature_idx: [0, 5] # Feature indices used as trigger pattern
   trigger_values: [999999, 1] # Exact values injected (Flow_Duration, ACK_Flag_Count)
   inject_ratio: 0.1           # Fraction of local data poisoned with trigger
   scale_to_benign_norm: true  # Stealth-scale gradient L2-norm to match benign average
-  # Min-Max / Min-Sum attack settings (NDSS 2021)
-  min_max_epsilon: 0.5        # Max deviation bound from nearest benign client
   # LIE attack settings (FedLAW 2026 / ICLR)
   lie_z_clip: 2.0             # z-factor: how many std devs outside benign mean to place update
   # Adaptive Mimicry attack settings (HRA 2026)
@@ -72,7 +85,8 @@ defense:
 
   # MSFT Triage (Novelty) — Multi-Stage Final-Layer Triage
   triage_soft_threshold: -2.0  # Clients below this MAD score go to SVD stage 2 (wider net than mad_threshold=-3.0)
-  svd_keep_ratio: 0.9          # Fraction of singular values to keep in spectral filter
+  triage_svd_penalty: 2.0      # Max extra score a suspicious client loses in MSFT stage 2
+  svd_keep_ratio: 0.9          # Fraction of singular values SSFG keeps in its spectral filter
 
   # HRA Baseline thresholds (HRA 2026) — distance-normalised to [0,1]
   hra_t_low: 0.3               # Below this: fully penalised (phi=0)

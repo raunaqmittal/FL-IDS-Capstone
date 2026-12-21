@@ -8,7 +8,7 @@ from flwr.common import Parameters, Scalar, ndarrays_to_parameters, parameters_t
 from src.components.evaluation.evaluator import compute_metrics
 
 from src.configs.config import CONFIG
-from src.configs.paths import PREPROCESSED_DIR, MODELS_DIR
+from src.configs.paths import PREPROCESSED_DIR
 from src.logging.logger import logging
 from src.exception.exception import FLIDSException
 from src.components.model.model import MLPClassifier, get_model_parameters, set_model_parameters
@@ -17,6 +17,9 @@ from src.components.server.aggregator import RobustFLIDSStrategy
 
 def get_initial_parameters() -> Parameters:
     try:
+        # FL starts from random weights. Starting from the centralized baseline would leak
+        # every client's data into round 0. The seed makes all strategies start equal.
+        torch.manual_seed(CONFIG["data"]["random_seed"])
         model_cfg = CONFIG["model"]
         model = MLPClassifier(
             input_dim=model_cfg["input_dim"],
@@ -24,15 +27,6 @@ def get_initial_parameters() -> Parameters:
             num_classes=model_cfg["num_classes"],
             dropout_rate=model_cfg["dropout_rate"],
         )
-
-        checkpoint = MODELS_DIR / "baseline_mlp.pth"
-        if checkpoint.exists():
-            saved = torch.load(checkpoint, map_location="cpu")
-            state_dict = saved.get("model_state_dict", saved)
-            model.load_state_dict(state_dict, strict=False)
-            logging.info(f"[Server] Loaded baseline checkpoint from {checkpoint}")
-        else:
-            logging.info("[Server] No checkpoint found — using random initial parameters.")
 
         return ndarrays_to_parameters(get_model_parameters(model))
 

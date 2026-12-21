@@ -13,6 +13,7 @@ from src.components.server.aggregator import (
     compute_mad_scores,
     temperature_scaled_softmax,
     project_capped_simplex,
+    update_ema,
 )
 
 
@@ -44,6 +45,7 @@ class SSFGAggregator(fl.server.strategy.Strategy):
         self.temperature = defense["temperature"]
         self.mad_threshold = defense["mad_threshold"]
         self.initial_reputation = defense["initial_reputation"]
+        self.svd_keep_ratio = defense["svd_keep_ratio"]
 
         effective_K = federated["clients_per_round"]
         b_f = int(defense["max_byzantine_fraction"] * effective_K)
@@ -61,10 +63,10 @@ class SSFGAggregator(fl.server.strategy.Strategy):
         return []
 
     def _update_ema_reputation(self, client_ids: list, scores: np.ndarray) -> np.ndarray:
-        for cid, score in zip(client_ids, scores):
-            prev = self.reputation_scores.get(cid, self.initial_reputation)
-            self.reputation_scores[cid] = self.ema_momentum * prev + (1 - self.ema_momentum) * float(score)
-        return np.array([self.reputation_scores[cid] for cid in client_ids])
+        return update_ema(
+            self.reputation_scores, client_ids, scores,
+            self.ema_momentum, self.initial_reputation, self.mad_threshold,
+        )
 
     def aggregate_fit(self, server_round, results, failures):
         try:
@@ -78,7 +80,7 @@ class SSFGAggregator(fl.server.strategy.Strategy):
 
             # Extract final layers and apply spectral filter
             final_layers = np.stack([extract_final_layer(nd) for nd in all_ndarrays])
-            filtered_layers = _spectral_filter(final_layers)
+            filtered_layers = _spectral_filter(final_layers, self.svd_keep_ratio)
 
             # Cosine similarity + MAD on filtered representation
             sim_matrix = compute_layer_wise_cosine_similarity(filtered_layers)

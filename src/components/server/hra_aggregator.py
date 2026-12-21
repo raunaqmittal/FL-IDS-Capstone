@@ -7,23 +7,7 @@ from src.configs.config import CONFIG
 from src.logging.logger import logging
 from src.exception.exception import FLIDSException
 from src.components.server.aggregator import clip_to_median_norm
-
-
-def _geometric_median(points: np.ndarray, max_iter: int = 100, tol: float = 1e-5) -> np.ndarray:
-    if len(points) == 0:
-        raise ValueError("_geometric_median requires at least 1 point")
-    if len(points) == 1:
-        return points[0].copy()
-    median = points.mean(axis=0)
-    for _ in range(max_iter):
-        dists = np.linalg.norm(points - median, axis=1, keepdims=True)
-        dists = np.maximum(dists, 1e-9)
-        weights = 1.0 / dists
-        new_median = (points * weights).sum(axis=0) / weights.sum()
-        if np.linalg.norm(new_median - median) < tol:
-            break
-        median = new_median
-    return median
+from src.components.server.baselines import _geometric_median
 
 
 class HRABaseline(fl.server.strategy.Strategy):

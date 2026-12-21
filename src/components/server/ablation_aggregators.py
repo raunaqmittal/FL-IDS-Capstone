@@ -12,6 +12,8 @@ from src.components.server.aggregator import (
     temperature_scaled_softmax,
     project_capped_simplex,
     extract_final_layer,
+    clip_to_median_norm,
+    update_ema,
 )
 
 
@@ -48,10 +50,10 @@ class _BaseAblation(fl.server.strategy.Strategy):
         return []
 
     def _ema(self, ids, scores):
-        for cid, s in zip(ids, scores):
-            prev = self.reputation.get(cid, self.initial_rep)
-            self.reputation[cid] = self.ema_momentum * prev + (1 - self.ema_momentum) * float(s)
-        return np.array([self.reputation[cid] for cid in ids])
+        return update_ema(
+            self.reputation, ids, scores,
+            self.ema_momentum, self.initial_rep, self.mad_threshold,
+        )
 
     def aggregate_evaluate(self, server_round, results, failures):
         return None, {}
@@ -74,6 +76,7 @@ class FullModelCosineAggregator(_BaseAblation):
 
             ids = [str(p.cid) for p, _ in results]
             weights = [parameters_to_ndarrays(r.parameters) for _, r in results]
+            weights = clip_to_median_norm(weights)
 
             vecs = np.stack([_flat_model(w) for w in weights])
             sim = compute_layer_wise_cosine_similarity(vecs)
@@ -111,6 +114,7 @@ class FinalLayerNoSimplexAggregator(_BaseAblation):
 
             ids = [str(p.cid) for p, _ in results]
             weights = [parameters_to_ndarrays(r.parameters) for _, r in results]
+            weights = clip_to_median_norm(weights)
 
             layers = np.stack([extract_final_layer(w) for w in weights])
             sim = compute_layer_wise_cosine_similarity(layers)

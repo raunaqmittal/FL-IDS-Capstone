@@ -138,88 +138,62 @@ def scale_gradient_to_norm(
 
 
 # ═══════════════════════════════════════════════════════
-# ATTACK 4: Min-Max Attack (NDSS 2021)
+# ATTACKS 4 and 5: Min-Max and Min-Sum (Shejwalkar & Houmansadr, NDSS 2021)
 # ═══════════════════════════════════════════════════════
-#   AGR-agnostic attack: maximises deviation of the poisoned update
-#   from the cohort mean while staying within epsilon of the nearest
-#   benign client. Specifically designed to evade Cosine-similarity and
-#   clustering-based defenses. Proved to drop Krum to 30.1% accuracy.
+#   The colluding attackers pool their own honestly trained updates as an
+#   estimate of benign behaviour, then all send the same poisoned update:
+#       poisoned = mean - gamma * std
+#   gamma is the largest value that keeps the update inside the benign spread.
+#     Min-Max: distance to every benign update <= largest benign-to-benign distance
+#     Min-Sum: sum of squared distances        <= largest benign sum of squared distances
 
-def min_max_attack(
-    local_update: List[np.ndarray],
-    all_updates: List[List[np.ndarray]],
-    epsilon: float = 0.5,
-) -> List[np.ndarray]:
-    """
-    Min-Max attack: craft a poisoned update that maximises damage while
-    staying within epsilon of the nearest benign client's update.
-    """
+def _flatten(updates: List[List[np.ndarray]]) -> np.ndarray:
+    return np.stack([np.concatenate([a.flatten() for a in up]) for up in updates]).astype(np.float64)
+
+
+def _unflatten(flat: np.ndarray, like: List[np.ndarray]) -> List[np.ndarray]:
+    result, idx = [], 0
+    for layer in like:
+        result.append(flat[idx: idx + layer.size].reshape(layer.shape).astype(layer.dtype))
+        idx += layer.size
+    return result
+
+
+def _largest_gamma(flat: np.ndarray, within_limit) -> np.ndarray:
+    """Binary-search the largest gamma for which mean - gamma*std is still within the limit."""
+    mean, std = flat.mean(axis=0), flat.std(axis=0)
+    low, high = 0.0, 50.0
+    for _ in range(30):
+        gamma = (low + high) / 2.0
+        if within_limit(mean - gamma * std):
+            low = gamma
+        else:
+            high = gamma
+    return mean - low * std
+
+
+def min_max_attack(all_updates: List[List[np.ndarray]]) -> List[np.ndarray]:
     try:
-        local_flat = np.concatenate([u.flatten() for u in local_update])
-        all_flat = np.stack([np.concatenate([u.flatten() for u in up]) for up in all_updates])
-        mean_flat = all_flat.mean(axis=0)
-
-        dists = np.linalg.norm(all_flat - local_flat, axis=1)
-        nearest_dist = float(np.min(dists[dists > 0])) if (dists > 0).any() else 1.0
-
-        direction = local_flat - mean_flat
-        dir_norm = np.linalg.norm(direction)
-        if dir_norm < 1e-9:
-            return local_update
-
-        scale = min(epsilon, nearest_dist) / dir_norm
-        poisoned_flat = mean_flat + direction * scale
-
-        shapes = [u.shape for u in local_update]
-        result, idx = [], 0
-        for shape in shapes:
-            size = int(np.prod(shape))
-            result.append(poisoned_flat[idx: idx + size].reshape(shape))
-            idx += size
-
+        flat = _flatten(all_updates)
+        limit = max(np.linalg.norm(flat - row, axis=1).max() for row in flat)
+        poisoned = _largest_gamma(
+            flat, lambda p: np.linalg.norm(flat - p, axis=1).max() <= limit
+        )
         logging.info("[Attacker] Min-Max attack applied.")
-        return result
+        return _unflatten(poisoned, all_updates[0])
     except Exception as e:
         raise FLIDSException(e, sys)
 
 
-# ═══════════════════════════════════════════════════════
-# ATTACK 5: Min-Sum Attack (NDSS 2021)
-# ═══════════════════════════════════════════════════════
-#   Minimises sum of cosine similarities to all other clients,
-#   directly attacking our pairwise Cosine+MAD scoring by ensuring
-#   the poisoned update sits as far as possible from all benign updates.
-
-def min_sum_attack(
-    local_update: List[np.ndarray],
-    all_updates: List[List[np.ndarray]],
-) -> List[np.ndarray]:
-    """
-    Min-Sum attack: craft a poisoned update that minimises its cosine
-    similarity to all other client updates, directly targeting our MAD scoring.
-    """
+def min_sum_attack(all_updates: List[List[np.ndarray]]) -> List[np.ndarray]:
     try:
-        all_flat = np.stack([np.concatenate([u.flatten() for u in up]) for up in all_updates])
-        mean_flat = all_flat.mean(axis=0)
-
-        direction = -mean_flat
-        dir_norm = np.linalg.norm(direction)
-        if dir_norm < 1e-9:
-            return local_update
-
-        local_flat = np.concatenate([u.flatten() for u in local_update])
-        local_norm = np.linalg.norm(local_flat)
-        poisoned_flat = (direction / dir_norm) * local_norm
-
-        shapes = [u.shape for u in local_update]
-        result, idx = [], 0
-        for shape in shapes:
-            size = int(np.prod(shape))
-            result.append(poisoned_flat[idx: idx + size].reshape(shape))
-            idx += size
-
+        flat = _flatten(all_updates)
+        limit = max(((flat - row) ** 2).sum() for row in flat)
+        poisoned = _largest_gamma(
+            flat, lambda p: ((flat - p) ** 2).sum() <= limit
+        )
         logging.info("[Attacker] Min-Sum attack applied.")
-        return result
+        return _unflatten(poisoned, all_updates[0])
     except Exception as e:
         raise FLIDSException(e, sys)
 
@@ -242,19 +216,9 @@ def lie_attack(
     but diverges from honest client direction over multiple rounds.
     """
     try:
-        all_flat = np.stack([np.concatenate([u.flatten() for u in up]) for up in all_updates])
-        mu = all_flat.mean(axis=0)
-        sigma = all_flat.std(axis=0)
-
-        poisoned_flat = mu + z_clip * sigma
-
-        first = all_updates[0]
-        shapes = [u.shape for u in first]
-        result, idx = [], 0
-        for shape in shapes:
-            size = int(np.prod(shape))
-            result.append(poisoned_flat[idx: idx + size].reshape(shape))
-            idx += size
+        flat = _flatten(all_updates)
+        poisoned_flat = flat.mean(axis=0) + z_clip * flat.std(axis=0)
+        result = _unflatten(poisoned_flat, all_updates[0])
 
         logging.info(f"[Attacker] LIE attack applied (z={z_clip}).")
         return result

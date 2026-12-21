@@ -13,8 +13,26 @@ from src.components.server.aggregator import (
     compute_mad_scores,
     temperature_scaled_softmax,
     project_capped_simplex,
+    update_ema,
 )
-from src.components.server.ssfg_aggregator import _spectral_filter
+
+
+def triage_scores(layers: np.ndarray, mad: np.ndarray, soft_threshold: float, penalty: float):
+    """
+    Stage 2 of MSFT. Clients with a Stage-1 score below soft_threshold are "suspicious".
+    Each one keeps its Stage-1 score and loses up to `penalty` more, depending on how
+    strongly it lines up with the main direction of the suspicious group (top singular
+    vector). A suspicious client can only lose score, never gain.
+
+    Returns (scores, indices of suspicious clients).
+    """
+    scores = mad.copy()
+    suspicious = np.where(mad < soft_threshold)[0]
+    if len(suspicious) >= 2:
+        U, _, _ = np.linalg.svd(layers[suspicious], full_matrices=False)
+        projection = np.abs(U[:, 0])
+        scores[suspicious] = mad[suspicious] - penalty * projection / (projection.max() + 1e-9)
+    return scores, suspicious
 
 
 class TriageAggregator(fl.server.strategy.Strategy):
@@ -22,7 +40,7 @@ class TriageAggregator(fl.server.strategy.Strategy):
     MSFT — Multi-Stage Final-Layer Triage.
 
     Stage 1: Cosine + MAD on all clients.
-    Stage 2: SVD only on suspicious subset (MAD < soft_threshold).
+    Stage 2: SVD penalty only on the suspicious subset (MAD < soft_threshold).
     Stage 3: Merge scores → EMA reputation → capped simplex weights.
     Stage 4: Weighted aggregation across all model layers.
     """
@@ -38,7 +56,7 @@ class TriageAggregator(fl.server.strategy.Strategy):
         self.temperature = d["temperature"]
         self.mad_threshold = d["mad_threshold"]
         self.soft_threshold = d["triage_soft_threshold"]
-        self.svd_keep_ratio = d["svd_keep_ratio"]
+        self.svd_penalty = d["triage_svd_penalty"]
         self.initial_rep = d["initial_reputation"]
 
         K = f["clients_per_round"]
@@ -57,10 +75,10 @@ class TriageAggregator(fl.server.strategy.Strategy):
         return []
 
     def _ema(self, ids, scores):
-        for cid, s in zip(ids, scores):
-            prev = self.reputation.get(cid, self.initial_rep)
-            self.reputation[cid] = self.ema_momentum * prev + (1 - self.ema_momentum) * float(s)
-        return np.array([self.reputation[cid] for cid in ids])
+        return update_ema(
+            self.reputation, ids, scores,
+            self.ema_momentum, self.initial_rep, self.mad_threshold,
+        )
 
     def aggregate_fit(self, server_round, results, failures):
         try:
@@ -77,25 +95,10 @@ class TriageAggregator(fl.server.strategy.Strategy):
             sim = compute_layer_wise_cosine_similarity(layers)
             mad = compute_mad_scores(sim)
 
-            # Stage 2: re-score suspicious clients with SVD hybrid on their submatrix only.
-            # Blends: 60% re-MAD from filtered subspace + 40% SVD projection anomaly score.
-            # SVD projection score measures each client's alignment with the top adversarial
-            # singular vector — a richer signal than MAD alone (extends DnC, NDSS 2021).
-            scores = mad.copy()
-            suspicious = np.where(mad < self.soft_threshold)[0]
+            # Stage 2: extra SVD penalty for the suspicious clients only
+            scores, suspicious = triage_scores(layers, mad, self.soft_threshold, self.svd_penalty)
             if len(suspicious) >= 2:
-                sub = _spectral_filter(layers[suspicious], self.svd_keep_ratio)
-                sub_sim = compute_layer_wise_cosine_similarity(sub)
-                sub_mad = compute_mad_scores(sub_sim)
-
-                U, _, _ = np.linalg.svd(layers[suspicious], full_matrices=False)
-                top_proj = np.abs(U[:, 0])
-                top_proj_norm = top_proj / (top_proj.max() + 1e-9)
-                svd_score = 1.0 - top_proj_norm
-
-                blended = 0.6 * sub_mad + 0.4 * (svd_score * sub_mad.std() + sub_mad.mean() - sub_mad.std())
-                scores[suspicious] = blended
-                logging.info(f"[Triage] Round {server_round}: {len(suspicious)} clients sent to SVD hybrid stage.")
+                logging.info(f"[Triage] Round {server_round}: {len(suspicious)} clients sent to SVD stage.")
 
             flagged = int((scores < self.mad_threshold).sum())
             logging.info(f"[Triage] Round {server_round}: {flagged}/{len(ids)} flagged after triage.")

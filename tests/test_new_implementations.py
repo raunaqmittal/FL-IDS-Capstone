@@ -10,8 +10,9 @@ from flwr.common import ndarrays_to_parameters, parameters_to_ndarrays, FitRes, 
 
 from src.components.server.aggregator import (
     clip_to_median_norm, compute_layer_wise_cosine_similarity,
-    compute_mad_scores, extract_final_layer,
+    compute_mad_scores, extract_final_layer, update_ema,
 )
+from src.components.server.triage_aggregator import triage_scores
 from src.components.server.baselines import (
     _geometric_median, GeoMedianBaseline, LayerwiseCosineKrumBaseline,
 )
@@ -253,74 +254,63 @@ class TestHRABaseline:
 
 # ─── 6. min_max_attack ────────────────────────────────────────────────────────
 
+def _colluders(n=6, seed=0):
+    """Honest updates of n colluding attackers: small noise around a common model."""
+    rng = np.random.default_rng(seed)
+    base = [rng.standard_normal((10, 3)).astype(np.float32), rng.standard_normal((10,)).astype(np.float32)]
+    return [[a + 0.1 * rng.standard_normal(a.shape).astype(np.float32) for a in base] for _ in range(n)]
+
+
+def _flat(p):
+    return np.concatenate([a.flatten() for a in p])
+
+
 class TestMinMaxAttack:
 
-    def setup_method(self):
-        self.p_local = [np.ones((10, 3), dtype=np.float32),
-                        np.ones((10,), dtype=np.float32)]
-        self.p_all = [
-            [np.zeros((10, 3), dtype=np.float32), np.zeros((10,), dtype=np.float32)],
-            [np.full((10, 3), 0.5, dtype=np.float32), np.full((10,), 0.5, dtype=np.float32)],
-            self.p_local,
-        ]
-
-    def test_returns_list(self):
-        result = min_max_attack(self.p_local, self.p_all, epsilon=0.5)
-        assert isinstance(result, list)
-
-    def test_correct_layer_count(self):
-        result = min_max_attack(self.p_local, self.p_all, epsilon=0.5)
-        assert len(result) == len(self.p_local)
-
     def test_shapes_preserved(self):
-        result = min_max_attack(self.p_local, self.p_all, epsilon=0.5)
-        for i, r in enumerate(result):
-            assert r.shape == self.p_local[i].shape
+        ups = _colluders()
+        result = min_max_attack(ups)
+        assert [r.shape for r in result] == [a.shape for a in ups[0]]
 
-    def test_finite_values(self):
-        result = min_max_attack(self.p_local, self.p_all, epsilon=0.5)
-        assert all(np.all(np.isfinite(a)) for a in result)
+    def test_moves_away_from_mean(self):
+        ups = _colluders()
+        mean = np.mean([_flat(u) for u in ups], axis=0)
+        assert np.linalg.norm(_flat(min_max_attack(ups)) - mean) > 1e-3
 
-    def test_zero_direction_safe(self):
-        p_zero = [np.zeros((3, 3), dtype=np.float32)]
-        result = min_max_attack(p_zero, [p_zero, p_zero])
-        assert len(result) == 1
+    def test_stays_within_benign_spread(self):
+        # Min-Max rule: distance to any benign update <= largest benign-to-benign distance.
+        ups = _colluders()
+        flat = np.stack([_flat(u) for u in ups])
+        limit = max(np.linalg.norm(a - b) for a in flat for b in flat)
+        poisoned = _flat(min_max_attack(ups))
+        assert max(np.linalg.norm(poisoned - f) for f in flat) <= limit * 1.01
+
+    def test_identical_updates_return_the_mean(self):
+        same = [[np.ones((3, 3), dtype=np.float32)]] * 3
+        assert np.allclose(min_max_attack(same)[0], 1.0)
 
 
 # ─── 7. min_sum_attack ────────────────────────────────────────────────────────
 
 class TestMinSumAttack:
 
-    def setup_method(self):
-        self.p_local = [np.ones((10, 3), dtype=np.float32),
-                        np.ones((10,), dtype=np.float32)]
-        self.p_all = [
-            [np.zeros((10, 3), dtype=np.float32), np.zeros((10,), dtype=np.float32)],
-            [np.full((10, 3), 0.5, dtype=np.float32), np.full((10,), 0.5, dtype=np.float32)],
-            self.p_local,
-        ]
-
-    def test_returns_list(self):
-        assert isinstance(min_sum_attack(self.p_local, self.p_all), list)
-
-    def test_correct_layer_count(self):
-        result = min_sum_attack(self.p_local, self.p_all)
-        assert len(result) == len(self.p_local)
-
     def test_shapes_preserved(self):
-        result = min_sum_attack(self.p_local, self.p_all)
-        for i, r in enumerate(result):
-            assert r.shape == self.p_local[i].shape
+        ups = _colluders()
+        assert [r.shape for r in min_sum_attack(ups)] == [a.shape for a in ups[0]]
 
-    def test_finite_values(self):
-        result = min_sum_attack(self.p_local, self.p_all)
-        assert all(np.all(np.isfinite(a)) for a in result)
+    def test_stays_within_benign_sum_of_distances(self):
+        ups = _colluders()
+        flat = np.stack([_flat(u) for u in ups])
+        limit = max(sum(np.sum((a - b) ** 2) for b in flat) for a in flat)
+        poisoned = _flat(min_sum_attack(ups))
+        assert sum(np.sum((poisoned - f) ** 2) for f in flat) <= limit * 1.01
 
-    def test_norm_preserved(self):
-        result = min_sum_attack(self.p_local, self.p_all)
-        orig_n = np.linalg.norm(np.concatenate([a.flatten() for a in self.p_local]))
-        res_n  = np.linalg.norm(np.concatenate([a.flatten() for a in result]))
-        assert abs(orig_n - res_n) / (orig_n + 1e-9) < 0.01
+    def test_weaker_than_min_max(self):
+        ups = _colluders()
+        mean = np.mean([_flat(u) for u in ups], axis=0)
+        d_sum = np.linalg.norm(_flat(min_sum_attack(ups)) - mean)
+        d_max = np.linalg.norm(_flat(min_max_attack(ups)) - mean)
+        assert 1e-3 < d_sum <= d_max
 
 
 # ─── 8. lie_attack ────────────────────────────────────────────────────────────
@@ -363,36 +353,86 @@ class TestLieAttack:
 
 # ─── 9. SVD hybrid formula ────────────────────────────────────────────────────
 
-class TestSVDHybrid:
+class TestTriageStage2:
 
-    def test_finite_values(self):
-        layers = np.random.randn(4, 20).astype(np.float32)
-        sim = compute_layer_wise_cosine_similarity(layers)
-        sub_mad = compute_mad_scores(sim)
-        U, _, _ = np.linalg.svd(layers, full_matrices=False)
-        top_proj = np.abs(U[:, 0])
-        top_proj_norm = top_proj / (top_proj.max() + 1e-9)
-        svd_score = 1.0 - top_proj_norm
-        blended = 0.6 * sub_mad + 0.4 * (svd_score * sub_mad.std() + sub_mad.mean() - sub_mad.std())
-        assert np.all(np.isfinite(blended))
+    def _layers(self, n_bad):
+        rng = np.random.default_rng(1)
+        base = rng.standard_normal(60)
+        good = [base + 0.3 * rng.standard_normal(60) for _ in range(20 - n_bad)]
+        bad = [-base + 0.3 * rng.standard_normal(60) for _ in range(n_bad)]
+        return np.stack(good + bad)
 
-    def test_same_length_as_input(self):
-        layers = np.random.randn(4, 20).astype(np.float32)
-        sim = compute_layer_wise_cosine_similarity(layers)
-        sub_mad = compute_mad_scores(sim)
-        U, _, _ = np.linalg.svd(layers, full_matrices=False)
-        top_proj_norm = np.abs(U[:, 0]) / (np.abs(U[:, 0]).max() + 1e-9)
-        svd_score = 1.0 - top_proj_norm
-        blended = 0.6 * sub_mad + 0.4 * (svd_score * sub_mad.std() + sub_mad.mean() - sub_mad.std())
-        assert len(blended) == len(sub_mad)
+    @pytest.mark.parametrize("n_bad", [2, 3, 6])
+    def test_suspicious_clients_never_gain_score(self, n_bad):
+        layers = self._layers(n_bad)
+        mad = compute_mad_scores(compute_layer_wise_cosine_similarity(layers))
+        scores, suspicious = triage_scores(layers, mad, soft_threshold=-2.0, penalty=2.0)
 
-    def test_std_zero_edge_case(self):
-        # When all suspicious clients have same MAD, std=0, formula degenerates to mean
-        sub_mad_flat = np.ones(4) * -1.5
-        svd_s_flat   = np.array([0.1, 0.9, 0.2, 0.8])
-        blended = 0.6 * sub_mad_flat + 0.4 * (svd_s_flat * 0.0 + sub_mad_flat.mean() - 0.0)
-        assert np.all(np.isfinite(blended))
-        assert np.allclose(blended, sub_mad_flat.mean(), atol=1e-5)
+        assert set(range(20 - n_bad, 20)) <= set(suspicious)
+        assert np.all(scores <= mad + 1e-9)
+        assert np.all(np.isfinite(scores))
+        assert scores[20 - n_bad:].max() < scores[:20 - n_bad].min()
+
+    def test_benign_scores_unchanged(self):
+        layers = self._layers(3)
+        mad = compute_mad_scores(compute_layer_wise_cosine_similarity(layers))
+        scores, suspicious = triage_scores(layers, mad, soft_threshold=-2.0, penalty=2.0)
+        keep = np.setdiff1d(np.arange(20), suspicious)
+        assert np.array_equal(scores[keep], mad[keep])
+
+    def test_single_suspicious_client_keeps_stage1_score(self):
+        layers = self._layers(1)
+        mad = np.array([0.5] * 19 + [-50.0])
+        scores, _ = triage_scores(layers, mad, soft_threshold=-2.0, penalty=2.0)
+        assert np.array_equal(scores, mad)
+
+
+class TestSharedPieces:
+
+    def test_update_ema_floors_bad_scores(self):
+        rep = {}
+        out = update_ema(rep, ["a", "b"], np.array([1.0, -500.0]), momentum=0.5, initial=0.0, floor=-3.0)
+        assert np.allclose(out, [0.5, -1.5])
+        assert rep == {"a": 0.5, "b": -1.5}
+
+    def test_fedavg_uniform_ignores_client_size(self):
+        from src.components.server.baselines import FedAvgBaseline
+        small = [np.zeros(4, dtype=np.float32)]
+        big = [np.ones(4, dtype=np.float32)]
+        results = _flower_results([small, big])
+        results[1][1].num_examples = 900
+        init = ndarrays_to_parameters(small)
+
+        weighted, _ = FedAvgBaseline(init).aggregate_fit(1, results, [])
+        uniform, _ = FedAvgBaseline(init, uniform=True).aggregate_fit(1, results, [])
+        assert np.allclose(parameters_to_ndarrays(weighted)[0], 0.9)
+        assert np.allclose(parameters_to_ndarrays(uniform)[0], 0.5)
+
+    def test_colluding_attack_replaces_only_attackers(self):
+        from src.pipelines.training_pipeline import apply_colluding_attack
+        ups = _colluders(5)
+        raw = [(cid, u, 100, {}) for cid, u in enumerate(ups)]
+        cfg = {"attack_type": "lie", "attack_start_round": 3, "lie_z_clip": 2.0}
+
+        before = apply_colluding_attack(raw, {0, 1, 2}, server_round=2, attack_cfg=cfg)
+        assert all(np.array_equal(_flat(b[1]), _flat(u)) for b, u in zip(before, ups))
+
+        after = apply_colluding_attack(raw, {0, 1, 2}, server_round=3, attack_cfg=cfg)
+        assert np.array_equal(_flat(after[3][1]), _flat(ups[3]))
+        assert not np.allclose(_flat(after[0][1]), _flat(ups[0]))
+        assert np.array_equal(_flat(after[0][1]), _flat(after[2][1]))
+
+    def test_mimicry_strikes_only_after_trust_rounds(self):
+        from src.pipelines.training_pipeline import apply_colluding_attack
+        ups = _colluders(4)
+        raw = [(cid, u, 100, {}) for cid, u in enumerate(ups)]
+        cfg = {"attack_type": "trust_then_strike", "attack_start_round": 1, "trust_rounds": 5,
+               "strike_attack_type": "min_max"}
+
+        quiet = apply_colluding_attack(raw, {0, 1}, server_round=5, attack_cfg=cfg)
+        strike = apply_colluding_attack(raw, {0, 1}, server_round=6, attack_cfg=cfg)
+        assert np.array_equal(_flat(quiet[0][1]), _flat(ups[0]))
+        assert not np.allclose(_flat(strike[0][1]), _flat(ups[0]))
 
 
 # ─── 10. Integration pipeline ─────────────────────────────────────────────────

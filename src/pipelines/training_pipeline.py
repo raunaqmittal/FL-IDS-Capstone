@@ -15,6 +15,7 @@ from src.components.model.model import MLPClassifier, get_model_parameters, set_
 from src.components.data.data_partitioner import load_partition
 from src.components.data.torch_dataset import make_dataloader
 from src.components.client.client import FLIDSClient
+from src.components.client.attacker import lie_attack, min_max_attack, min_sum_attack
 from src.components.server.aggregator import RobustFLIDSStrategy
 from src.components.server.baselines import get_baseline_strategy
 from src.components.server.ssfg_aggregator import SSFGAggregator
@@ -70,11 +71,6 @@ def _make_client(cid: int, is_poisoned: bool, model_cfg: dict, fed_cfg: dict, at
         "trigger_values": attack_cfg["trigger_values"],
         "inject_ratio": attack_cfg["inject_ratio"],
         "scale_to_benign_norm": attack_cfg["scale_to_benign_norm"],
-        "benign_norm_target": 1.0,
-        "min_max_epsilon": float(attack_cfg.get("min_max_epsilon", 0.5)),
-        "lie_z_clip": float(attack_cfg.get("lie_z_clip", 2.0)),
-        "trust_rounds": int(attack_cfg.get("trust_rounds", 5)),
-        "strike_attack_type": str(attack_cfg.get("strike_attack_type", "min_max")),
     }
 
     return FLIDSClient(
@@ -86,6 +82,37 @@ def _make_client(cid: int, is_poisoned: bool, model_cfg: dict, fed_cfg: dict, at
         X_train_raw=X_train,
         y_train_raw=y_train,
     )
+
+
+def apply_colluding_attack(raw_results: list, malicious_ids: set, server_round: int, attack_cfg: dict) -> list:
+    """
+    Min-Max, Min-Sum and LIE need several updates to work with. The sampled attackers
+    train honestly, pool their updates, and all send the same poisoned update instead.
+    trust_then_strike does the same, but only after `trust_rounds` honest rounds.
+    """
+    attack = attack_cfg["attack_type"]
+    start = attack_cfg["attack_start_round"]
+    if attack == "trust_then_strike":
+        attack = attack_cfg["strike_attack_type"]
+        start = max(start, attack_cfg["trust_rounds"] + 1)
+
+    attackers = [i for i, r in enumerate(raw_results) if r[0] in malicious_ids]
+    if attack not in ("min_max", "min_sum", "lie") or server_round < start or len(attackers) < 2:
+        return raw_results
+
+    updates = [raw_results[i][1] for i in attackers]
+    if attack == "lie":
+        poisoned = lie_attack(updates, z_clip=float(attack_cfg.get("lie_z_clip", 2.0)))
+    elif attack == "min_max":
+        poisoned = min_max_attack(updates)
+    else:
+        poisoned = min_sum_attack(updates)
+
+    results = list(raw_results)
+    for i in attackers:
+        cid, _, num_examples, metrics = results[i]
+        results[i] = (cid, poisoned, num_examples, metrics)
+    return results
 
 
 def _build_strategy(strategy_name: str, initial_parameters):
@@ -171,6 +198,8 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust") -> N
                 else:
                     logging.info(f"  [Client {cid}] loss={metrics['train_loss']:.4f} acc={metrics['train_accuracy']:.4f}")
 
+            raw_results = apply_colluding_attack(raw_results, malicious_ids, server_round, attack_cfg)
+
             # Build Flower FitRes objects for aggregator
             flower_results = []
             for cid, client_params, num_examples, metrics in raw_results:
@@ -195,8 +224,9 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust") -> N
                 )
 
                 # Log trust scores for heatmap (only for strategies that track reputation)
-                if hasattr(strategy, "reputation"):
-                    log_trust_scores(server_round, strategy.reputation, filename=trust_file)
+                reputation = getattr(strategy, "reputation", None) or getattr(strategy, "reputation_scores", None)
+                if reputation:
+                    log_trust_scores(server_round, reputation, filename=trust_file)
 
             # Server-side evaluation + CSV logging
             eval_result = server_evaluate_fn(server_round, ndarrays_to_parameters(global_params), {})

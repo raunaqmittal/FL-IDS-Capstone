@@ -13,9 +13,6 @@ from src.components.client.attacker import (
     flip_labels,
     inject_backdoor_trigger,
     scale_gradient_to_norm,
-    min_max_attack,
-    min_sum_attack,
-    lie_attack,
 )
 from src.components.model.model import (
     MLPClassifier,
@@ -26,6 +23,19 @@ from src.exception.exception import FLIDSException
 from src.logging.logger import logging
 
 
+def class_weights(y: np.ndarray, num_classes: int, cap: float) -> np.ndarray:
+    """Balanced class weights, capped. Classes a client does not have keep weight 1."""
+    weights = np.ones(num_classes, dtype=np.float32)
+    present = np.unique(y)
+    if len(present) > 0:
+        weights[present] = compute_class_weight(
+            class_weight="balanced",
+            classes=present,
+            y=y,
+        )
+    return np.clip(weights, a_min=None, a_max=cap)
+
+
 class FLIDSClient(fl.client.NumPyClient):
     """
     Flower client representing one IoT edge gateway.
@@ -34,6 +44,9 @@ class FLIDSClient(fl.client.NumPyClient):
     - Label flipping: modifies labels during local training.
     - Sign flipping: reverses and scales the client's model update.
     - Backdoor: injects a trigger into raw local training samples.
+
+    Min-Max, Min-Sum, LIE and trust-then-strike need several attackers' updates,
+    so they are applied in training_pipeline.apply_colluding_attack().
 
     Raw client data is never sent to the server.
     """
@@ -302,34 +315,10 @@ class FLIDSClient(fl.client.NumPyClient):
                         dtype=np.int64,
                     )
 
-            classes = np.arange(
-                self.num_classes
-            )
-
-            try:
-                if len(y_for_weights) == 0:
-                    raise ValueError(
-                        "No labels available for "
-                        "class-weight calculation."
-                    )
-
-                raw_weights = compute_class_weight(
-                    class_weight="balanced",
-                    classes=classes,
-                    y=y_for_weights,
-                )
-            except Exception:
-                # Some Non-IID clients may not contain every class.
-                # Fall back to an unweighted loss for those clients.
-                raw_weights = np.ones(
-                    self.num_classes,
-                    dtype=np.float32,
-                )
-
-            capped_weights = np.clip(
-                raw_weights,
-                a_min=None,
-                a_max=self.weight_cap,
+            capped_weights = class_weights(
+                y_for_weights,
+                self.num_classes,
+                self.weight_cap,
             )
 
             weight_tensor = torch.tensor(
@@ -594,10 +583,12 @@ class FLIDSClient(fl.client.NumPyClient):
                     )
                 )
 
+                # The attacker hides by matching the size of the global model it received.
                 target_norm = float(
-                    self.config.get(
-                        "benign_norm_target",
-                        1.0,
+                    np.linalg.norm(
+                        np.concatenate(
+                            [g.flatten() for g in global_parameters]
+                        )
                     )
                 )
 
@@ -607,56 +598,6 @@ class FLIDSClient(fl.client.NumPyClient):
                             local_parameters,
                             target_norm,
                         )
-                    )
-
-            # ----------------------------------------------------------
-            # Min-Max / Min-Sum / LIE gradient-level attacks (NDSS 2021, FedLAW 2026)
-            # ----------------------------------------------------------
-            if attack_active and attack_type in ("min_max", "min_sum", "lie"):
-                all_params_for_attack = [local_parameters]
-                if attack_type == "min_max":
-                    local_parameters = min_max_attack(
-                        local_parameters,
-                        all_params_for_attack,
-                        epsilon=float(self.config.get("min_max_epsilon", 0.5)),
-                    )
-                elif attack_type == "min_sum":
-                    local_parameters = min_sum_attack(
-                        local_parameters,
-                        all_params_for_attack,
-                    )
-                elif attack_type == "lie":
-                    local_parameters = lie_attack(
-                        all_params_for_attack,
-                        z_clip=float(self.config.get("lie_z_clip", 2.0)),
-                    )
-
-            # ----------------------------------------------------------
-            # Adaptive Mimicry: act benign for N rounds, then strike (HRA 2026)
-            # ----------------------------------------------------------
-            if (
-                self.is_poisoned
-                and attack_type == "trust_then_strike"
-            ):
-                trust_rounds = int(self.config.get("trust_rounds", 5))
-                strike_type = str(self.config.get("strike_attack_type", "label_flip"))
-                if server_round > trust_rounds:
-                    if strike_type == "min_max":
-                        local_parameters = min_max_attack(
-                            local_parameters, [local_parameters],
-                            epsilon=float(self.config.get("min_max_epsilon", 0.5)),
-                        )
-                    elif strike_type == "lie":
-                        local_parameters = lie_attack(
-                            [local_parameters],
-                            z_clip=float(self.config.get("lie_z_clip", 2.0)),
-                        )
-                    logging.info(
-                        f"[Client {self.cid}] Mimicry strike activated at round {server_round}."
-                    )
-                else:
-                    logging.info(
-                        f"[Client {self.cid}] Mimicry: acting benign (trust phase, round {server_round}/{trust_rounds})."
                     )
 
             metrics = {

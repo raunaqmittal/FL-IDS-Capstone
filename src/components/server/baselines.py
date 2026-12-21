@@ -7,9 +7,12 @@ from src.configs.config import CONFIG
 
 
 class FedAvgBaseline(fl.server.strategy.Strategy):
-    def __init__(self, initial_parameters: Parameters):
+    def __init__(self, initial_parameters: Parameters, uniform: bool = False):
         super().__init__()
         self.initial_parameters = initial_parameters
+        # uniform=True gives every client the same weight, like our defences do.
+        # It is the fair no-defence comparison for them.
+        self.uniform = uniform
 
     def initialize_parameters(self, client_manager):
         return self.initial_parameters
@@ -25,7 +28,7 @@ class FedAvgBaseline(fl.server.strategy.Strategy):
             return None, {}
 
         all_params = [parameters_to_ndarrays(fit_res.parameters) for _, fit_res in results]
-        num_examples = [fit_res.num_examples for _, fit_res in results]
+        num_examples = [1 if self.uniform else fit_res.num_examples for _, fit_res in results]
         total = sum(num_examples)
 
         aggregated = [
@@ -137,6 +140,8 @@ def get_baseline_strategy(name: str, initial_parameters=None) -> fl.server.strat
 
     if name == "fedavg":
         return FedAvgBaseline(initial_parameters)
+    elif name == "fedavg_uniform":
+        return FedAvgBaseline(initial_parameters, uniform=True)
     elif name == "trimmed_mean":
         return FedTrimmedMeanBaseline(initial_parameters, beta=0.2)
     elif name == "krum":

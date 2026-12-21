@@ -45,8 +45,13 @@ def clip_to_median_norm(
     """
     if not all_ndarrays:
         return all_ndarrays
+
+    # Integer arrays are BatchNorm batch counters, not weights: leave them out.
+    def is_weight(a):
+        return np.issubdtype(a.dtype, np.floating)
+
     norms = np.array([
-        np.linalg.norm(np.concatenate([a.flatten() for a in nd]))
+        np.linalg.norm(np.concatenate([a.flatten() for a in nd if is_weight(a)]))
         for nd in all_ndarrays
     ])
     median_norm = float(np.median(norms))
@@ -56,7 +61,7 @@ def clip_to_median_norm(
     for nd, norm in zip(all_ndarrays, norms):
         if norm > median_norm:
             scale = median_norm / norm
-            clipped.append([a * scale for a in nd])
+            clipped.append([(a * scale).astype(a.dtype) if is_weight(a) else a for a in nd])
         else:
             clipped.append(nd)
     return clipped
@@ -177,6 +182,26 @@ def project_capped_simplex(
     return weights
 
 
+def update_ema(
+    reputation: Dict[str, float],
+    client_ids: List[str],
+    scores: np.ndarray,
+    momentum: float,
+    initial: float,
+    floor: float,
+) -> np.ndarray:
+    """
+    Update each client's EMA reputation in place and return the new values.
+    Scores below `floor` count as `floor`, so one extreme round cannot
+    ruin a client's reputation forever.
+    """
+    for client_id, score in zip(client_ids, scores):
+        previous = reputation.get(client_id, initial)
+        reward = max(float(score), floor)
+        reputation[client_id] = momentum * previous + (1.0 - momentum) * reward
+    return np.array([reputation[c] for c in client_ids], dtype=np.float64)
+
+
 class RobustFLIDSStrategy(
     fl.server.strategy.Strategy
 ):
@@ -287,47 +312,13 @@ class RobustFLIDSStrategy(
         client_ids: List[str],
         mad_scores: np.ndarray,
     ) -> np.ndarray:
-        momentum = self.ema_momentum
-        threshold = self.mad_threshold
-
-        for index, client_id in enumerate(
-            client_ids
-        ):
-            if (
-                client_id
-                not in self.reputation_scores
-            ):
-                self.reputation_scores[
-                    client_id
-                ] = self.initial_reputation
-
-            reward = (
-                mad_scores[index]
-                if mad_scores[index] >= threshold
-                else threshold
-            )
-
-            old_reputation = (
-                self.reputation_scores[
-                    client_id
-                ]
-            )
-
-            self.reputation_scores[
-                client_id
-            ] = (
-                momentum * old_reputation
-                + (1.0 - momentum) * reward
-            )
-
-        return np.array(
-            [
-                self.reputation_scores[
-                    client_id
-                ]
-                for client_id in client_ids
-            ],
-            dtype=np.float64,
+        return update_ema(
+            self.reputation_scores,
+            client_ids,
+            mad_scores,
+            self.ema_momentum,
+            self.initial_reputation,
+            self.mad_threshold,
         )
 
     def initialize_parameters(

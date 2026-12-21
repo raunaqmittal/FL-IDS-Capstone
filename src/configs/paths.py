@@ -1,14 +1,19 @@
 from pathlib import Path
 
+from src.configs.config import CONFIG
+
 PROJECT_ROOT   = Path(__file__).resolve().parents[2]
 
 ARTIFACTS_DIR  = PROJECT_ROOT / "artifacts"
-RAW_DIR        = ARTIFACTS_DIR / "raw"
-PREPROCESSED_DIR = ARTIFACTS_DIR / "preprocessed"
-DATA_DIR       = ARTIFACTS_DIR / "data"          # Non-IID .npz client partitions
-MODELS_DIR     = ARTIFACTS_DIR / "models"
-RESULTS_DIR    = ARTIFACTS_DIR / "results"
-PLOTS_DIR      = ARTIFACTS_DIR / "plots"
+RAW_DIR        = ARTIFACTS_DIR / "raw"           # shared: one raw parquet per dataset
+
+# Everything else is kept per dataset, e.g. artifacts/ton_iot/data
+DATASET_DIR    = ARTIFACTS_DIR / CONFIG["data"]["dataset"]
+PREPROCESSED_DIR = DATASET_DIR / "preprocessed"
+DATA_DIR       = DATASET_DIR / "data"            # Non-IID .npz client partitions
+MODELS_DIR     = DATASET_DIR / "models"
+RESULTS_DIR    = DATASET_DIR / "results"
+PLOTS_DIR      = DATASET_DIR / "plots"
 
 
 def ensure_dirs() -> None:
