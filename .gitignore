@@ -64,3 +64,8 @@ Thumbs.db
 htmlcov/
 
 torch-2.6.0+cu124-cp313-cp313-win_amd64.whl
+
+artifacts/data_sweeps/
+
+# Per-run console logs inside result folders (large)
+artifacts/**/run.log
