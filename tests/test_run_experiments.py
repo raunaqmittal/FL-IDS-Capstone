@@ -62,3 +62,9 @@ def test_attack_strength_studies_change_only_their_own_setting():
     assert all(j["attack"] == "label_flip" and "label_flip_rate" in j["overrides"]["attack"] for j in _sensitivity("flip_rate"))
     # every attack class except benign (index 0) takes a turn as the relabelled class
     assert {j["overrides"]["attack"]["source_class"] for j in _sensitivity("flip_class")} == {1, 2}
+
+
+def test_training_study_tries_batchnorm_and_gradient_clipping():
+    jobs = _sensitivity("training")
+    assert {"normalization": "batchnorm"} in [j["overrides"].get("model") for j in jobs]
+    assert {"gradient_clip_norm": 1.0} in [j["overrides"].get("federated") for j in jobs]

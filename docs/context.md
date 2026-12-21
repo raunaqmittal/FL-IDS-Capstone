@@ -14,8 +14,8 @@
 
 | Block | Key values |
 |---|---|
-| `model` | hidden layers 256, 128, 64; dropout 0.2. `input_dim` and `num_classes` are placeholders, replaced from the dataset's `meta.json` |
-| `federated` | 50 clients, 20 per round, 50 rounds, 3 local epochs, Adam, learning rate 0.001, batch 512 |
+| `model` | hidden layers 256, 128, 64; dropout 0.2; `normalization` "layernorm" (or "batchnorm"). `input_dim` and `num_classes` are placeholders, replaced from the dataset's `meta.json` |
+| `federated` | 50 clients, 20 per round, 50 rounds, 3 local epochs, Adam, learning rate 0.001, batch 512, `gradient_clip_norm` off by default |
 | `data` | `dataset` (default `nf_ton_iot_v2`), Dirichlet alpha 0.5, client validation share 0.2, seed 42 |
 | `datasets` | per dataset: `benign_class`, `flip_source_class`, optional `max_rows_per_class` (200,000), backdoor `trigger_feature_idx` and `trigger_values` |
 | `attack` | `attacker_ratio` (0 by default), `attack_start_round` 11, `attack_type`, backdoor trigger settings, `lie_z_clip` 2.0, `label_flip_rate` 1.0, `sign_flip_scale` 1.0. The backdoor trigger (`trigger_feature_idx`, `trigger_values`) is set per dataset under `datasets` |
@@ -117,14 +117,14 @@ Client config keys: `device`, `local_epochs`, `lr`, `weight_decay`, `num_classes
 | `evaluation_pipeline.py` | `summarise()` reads every finished run of the current dataset and writes `summary.csv`: per strategy and setting, the mean over seeds of macro F1 (last 5 rounds), accuracy, macro precision and recall, weighted F1, false-positive rate, backdoor success rate, and the share of attackers and of honest clients flagged. `plot_f1_curves()` writes one macro-F1-per-round plot per setting |
 
 ## 9. Running experiments
-- `run_experiments.py --suite <suite>`: the experiment runner. Suites: `baseline` (centralized), `clean` (all 15 strategies, no attackers), `sanity` (`fedavg_uniform`, each attack at 30%), `main` (6 baselines + `robust`, `perclass`, `perclass_ae`; each attack; 10/30/50%), `ablation` (the other defences at 30%), `sensitivity` (`fedavg_uniform`, `robust`, `perclass` at 30% attackers, one setting changed at a time: Dirichlet alpha 0.1 / 0.3 / 1.0, EMA momentum, temperature, MAD threshold, label-flip rate, which class is relabelled, sign-flip scale; choose with `--studies`). Options `--datasets`, `--seeds`, `--attacks`, `--ratios`, `--studies`. Each run is its own process; finished runs are skipped. Files are named `<kind>_<strategy>_<attack>_<NN>pct_s<seed>.csv`.
+- `run_experiments.py --suite <suite>`: the experiment runner. Suites: `baseline` (centralized), `clean` (all 15 strategies, no attackers), `sanity` (`fedavg_uniform`, each attack at 30%), `main` (6 baselines + `robust`, `perclass`, `perclass_ae`; each attack; 10/30/50%), `ablation` (the other defences at 30%), `sensitivity` (`fedavg_uniform`, `robust`, `perclass` at 30% attackers, one setting changed at a time: Dirichlet alpha 0.1 / 0.3 / 1.0, EMA momentum, temperature, MAD threshold, label-flip rate, which class is relabelled, sign-flip scale, BatchNorm and gradient clipping; choose with `--studies`). Options `--datasets`, `--seeds`, `--attacks`, `--ratios`, `--studies`. Each run is its own process; finished runs are skipped. Files are named `<kind>_<strategy>_<attack>_<NN>pct_s<seed>.csv`.
 - `tests/test_50_client_simulation.py`: a command-line runner using Flower's Ray simulation, for `fedavg` and `robust` only. Writes a folder per run with `rounds.csv`, class and family metrics, confusion matrices, `summary.json`. Needs Ray, which is not installed: on the new datasets it has only been checked up to the point where Ray starts.
 - `run_refined_queue.py`, `run_gpu_queue.ps1`: a campaign for the Ray runner. Its label-flip targets are the current dataset's classes, and it writes to `artifacts/<dataset>/results/<date>/`.
 
 The two runners start, attack and score differently, so their numbers cannot be compared.
 
 ## 10. Tests
-`python -m pytest` runs 146 tests on synthetic data. `tests/conftest.py` holds shared fixtures and excludes the Ray runner. Only `test_labels.py` reads a real shard, read-only.
+`python -m pytest` runs 148 tests on synthetic data. `tests/conftest.py` holds shared fixtures and excludes the Ray runner. Only `test_labels.py` reads a real shard, read-only.
 
 ## 11. History
 - April to July 2026: built on CIC-IDS2017, then CSE-CIC-IDS2018.

@@ -111,6 +111,7 @@ def run_centralized_training():
             hidden_dims=cfg["hidden_dims"],
             num_classes=num_classes,
             dropout_rate=cfg["dropout_rate"],
+            normalization=CONFIG["model"]["normalization"],
         ).to(device)
         total_params = sum(p.numel() for p in model.parameters())
         print(f"[Model]   Hidden dims: {cfg['hidden_dims']}  |  Parameters: {total_params:,}")

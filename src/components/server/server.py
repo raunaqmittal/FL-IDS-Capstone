@@ -24,6 +24,7 @@ def get_initial_parameters(seed: Optional[int] = None) -> Parameters:
             hidden_dims=model_cfg["hidden_dims"],
             num_classes=model_cfg["num_classes"],
             dropout_rate=model_cfg["dropout_rate"],
+            normalization=model_cfg["normalization"],
         )
 
         return ndarrays_to_parameters(get_model_parameters(model))
@@ -53,6 +54,7 @@ def server_evaluate_fn(
             hidden_dims=model_cfg["hidden_dims"],
             num_classes=model_cfg["num_classes"],
             dropout_rate=model_cfg["dropout_rate"],
+            normalization=model_cfg["normalization"],
         )
         set_model_parameters(model, parameters_to_ndarrays(parameters))
         model.eval()

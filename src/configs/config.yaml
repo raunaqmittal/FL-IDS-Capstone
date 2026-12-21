@@ -10,6 +10,7 @@ model:
   hidden_dims: [256, 128, 64]
   num_classes: 15             # placeholder: overwritten by meta.json
   dropout_rate: 0.2
+  normalization: "layernorm"  # "layernorm" (default) or "batchnorm"
 
 # ─── Federated Learning ──────────────────────────────────────────
 federated:
@@ -19,6 +20,7 @@ federated:
   local_epochs: 3             # 3 epochs per round for stable convergence
   learning_rate: 0.001        # Adam default
   batch_size: 512             # RTX 3050Ti: larger batches = better GPU utilisation for tiny MLP
+  gradient_clip_norm: null    # clip each client's gradient to this norm during local training (null = off)
 
 # ─── Data Partitioning ───────────────────────────────────────────
 data:

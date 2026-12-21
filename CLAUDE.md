@@ -109,7 +109,7 @@ artifacts/
 ## Aarush's work
 Merged through pull request #5 (2026-12-21). `client.py` is his version (multi-class label flip with `source_classes` and `label_flip_rate`, confusion-matrix `evaluate()`) plus our fixes. `aggregator.py` has his constructor overrides and `client_detection.csv` telemetry. His Ray runner is `tests/test_50_client_simulation.py`.
 
-The main runner (`training_pipeline.py`) has its own versions of these: a `seed` argument, `metrics<suffix>.csv` (per-class table), `client_detection<suffix>.csv` (every one of our defences) and an `asr` column for backdoor runs. Not used: his run folders.
+The main runner (`training_pipeline.py`) has its own versions of these: a `seed` argument, `metrics<suffix>.csv` (per-class table), `client_detection<suffix>.csv` (every one of our defences) and an `asr` column for backdoor runs. Also taken from his campaign: BatchNorm and gradient clipping as settings (`model.normalization`, `federated.gradient_clip_norm`), tried by the `training` sensitivity study. Not used: his run folders and per-family metrics.
 
 The Ray scripts were pointed at the per-dataset folders on 2026-12-21: results go to `artifacts/<dataset>/results/<date>/`, label-flip families are the dataset's own classes, and the paper scripts read the newest dated folder. The paper scripts still contain IDS2018 family lists and are untested on the new datasets.
 
@@ -149,10 +149,10 @@ Remove an entry once it is fixed.
 8. **Each client's validation split (20% of its rows) is used only by the Ray runner.** Adding it to training was measured with a centralized model (8 epochs, 2 seeds, scored on `val_set.npz`): macro F1 changed by +0.018 and +0.003 on `nf_ton_iot_v2` and -0.003 and +0.001 on `ciciot2023`, which is within seed noise, so the split was kept.
 9. **The backdoor's norm rescaling is nearly a no-op:** it rescales the whole poisoned model to the norm of the global model, and the two are almost equal. It is a plain data-poisoning backdoor, not a boosted one. Triggers are set per dataset in `config.yaml`.
 10. **The Ray campaign scripts are untested on the new datasets** (Ray is not installed), and the three paper scripts still contain IDS2018 family lists.
-11. **Local clutter, git-ignored:** a 2.5 GB torch installer in the repo root, about 320 log files in `src/logs/`, and a `venv` that still points at the old folder `Videos\FL IDS` (it works only when commands are run from the repo root).
+11. **Local clutter, git-ignored:** a 2.5 GB torch installer in the repo root (kept on purpose, it may be needed for a reinstall) and a `venv` that still points at the old folder `Videos\FL IDS` (it works only when commands are run from the repo root).
 
 ## Tests
-`python -m pytest` is safe and green (146 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
+`python -m pytest` is safe and green (148 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
 
 Every run of any `src` code creates a log file in `src/logs/`; delete the ones you create.
 
@@ -166,7 +166,7 @@ python -m pytest -q
 # Experiments on both datasets (long). Finished runs are skipped. Suites: baseline, clean, sanity, main, ablation, sensitivity
 python run_experiments.py --suite sanity
 python run_experiments.py --suite main --seeds 42 43 44 --attacks label_flip lie
-python run_experiments.py --suite sensitivity --studies alpha defence     # studies: alpha, defence, flip_rate, flip_class, sign_scale
+python run_experiments.py --suite sensitivity --studies alpha defence     # studies: alpha, defence, flip_rate, flip_class, sign_scale, training
 # Summary table (accuracy, precision, recall, F1, detection rates) and plots for the current dataset
 python -m src.pipelines.evaluation_pipeline
 # One experiment by hand

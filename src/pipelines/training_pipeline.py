@@ -49,7 +49,9 @@ def _make_client(cid: int, is_poisoned: bool, model_cfg: dict, fed_cfg: dict, at
     X_train, y_train, X_val, y_val = load_partition(cid, data_dir=CONFIG["data"].get("partition_dir"))
 
     batch_size = fed_cfg["batch_size"]
-    train_loader = make_dataloader(X_train, y_train, batch_size=batch_size, shuffle=True)
+    # BatchNorm cannot train on a batch of one row, so a leftover last batch is dropped for it.
+    drop_last = model_cfg["normalization"] == "batchnorm"
+    train_loader = make_dataloader(X_train, y_train, batch_size=batch_size, shuffle=True, drop_last=drop_last)
     val_loader = make_dataloader(X_val, y_val, batch_size=batch_size, shuffle=False)
 
     model = MLPClassifier(
@@ -57,6 +59,7 @@ def _make_client(cid: int, is_poisoned: bool, model_cfg: dict, fed_cfg: dict, at
         hidden_dims=model_cfg["hidden_dims"],
         num_classes=model_cfg["num_classes"],
         dropout_rate=model_cfg["dropout_rate"],
+        normalization=model_cfg["normalization"],
     )
 
     client_config = {
@@ -66,6 +69,7 @@ def _make_client(cid: int, is_poisoned: bool, model_cfg: dict, fed_cfg: dict, at
         "weight_decay": 1e-5,
         "num_classes": model_cfg["num_classes"],
         "weight_cap": 10.0,
+        "gradient_clip_norm": fed_cfg["gradient_clip_norm"],
         "is_poisoned": is_poisoned,
         "seed": seed,
         "attack_type": attack_cfg["attack_type"],
@@ -280,6 +284,7 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust", seed
             hidden_dims=model_cfg["hidden_dims"],
             num_classes=model_cfg["num_classes"],
             dropout_rate=model_cfg["dropout_rate"],
+            normalization=model_cfg["normalization"],
         )
         set_model_parameters(final_model, global_params)
         save_path = MODELS_DIR / f"fl_global_model{results_suffix}.pth"

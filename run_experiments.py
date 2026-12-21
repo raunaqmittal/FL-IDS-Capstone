@@ -54,7 +54,12 @@ DEFENCE_SETTINGS = {                     # config key: (short tag, values to try
 }
 FLIP_RATES = [0.25, 0.5, 0.75]           # share of the source class an attacker relabels (default 1.0)
 SIGN_SCALES = [0.5, 2.0, 5.0, 10.0]      # size of the sign-flipped update (default 1.0)
-STUDIES = ["alpha", "defence", "flip_rate", "flip_class", "sign_scale"]
+TRAINING_OPTIONS = {                     # tag: settings changed (defaults: LayerNorm, no gradient clipping)
+    "batchnorm": {"model": {"normalization": "batchnorm"}},
+    "gradclip1.0": {"federated": {"gradient_clip_norm": 1.0}},
+    "batchnormgradclip1.0": {"model": {"normalization": "batchnorm"}, "federated": {"gradient_clip_norm": 1.0}},
+}
+STUDIES = ["alpha", "defence", "flip_rate", "flip_class", "sign_scale", "training"]
 
 RUN_CODE = """
 from src.configs.config import CONFIG
@@ -77,7 +82,7 @@ def job(strategy: str, attack: str, ratio: float, seed: int, tag: str = "", over
 
 
 def sensitivity_jobs(seeds: list, classes: list, attack: str = "label_flip") -> list:
-    """One job per (study value, strategy, seed). `attack` is used by the alpha and defence studies."""
+    """One job per (study value, strategy, seed). `attack` is used by the alpha, defence and training studies."""
     defences = [s for s in SENSITIVITY_STRATEGIES if s != "fedavg_uniform"]
     attack_classes = [i for i, name in enumerate(classes) if "benign" not in name.lower()]
     jobs = []
@@ -94,6 +99,8 @@ def sensitivity_jobs(seeds: list, classes: list, attack: str = "label_flip") -> 
             for scale in SIGN_SCALES:
                 jobs.append(job(strategy, "sign_flip", 0.3, seed, f"signscale{scale}",
                                 {"attack": {"sign_flip_scale": scale}}, "sign_scale"))
+            for tag, overrides in TRAINING_OPTIONS.items():
+                jobs.append(job(strategy, attack, 0.3, seed, tag, overrides, "training"))
         for strategy in defences:               # plain averaging has no defence settings
             for key, (short, values) in DEFENCE_SETTINGS.items():
                 for value in values:

@@ -124,3 +124,28 @@ def test_attack_strength_settings_reach_the_client(monkeypatch):
     assert seen["dir"] == "some/alpha/folder"
     assert client.config["label_flip_rate"] == 0.25
     assert client.config["sign_flip_scale"] == 5.0
+
+
+def test_normalization_and_gradient_clipping_come_from_config(monkeypatch):
+    import torch.nn as nn
+    import src.pipelines.training_pipeline as tp
+    from src.configs.config import CONFIG
+
+    def fake_load(cid, data_dir=None):
+        X = np.zeros((8, CONFIG["model"]["input_dim"]), dtype=np.float32)
+        return X, np.zeros(8, dtype=np.int64), X, np.zeros(8, dtype=np.int64)
+
+    monkeypatch.setattr(tp, "load_partition", fake_load)
+    layernorm_arrays = len(parameters_to_ndarrays(server.get_initial_parameters(1)))
+    default_client = tp._make_client(0, False, CONFIG["model"], CONFIG["federated"], CONFIG["attack"])
+    assert default_client.gradient_clip_norm is None
+    assert not any(isinstance(m, nn.BatchNorm1d) for m in default_client.model.modules())
+
+    monkeypatch.setitem(CONFIG["model"], "normalization", "batchnorm")
+    monkeypatch.setitem(CONFIG["federated"], "gradient_clip_norm", 1.0)
+    client = tp._make_client(0, False, CONFIG["model"], CONFIG["federated"], CONFIG["attack"])
+
+    assert client.gradient_clip_norm == 1.0
+    assert any(isinstance(m, nn.BatchNorm1d) for m in client.model.modules())
+    assert client.train_loader.drop_last            # BatchNorm cannot train on a last batch of one row
+    assert len(parameters_to_ndarrays(server.get_initial_parameters(1))) > layernorm_arrays   # running statistics
