@@ -109,21 +109,25 @@ Not yet used by the main runner (`training_pipeline.py`): his evaluation, teleme
 ## Docs folder
 When a doc and the code disagree, trust the code and `config.yaml`.
 
-| File in `docs/` | Read it for | Status |
-|---|---|---|
-| `context.md` | Detailed module-by-module reference | Written for IDS2018 before the Dec 2026 changes: datasets, data pipeline, attacks and settings are out of date |
-| `approach_pipeline_analysis.md` | How each MSFT stage works, planned experiments | Current design; "expected results" are predictions |
-| `deep_paper_analysis.md` | Comparison with 10 related papers | Current; says norm clipping is missing, but it was added |
-| `deep_paper_analysis_1`, `paper_analysis_1`, `paper_analysis_2` | Earlier paper notes | Background |
-| `novelty_implementation_plan.md` | Why MSFT is novel, ablation reasoning | Plan, already implemented (root copy is a shorter version) |
-| `ProjectOverview.md` | Original blueprint and the 3 gaps | Names the old 2017 dataset |
-| `experiment_results_analysis.md` | First attack results | **Old 2017 dataset** |
-| `baseline_model_analysis.md` | Centralized baseline | **Old 2017 dataset** (57 features, 27 classes) |
-| `final_experiment_plan.md` | June experiment plan | **Old 2017 dataset** |
-| `Byzantine-Robust FL for IoT IDS (latest research).md` | Gemini report (Dec 2026): dataset choice, comparable papers, pipeline upgrades | Current, but several cited preprints are unverified ("RepGuard" could not be found) |
-| `gemini researches/` | Long literature reviews and the research prompt | Background |
+```
+docs/
+  context.md, ProjectOverview.md, approach_pipeline_analysis.md   living docs: keep these up to date
+  research/     paper analyses and Gemini reports (reference, rarely edited)
+  archive/      old plans and results from the IDS2017/IDS2018 period (do not update)
+```
 
-`README.md` is a good overview, but its "beats SOTA" claims and expected ranking are not backed by results.
+| File | Read it for | Status |
+|---|---|---|
+| `context.md` | Detailed module-by-module reference | Current (rewritten 2026-12-21) |
+| `ProjectOverview.md` | What we build, the 3 problems, what is and is not novel | Current (rewritten 2026-12-21) |
+| `approach_pipeline_analysis.md` | Each defence step, known weaknesses, planned changes, experiment plan | Current (rewritten 2026-12-21) |
+| `research/Byzantine-Robust FL for IoT IDS (latest research).md` | Gemini report (Dec 2026): dataset choice, comparable papers, pipeline upgrades | Current, but several cited preprints are unverified ("RepGuard" could not be found) |
+| `research/deep_paper_analysis.md` | Comparison with 10 related papers | Says norm clipping is missing (it was added); credits LIE to the wrong paper |
+| `research/dataset_and_pipeline_research_prompt.md` | The prompt that produced the Gemini report | Reference |
+| `research/gemini/` | Earlier long literature reviews | Background |
+| `archive/` | `experiment_results_analysis`, `baseline_model_analysis`, `final_experiment_plan`, `novelty_implementation_plan`, earlier paper notes | **Old IDS2017/IDS2018 setup** |
+
+`README.md` was rewritten on 2026-12-21 and makes no result claims. When the method or datasets change, update the three living docs and `README.md` together.
 
 ## Known issues (checked 2026-12-21)
 Remove an entry once it is fixed.

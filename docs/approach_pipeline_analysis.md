@@ -1,108 +1,68 @@
-# MSFT Approach & Pipeline Analysis
+# Defence pipeline: how it works, what is weak, what is planned
 
-This document provides a deep, structured analysis of the Multi-Stage Final-Layer Triage (MSFT) approach implemented in our FL-IDS system. It breaks down the entire pipeline component by component, explaining both the intuitive "simple terms" concept and the underlying technical mathematics, followed by a comprehensive experiment plan.
+> Last updated: 2026-12-21. Describes the code as it is now. Planned changes are marked **Planned** and are not implemented.
 
----
+## 1. The pipeline in one paragraph
+Each round the server receives 20 client models. It never trusts them equally. It limits how large any update can be, scores each client by how well its final layer agrees with the others, remembers that score over time, and gives low-scoring clients less weight in the average. No client can take more than a fixed share.
 
-## 1. Overall Pipeline Architecture
+## 2. Steps (AL-CMT, strategy key `robust`)
+Code: `src/components/server/aggregator.py`.
 
-**In Simple Terms:**
-Instead of blindly trusting all clients (like FedAvg) or running heavy security checks on the entire AI model (which is too slow), our approach only looks at the very last layer of the AI model. It puts clients through a series of "gates." First, we stop any client trying to shout too loudly (clipping). Next, we see who is pointing in the wrong direction compared to the crowd (Cosine+MAD). If a client looks suspicious, we put them under a microscope (SVD). Finally, we track their reputation over time (EMA) and give them a voting weight based on how much we trust them, but we never let any small group have too much power (Capped Simplex).
+| Step | Function | What it does | Why |
+|---|---|---|---|
+| 1 | `clip_to_median_norm` | Shrinks any update larger than the round's median size | Cosine similarity ignores size, so an attacker could otherwise send a huge update |
+| 2 | `extract_final_layer`, `compute_layer_wise_cosine_similarity` | Takes the final layer's weights and compares every pair of clients | Early layers differ between honest clients with different traffic; the final layer is where a label attack must show |
+| 3 | `compute_mad_scores` | For each client: median similarity to the others, turned into a robust z-score | The median and MAD are not thrown off by a few extreme clients |
+| 4 | `update_ema` | Reputation = 0.9 x old reputation + 0.1 x new score. Scores below -3 count as -3 | Memory across rounds; the floor stops one bad round ruining a client |
+| 5 | `temperature_scaled_softmax` | Turns reputations into weights that sum to 1 | Soft weighting, not accept/reject |
+| 6 | `project_capped_simplex` | No client may exceed 1/(K - f), with f = 30% of K | Limits the damage any single client can do |
+| 7 | weighted average | Combines all layers of all models with those weights | Produces the new global model |
 
-**Technical Details:**
-The MSFT (`TriageAggregator`) operates purely on the server-side during `aggregate_fit`. It processes a list of client weight updates (NumPy arrays) through a 5-stage pipeline:
-1. **Norm Clipping (Stage 0):** Bound gradient magnitudes.
-2. **Initial Scoring (Stage 1):** O(K²) pairwise Cosine Similarity + Median Absolute Deviation (MAD) on the final layer.
-3. **Triage & Refinement (Stage 2):** Truncated SVD anomaly scoring, but *strictly* applied only to the subset of clients where MAD < threshold.
-4. **Trust & Projection (Stage 3):** Exponential Moving Average (EMA) of scores mapped through a temperature-scaled Softmax, then bounded via a Capped Simplex projection.
-5. **Aggregation (Stage 4):** Final convex combination of the full model weights.
+Settings are in `config.yaml` under `defense`.
 
----
+## 3. MSFT (strategy key `triage`)
+Code: `triage_scores()` in `src/components/server/triage_aggregator.py`.
 
-## 2. Component-by-Component Breakdown
+After step 3, clients scoring below -2 are "suspicious". If there are at least two, the server runs an SVD on only their final-layer vectors. Each suspicious client loses up to 2 more points, in proportion to how strongly it lines up with the group's main direction. A suspicious client can only lose score, never gain.
 
-### Stage 0: Median L2-Norm Clipping (FLAME, USENIX 2022)
-**Simple Terms:** 
-Attackers sometimes multiply their malicious update by a huge number (like 100x) so that when the server averages the models, the attacker's update completely overwrites the good clients. We stop this by looking at the "size" of everyone's update and forcing anyone who is above average to shrink down to the middle size.
+## 4. Other strategies
+- `ssfg`: AL-CMT with an SVD filter applied to all clients' final layers before step 2.
+- `full_model_cosine`: AL-CMT scoring the whole model. Ablation for the "final layer only" choice.
+- `final_no_simplex`: AL-CMT without step 6. Ablation for the cap.
+- Baselines: `fedavg`, `fedavg_uniform`, `trimmed_mean`, `krum`, `geomed`, `layerwise_cosine_krum`, `hra`.
 
-**Technical Details:** 
-- **Mechanism:** We compute the L2-norm of the fully concatenated parameter vector for each client. We find the median norm across the cohort. If a client's norm exceeds the median, their entire update is scaled down by `median / client_norm`. 
-- **Why it's here:** Cosine similarity (used in Stage 1) only measures the *angle* of the update, not the *magnitude*. Without clipping, a Constrain-and-Scale attacker can bypass cosine defenses. 
+Our defences give every client the same starting weight, while `fedavg` weights by data size. Compare our defences against `fedavg_uniform`, otherwise the comparison mixes two effects.
 
-### Stage 1: Final-Layer Cosine Similarity + MAD Scoring
-**Simple Terms:** 
-Different IoT devices have different normal traffic (Non-IID data), so their updates will naturally look a bit different. If we compare the whole model, good clients might look like attackers. Instead, we only compare the very last part of the model (the classification head). We measure the angle between everyone's updates (Cosine). Then, we use a robust statistical tool (MAD) to find the "middle of the pack" and flag anyone who is too far away from it.
+## 5. Known weaknesses
 
-**Technical Details:**
-- **Mechanism:** Extract only the final weight matrix. Compute pairwise cosine distances using `scipy.spatial.distance.pdist`.
-- **MAD (Median Absolute Deviation):** Calculate the sum of similarities for each client. Let these be $S_i$. We compute $Z_i = (S_i - \text{median}(S)) / \text{MAD}(S)$. 
-- **Advantage over HRA:** HRA (2026) uses static distance thresholds which must be manually tuned per dataset. MAD Z-scores are self-normalizing, adapting dynamically to the cohort's natural variance.
+1. **Label flipping is barely detected.** In the old runs AL-CMT flagged about 2% of label-flipping clients. Likely reason: a flip changes only two rows of the final layer (the attacked class and the benign class). Flattening all rows into one vector hides that change among the unaffected rows.
+2. **Honest clients get flagged.** About 10% of honest clients were flagged in clean rounds in the old runs, because clients holding rare classes send unusual but honest updates.
+3. **MSFT looks in the wrong place for label flippers.** Its SVD stage only examines clients that already failed step 3. Label flippers pass step 3.
+4. **The reputation floor limits MSFT.** Any score below -3 counts as -3, so the extra penalty only matters for clients scoring between -2 and -3.
+5. **Only the final layer is checked.** An attacker who knows this could poison hidden layers and keep the final layer clean.
+6. **Half or more attackers in a round cannot be handled.** With 20 of 50 clients sampled, the chance that at least 10 sampled clients are malicious is 1.4% at 30% attackers, 18.8% at 40% and 61.3% at 50%. In those rounds the median itself is controlled by attackers. This is a limit of any method that has no server data.
 
-### Stage 2: SVD Hybrid on Suspicious Subset (Extends DnC, NDSS 2021)
-**Simple Terms:** 
-Some advanced attackers (like the LIE attack) know how to trick the MAD math to stay just barely inside the "normal" range. To catch them, if the MAD score says a client is even slightly suspicious, we isolate that group and use a heavy-duty mathematical microscope (SVD) to look for hidden malicious patterns. We don't use this microscope on everyone because it's computationally expensive.
+Weaknesses 1 and 2 were measured before the December 2026 fixes, on the old dataset. They must be measured again.
 
-**Technical Details:**
-- **Mechanism:** Filter clients where $Z_i < \text{soft\_threshold}$. On this subset matrix $M_{sub}$, perform SVD: $U, \Sigma, V^T = \text{SVD}(M_{sub})$.
-- **Hybrid Score:** We calculate a projection score measuring alignment with the top left-singular vector: $P_i = 1 - (|U_{i,0}| / \max(|U_{*,0}|))$. 
-- **Blending:** The final score for suspicious clients is a blend: `0.6 * re_MAD + 0.4 * P_i`.
-- **Advantage:** SVD identifies the primary axis of variation in the suspicious subset (likely the attack vector). By blending it, we catch variance-optimized attacks (LIE) that evade 1D statistical bounds.
+## 6. Planned changes
+Source: the December 2026 literature review in `research/`. None of these is implemented.
 
-### Stage 3: EMA Reputation + Capped Simplex Projection
-**Simple Terms:** 
-A client shouldn't be banned forever if they send one weird update (which happens naturally in wireless IoT). Instead, we keep a running "credit score" (EMA). When converting this credit score into voting power, we use a strict cap. If 20 clients are voting, we mathematically guarantee that no single client (or small cartel) can ever hold more than, say, 10% of the total voting power, even if they have perfect credit.
+| # | Change | Targets weakness | Based on |
+|---|---|---|---|
+| 1 | **Planned:** score each class row of the final layer separately and use the worst one | 1, 3 | LFighter (Neural Networks 2023) |
+| 2 | **Planned:** average each update with its nearest neighbours before scoring | 2 | Nearest Neighbor Mixing (ICML 2023) |
+| 3 | **Planned:** lower reputation fast and raise it slowly; give flagged clients zero weight | trust-then-strike attacks | Several 2025-2026 preprints; needs an experiment, because it removes the floor in step 4 |
+| 4 | **Planned:** state the breakdown point in the paper using the numbers in weakness 6 | 6 | Standard result |
 
-**Technical Details:**
-- **EMA:** $R_{i, t} = \rho R_{i, t-1} + (1-\rho) Z_{i, t}$. Adds temporal memory, defeating Adaptive Mimicry attackers who act benign to build trust before striking.
-- **Softmax:** Map unbounded EMA scores to a probability distribution using temperature scaling: $w_i = \exp(R_i / \tau) / \sum \exp(R_j / \tau)$.
-- **Capped Simplex:** Project $w$ onto a bounded simplex where $0 \le w_i \le \frac{1}{K-f}$, where $f$ is the estimated number of Byzantine clients. Solved in $O(K \log K)$ via a continuous Lagrange multiplier binary search.
+Change 1 would replace the SVD stage as the main contribution. Not planned for now: per-layer and frequency-domain checks, and time-series filtering.
 
----
+## 7. Experiment plan
+Nothing below has been run on the new datasets.
 
-## 3. Comprehensive Experiment & Testing Plan
-
-Our goal is to prove that MSFT achieves State-of-the-Art (SOTA) performance. We measure this primarily via **Macro F1** (classification performance on minority attack classes) and **Attack Success Rate (ASR)** (how often a backdoor succeeds).
-
-### Experiment 1: Clean Baseline (Sanity Check)
-* **What to run:** 0% attackers across all strategies (FedAvg, HRA, Layerwise Krum, MSFT).
-* **Goal:** Prove that MSFT does not hurt the model when there are no attackers.
-* **Target Metric:** Macro F1 should be within ~1% of FedAvg.
-
-### Experiment 2: The "Constrain-and-Scale" Backdoor
-* **What to run:** Backdoor attack with `scale_to_benign_norm=False` (Attacker amplifies norm by 50x) vs `scale_to_benign_norm=True` (Attacker hides within benign norm).
-* **Component Tested:** Stage 0 (Median L2-Norm Clipping).
-* **Expected Result:** Without clipping, FedAvg ASR goes to 100%. With clipping, ASR should drop to near 0%. MSFT should survive both.
-* **Target Metric:** Low ASR (< 5%).
-
-### Experiment 3: Label-Flipping Sweep (Standard Byzantine)
-* **What to run:** `label_flip` attack at 10%, 30%, and 50% attacker ratios.
-* **Component Tested:** Stage 1 (Cosine + MAD) and Stage 4 (Capped Simplex).
-* **Expected Result:** As attackers hit 50%, Krum and TrimmedMean will collapse. HRA and MSFT should survive. MSFT should beat HRA because HRA's static thresholds will struggle with Non-IID variance.
-* **Target Metric:** Maintain Macro F1 > 0.65 even at 30% attackers.
-
-### Experiment 4: Min-Max and Min-Sum Attacks (NDSS 2021)
-* **What to run:** `min_max` and `min_sum` attacks. These are agnostic attacks designed specifically to defeat clustering (Cosine) defenses.
-* **Component Tested:** Stage 1 + Stage 2.
-* **Expected Result:** Standard Krum/GeoMed will degrade. MSFT's Stage 2 SVD Hybrid should detect the tightly clustered adversarial vectors that Min-Sum creates.
-* **Target Metric:** MSFT Macro F1 > GeoMed / LayerwiseCosineKrum Macro F1.
-
-### Experiment 5: The LIE Attack (FedLAW, ICLR 2026)
-* **What to run:** `lie` attack with `lie_z_clip=2.0`. LIE injects `mean + z*std` to perfectly evade variance-based scoring (like pure MAD).
-* **Component Tested:** Stage 2 (SVD Projection).
-* **Expected Result:** Pure MAD (Variant A) might fail here. MSFT's Stage 2 applies SVD to the suspicious subset. The LIE perturbation creates a massive principal component in the SVD, causing the projection score to plummet and catch the attacker.
-* **Target Metric:** MSFT survives with High F1; Variant A (robust) degrades.
-
-### Experiment 6: Adaptive Mimicry / Trust-then-Strike (HRA 2026)
-* **What to run:** `trust_then_strike` attack (`trust_rounds=5`, `strike=min_max`).
-* **Component Tested:** Stage 3 (EMA Reputation).
-* **Expected Result:** Stateless defenses (GeoMed, Krum, TrimmedMean) will be instantly compromised on round 6. EMA will delay the compromise, and because the strike is harsh, the EMA score will crash rapidly in round 6/7, restricting the attacker's voting weight via the simplex cap.
-* **Target Metric:** Minimal F1 drop during the strike rounds.
-
-### Experiment 7: Ablation Study
-* **What to run:** Run the hardest attack (e.g., 30% `min_max` or `lie`) on MSFT (`triage`), Variant A (`robust`), `full_model_cosine`, and `final_no_simplex`.
-* **Goal:** Prove every stage of MSFT is mathematically necessary.
-* **Expected Result:** 
-  - `full_model_cosine` fails due to Non-IID diversity.
-  - `final_no_simplex` fails because attackers monopolize the softmax without the simplex cap.
-  - Variant A (`robust`) performs well but fails on `lie`.
-  - MSFT (`triage`) wins globally.
+- **Datasets:** `nf_ton_iot_v2` for everything; `ciciot2023` for the headline comparisons.
+- **First:** a centralized baseline per dataset, to know the ceiling.
+- **Attack check:** each attack must clearly hurt `fedavg_uniform` at 30% attackers. Drop or retarget any that does not.
+- **Main comparison:** all strategies, each attack, 10% / 30% / 50% attackers, at least 5 seeds.
+- **Report:** macro F1 (mean and spread over the last rounds), recall on the attacked class, attack success rate, the share of malicious clients flagged, and the share of honest clients wrongly flagged.
+- **Ablations:** final layer vs whole model, with and without the cap, with and without the new per-class scoring.
+- **Sensitivity:** Dirichlet alpha 0.1 / 0.3 / 1.0, and the main defence settings.

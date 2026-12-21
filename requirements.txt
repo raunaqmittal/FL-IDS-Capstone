@@ -14,6 +14,7 @@ scipy>=1.12.0                   # pdist/squareform cosine similarity, truncated 
 
 # ─── Data Processing ─────────────────────────────────
 pandas>=2.2.0                   # Loading & preprocessing CIC-IDS2017 CSVs
+pyarrow>=15.0.0                 # Reading and writing the raw dataset parquet files
 scikit-learn>=1.4.0             # StandardScaler, F1-score, confusion matrix, SMOTE
 kagglehub>=0.3.0                # Auto-download Kaggle datasets (CSE-CIC-IDS2018)
 
