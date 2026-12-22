@@ -6,11 +6,11 @@ from flwr.common import Code, FitRes, Status, ndarrays_to_parameters, parameters
 from src.components.server import aggregator as agg
 from src.components.server.aggregator import RobustFLIDSStrategy
 from src.components.server.ablation_aggregators import FullModelCosineAggregator, FinalLayerNoSimplexAggregator
-from src.components.server.perclass_aggregator import PerClassAggregator
+from src.components.server.perclass_aggregator import PerClassAggregator, FlipPairAggregator
 from src.components.server.baselines import LayerwiseCosineKrumBaseline, cosine_krum_scores
 from tests.conftest import Proxy, model_ndarrays
 
-COSINE_DEFENCES = [RobustFLIDSStrategy, PerClassAggregator, FullModelCosineAggregator, FinalLayerNoSimplexAggregator]
+COSINE_DEFENCES = [RobustFLIDSStrategy, PerClassAggregator, FlipPairAggregator, FullModelCosineAggregator, FinalLayerNoSimplexAggregator]
 CLIENTS = 8
 
 

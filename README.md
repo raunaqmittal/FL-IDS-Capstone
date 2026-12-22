@@ -21,6 +21,7 @@ A final-year capstone and research project. 50 simulated IoT gateways train a sm
 
 Every other defence of ours changes only step 2-3, the scoring:
 - **Per-class** (`perclass`): scores each class row of the final layer separately and judges a client by its worst row. `perclass_ae` does the same with an autoencoder in place of cosine similarity.
+- **Flip-pair** (`flippair`): looks for the two marks a label flipper leaves on the final layer for the class it relabels: its row for that class sits in a tight group that goes against the other clients, and another of its rows is pulled toward that class.
 - **MSFT** (`triage`): clients with a low score get an extra penalty based on an SVD of their final-layer vectors.
 - **Autoencoder** (`ae`) and **SSFG** (`ssfg`): an autoencoder, or an SVD filter, in place of plain cosine similarity.
 
@@ -47,6 +48,7 @@ Choose a dataset with `data.dataset` in [src/configs/config.yaml](src/configs/co
 | `hra` | Hybrid Reputation Aggregation, a recent competitor |
 | `robust` | AL-CMT (ours) |
 | `perclass`, `perclass_ae` | Ours: AL-CMT scored per class row, with cosine similarity or an autoencoder |
+| `flippair` | Ours: AL-CMT with a score aimed at label flipping, and a weight cap that keeps weight ratios |
 | `triage` | MSFT (ours): AL-CMT plus the SVD penalty |
 | `ssfg` | Ours: AL-CMT with an SVD filter on all clients |
 | `ae` | Ours: AL-CMT with an autoencoder in place of cosine similarity |

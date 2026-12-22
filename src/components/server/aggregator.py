@@ -123,6 +123,29 @@ def project_capped_simplex(values: np.ndarray, cap_t: float) -> np.ndarray:
     return weights
 
 
+def cap_keeping_ratios(values: np.ndarray, cap: float) -> np.ndarray:
+    """
+    Weights that sum to 1 with none above `cap`. What is cut off the largest weights is shared
+    among the other clients in proportion to their own weight, so a client with a tiny weight
+    stays tiny. (project_capped_simplex shares it out equally instead, which hands weight back
+    to clients with a low reputation.)
+    """
+    if cap * len(values) <= 1.0:               # too few clients for the cap to hold: equal weights
+        return np.full(len(values), 1.0 / len(values))
+    weights = values / values.sum()
+    for _ in range(len(weights)):
+        capped = weights >= cap
+        if not (weights > cap + 1e-12).any():
+            break
+        weights[capped] = cap
+        left_over = 1.0 - capped.sum() * cap
+        if weights[~capped].sum() < 1e-12:      # the others have no weight to scale up: share equally
+            weights[~capped] = left_over / (~capped).sum()
+        else:
+            weights[~capped] *= left_over / weights[~capped].sum()
+    return weights / weights.sum()
+
+
 def update_ema(
     reputation: Dict[str, float],
     client_ids: List[str],

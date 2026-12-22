@@ -27,6 +27,7 @@ After step 3, clients scoring below -2 are "suspicious". If there are at least t
 
 ## 4. Other strategies
 - `perclass` (`perclass_aggregator.py`): the final layer has one row of weights per traffic class. Steps 2-3 are run on each class row separately, each client keeps its worst row score, and those are put back on the MAD scale (`worst_row_scores()`). Aimed at label flipping, which changes only a few rows.
+- `flippair` (`perclass_aggregator.py`): for every class s, a client's group mark (its row s is almost the same as its second closest client's row s, and unlike the typical client's) is multiplied by its pull mark (another of its rows moves toward class s's global row more than is usual this round). The largest product over the classes is the client's evidence; MAD turns it into a score. Its weights use `cap_keeping_ratios()`, which shares what the cap cuts off in proportion to each client's weight.
 - `perclass_ae`: the same, but an autoencoder scores each row by how badly it reconstructs it. The autoencoder trains a little every round on the rows of unflagged clients, after scoring.
 - `ae` (`ae_scorer.py`): AL-CMT with the autoencoder scoring the whole final layer instead of cosine similarity.
 - `ssfg`: AL-CMT with an SVD filter applied to all clients' final layers before step 2.

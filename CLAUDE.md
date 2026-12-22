@@ -33,6 +33,7 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 | `ssfg` | Variant C: SVD filter on all clients | `ssfg_aggregator.py` |
 | `perclass` | **Candidate main contribution** (not decided, see known issue 3): AL-CMT with cosine + MAD scored per class row of the final layer; each client judged by its worst row | `perclass_aggregator.py` |
 | `perclass_ae` | Same, with an autoencoder scoring each class row instead of cosine | `perclass_aggregator.py` |
+| `flippair` | **Best against label flip so far** (see known issue 3): AL-CMT with the flip-pair score (`flip_pair_scores()`: a tight group against the majority on one class row, plus another row pulled toward that class) and a cap that keeps weight ratios (`cap_keeping_ratios()`) | `perclass_aggregator.py` |
 | `ae` | Variant B: AL-CMT with cosine replaced by autoencoder reconstruction error | `ae_scorer.py` |
 | `hra` | HRA 2026 competitor | `hra_aggregator.py` |
 | `fedavg`, `fedavg_uniform`, `trimmed_mean`, `krum`, `geomed`, `layerwise_cosine_krum` | Baselines | `baselines.py` |
@@ -40,7 +41,7 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 
 `fedavg` weights clients by data size; our defences weight them equally, so compare defences against `fedavg_uniform`.
 
-All eight of our defences subclass `TrustAggregator` in `aggregator.py`, which runs the shared steps: take each client's update (weights minus the global model), clip it to the median update norm, score, flag, EMA, weights, then new global model = old global model + weighted average of the clipped updates. A defence only overrides `score_clients()`.
+All nine of our defences subclass `TrustAggregator` in `aggregator.py`, which runs the shared steps: take each client's update (weights minus the global model), clip it to the median update norm, score, flag, EMA, weights, then new global model = old global model + weighted average of the clipped updates. A defence only overrides `score_clients()` (`flippair` and `final_no_simplex` also override `trust_weights()`).
 
 ## Working rules
 
@@ -79,6 +80,7 @@ src/
   logs/           one log file per run (git-ignored)
 tests/            see "Tests"
 notebooks/        01 dataset overview, 02 client split, 03 results (current datasets)
+analysis/         label_flip_offline: scripts and output of the offline score tests behind `flippair` (evidence, not pipeline)
 run_experiments.py         THE experiment runner: suites baseline, clean, sanity, main, ablation, sensitivity
 run_refined_queue.py, run_gpu_queue.ps1, prepare_non_iid_partitions.py   Aarush's Ray campaign (needs Ray)
 prepare_paper_results.py, balanced_accuracy_table.py, newres.py           plot/table scripts for the Ray campaign's run folders
@@ -139,9 +141,9 @@ docs/
 ## Known issues (checked 2026-12-21)
 Remove an entry once it is fixed.
 
-1. **Results so far: clean runs and the attack sanity check only** (50 rounds, seed 42, `results/summary.csv` per dataset). No full defence-versus-attack table exists yet. Centralized test macro F1: 0.722 (`nf_ton_iot_v2`), 0.686 (`ciciot2023`). Older runs are records only: `results/old_weight_scoring/` (before defences scored updates), `results/old_30_rounds/`, and `artifacts/ids2018_old_results/` (old leaky setups).
+1. **Results so far: clean runs, the attack sanity check, and label flip for `robust`, `perclass` and `flippair`** (50 rounds, seed 42, `results/summary.csv` per dataset). No full defence-versus-attack table exists yet. Centralized test macro F1: 0.722 (`nf_ton_iot_v2`), 0.686 (`ciciot2023`). Older runs are records only: `results/old_weight_scoring/` (before defences scored updates), `results/old_30_rounds/`, and `artifacts/ids2018_old_results/` (old leaky setups).
 2. **Clean runs: the cosine defences now cost almost nothing.** Clean macro F1 (last 5 rounds, `nf_ton_iot_v2` / `ciciot2023`): `fedavg_uniform` 0.607 / 0.660, `robust` 0.604 / 0.658, `perclass` 0.602 / 0.658; they flag 0.4-3.5% of honest clients. The two autoencoder defences are lower on `nf_ton_iot_v2` (0.584-0.587) and still flag larger clients more often. Before defences scored updates, they flagged 7-15% of honest clients, mostly the largest ones.
-3. **Label flip is not defended yet.** At 30% attackers (seed 42, a before/after check kept outside the repo), `robust` flagged label flippers no more often than honest clients and gave them their full weight share; the attacked class's recall matched the undefended run. `perclass` showed a weak signal on `ciciot2023` only (attackers flagged 6.0% against 2.5% of honest clients, weight share 0.24 against 0.31). The main contribution is undecided until this is solved.
+3. **Label flip: `flippair` recovers most of the attacked class, the older defences do not.** 30% attackers, 50 rounds, attacked-class recall in the last 5 rounds (`nf_ton_iot_v2` / `ciciot2023`, `results/summary.csv`): clean 0.93 / 0.80; undefended 0.65 / 0.55 (seed 42) and 0.72 / 0.39 (seed 43); `flippair` 0.89 / 0.74 (seed 42) and 0.92 / 0.73 (seed 43); `robust` 0.69 / 0.55 and `perclass` 0.74 / 0.65 (seed 42). `flippair` cuts the attackers' weight share from 0.31 to 0.17 / 0.14 but flags only 9-26% of them: it works through the weights, not the flags. Clean macro F1 0.600 / 0.656, with 2.6% / 3.4% of honest clients flagged. Two seeds, one flipped class, one attacker share: not yet a full result. The main contribution is still undecided.
 4. **Attacks that hurt plain averaging** (`fedavg_uniform`, 30% attackers, seed 42). Label flip: attacked-class recall 0.93 to 0.65 and 0.80 to 0.55. Sign flip: macro F1 0.607 to 0.527 and 0.660 to 0.649. Min-Max (pushes against the average update): 0.607 to 0.564 and 0.660 to 0.651. Backdoor: success rate 0.96 and 0.99 with macro F1 unchanged. LIE has no clear effect on plain averaging and is kept only as a check against the defences. Min-Sum is no longer in the suites.
 5. **MSFT stage 2 only looks at clients that already failed stage 1,** so it cannot catch label flippers.
 6. **Rare classes in `nf_ton_iot_v2`:** backdoor has 65 client-training rows, held by 21 clients but only 2 with 10 rows or more; ransomware has 312, on 36 clients (13 with 10 or more). 94% of the raw rows were duplicates.
@@ -152,9 +154,12 @@ Remove an entry once it is fixed.
 11. **HRA keeps its original form:** it clips whole models, not updates, and averages weights directly. Clipping updates like our defences was tried and made it flag 92% and 99% of honest clients, so it was put back. In clean runs it still flags 26% / 39% of honest clients (its score is divided by the largest distance in the round, so someone is always penalised); clean macro F1 0.553 / 0.632.
 12. **Local clutter, git-ignored:** a 2.5 GB torch installer in the repo root (kept on purpose, it may be needed for a reinstall) and a `venv` that still points at the old folder `Videos\FL IDS` (it works only when commands are run from the repo root).
 13. **One run did not repeat exactly** (2026-12-22): a 50-round `hra` clean run gave slightly different client losses from round 1 (macro F1 0.547 against 0.553 on `nf_ton_iot_v2`); a second try and four 2-round tries matched the earlier run exactly. Cause unknown. If a fixed-seed check fails, repeat it once before blaming the code.
+14. **The capped simplex hands weight back to distrusted clients.** `project_capped_simplex()` shares what it cuts off the top weights equally among all clients. Example: 14 honest clients and 6 with reputation -2 get 0.6% of the weight after the softmax and 13.5% after the projection. `flippair` uses `cap_keeping_ratios()` instead (attacked-class recall 0.88 to 0.89 and 0.70 to 0.74). A trial with no cap at all gave 0.92 / 0.79 (scratch runs, not kept). The other defences still use the projection; changing them means rerunning their results.
+15. **`flippair` does not defend sign flip** (seed 42, 30%): macro F1 0.533 / 0.649 against 0.527 / 0.649 undefended. Under Min-Max it gives 0.575 / 0.653 against 0.564 / 0.651. Its score looks only for label flips; `robust` has not been run under these attacks yet.
+16. **The Gemini report's top suggestion did not work on real updates** (`docs/archive/false-positive-research.md`, Rank 1 triple-product score): AUC about 0.5 even with the true class pair given. One part of it is kept in `flippair` (a row moving toward another class's global row). Replacing MAD by the Qn scale changed flag rates by under 1 point. Tested offline on recorded updates of seed 42.
 
 ## Tests
-`python -m pytest` is safe and green (163 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
+`python -m pytest` is safe and green (174 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
 
 Every run of any `src` code creates a log file in `src/logs/`; delete the ones you create.
 

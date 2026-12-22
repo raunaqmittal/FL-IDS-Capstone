@@ -1,0 +1,446 @@
+################ analyse.py
+
+=== nf_ton_iot_v2: label flip, rounds 11-50 ===
+score                                                AUC   z<-3: att  hon | corr(size) honest
+robust (flat cosine)                                 0.530    0.8%  0.9% | +0.18
+perclass (worst row z)                               0.587    2.0%  2.0% | +0.25
+triple product, pair by consensus                    0.279    9.7% 46.0% | +0.20
+triple product, true pair                            0.532    6.9%  0.2% | -0.39
+source row away from own global row [true s]         0.522   13.7%  9.2% | -0.17
+target row toward source global row [true pair]      0.998   94.0%  6.5% | +0.16
+bias src - bias tgt [true pair]                      0.954   28.2%  2.9% | +0.13
+bias src [true s]                                    0.952   40.7%  4.0% | +0.27
+LFighter rows (largest summed move), cosine          0.507    3.2%  2.9% | +0.19
+two largest-norm rows, cosine                        0.612    0.4%  1.3% | +0.06
+cosine on true pair rows                             0.783   20.2%  2.2% | -0.18
+cosine on true source row                            0.714   19.0%  3.4% | -0.08
+projection matrix cosine                             0.591    0.4%  0.5% | +0.23
+min own-row alignment                                0.198    0.0%  0.2% | +0.53
+consensus pair chosen (s,t) counts: {(4, 6): 1, (1, 8): 3, (0, 3): 1, (4, 2): 14, (1, 7): 1, (0, 2): 17, (1, 9): 3}
+LFighter rows chosen: {(7, 1): 1, (5, 8): 1, (3, 7): 6, (5, 7): 8, (7, 3): 5, (2, 3): 1, (1, 7): 1, (7, 2): 1, (5, 3): 1, (7, 5): 7, (6, 3): 1, (8, 5): 1, (3, 5): 2, (5, 2): 4}
+
+=== ciciot2023: label flip, rounds 11-50 ===
+score                                                AUC   z<-3: att  hon | corr(size) honest
+robust (flat cosine)                                 0.547    1.6%  0.2% | +0.06
+perclass (worst row z)                               0.772   11.7%  1.3% | -0.02
+triple product, pair by consensus                    0.563   39.1% 22.8% | +0.21
+triple product, true pair                            0.499    4.8%  4.7% | +0.34
+source row away from own global row [true s]         0.368    4.8% 29.9% | +0.25
+target row toward source global row [true pair]      1.000   95.6%  5.1% | +0.34
+bias src - bias tgt [true pair]                      0.999   19.4%  0.0% | -0.18
+bias src [true s]                                    1.000   65.3%  0.5% | +0.05
+LFighter rows (largest summed move), cosine          0.380    2.4%  3.6% | +0.03
+two largest-norm rows, cosine                        0.322    0.8%  2.4% | -0.06
+cosine on true pair rows                             0.945   47.2%  0.7% | +0.23
+cosine on true source row                            0.787   17.7%  2.2% | +0.04
+projection matrix cosine                             0.620    0.8%  0.7% | -0.01
+min own-row alignment                                0.714    3.2%  0.0% | +0.23
+consensus pair chosen (s,t) counts: {(4, 3): 1, (5, 1): 7, (3, 0): 18, (2, 3): 5, (0, 6): 1, (6, 7): 7, (0, 2): 1}
+LFighter rows chosen: {(4, 6): 1, (5, 1): 1, (1, 0): 1, (1, 6): 1, (7, 4): 4, (6, 2): 2, (7, 1): 2, (4, 2): 1, (0, 1): 1, (2, 4): 2, (1, 2): 2, (0, 4): 2, (6, 4): 2, (6, 7): 1, (4, 1): 2, (4, 7): 7, (1, 4): 3, (1, 7): 4, (2, 6): 1}
+################ analyse2.py
+
+=== nf_ton_iot_v2 ===
+score                                      AUC  | flip run z<-3: att   hon | clean run z<-3 | z<-4: att  hon  clean
+transfer: max entry z                      0.591 |           2.4%  3.3% |          4.9% |      0.4%  0.9%  2.7%
+transfer: max entry z, re-standardised     0.591 |           2.4%  3.3% |          4.9% |      0.4%  0.9%  2.7%
+transfer: max raw cosine                   0.513 |           0.4%  0.0% |          0.1% |      0.4%  0.0%  0.1%
+transfer: cosine consensus                 0.692 |           0.8%  0.5% |          1.2% |      0.0%  0.2%  0.5%
+transfer: centred cosine consensus         0.338 |           0.4%  0.2% |          0.7% |      0.0%  0.2%  0.2%
+transfer: L2 from median                   0.741 |           0.8%  0.0% |          0.6% |      0.0%  0.0%  0.0%
+transfer: entry with a deviating group     0.664 |          37.5% 16.7% |         19.3% |     19.8% 11.1% 12.5%
+final layer: centred cosine consensus      0.322 |           0.8%  0.9% |          0.3% |      0.0%  0.4%  0.1%
+bias: min class z                          0.674 |           4.0%  3.3% |          4.2% |      2.4%  2.2%  2.1%
+bias: cosine consensus                     0.536 |           0.4%  2.5% |          2.8% |      0.0%  0.5%  1.4%
+bias: centred cosine                       0.439 |           0.8%  1.6% |          0.6% |      0.0%  1.1%  0.2%
+
+=== ciciot2023 ===
+score                                      AUC  | flip run z<-3: att   hon | clean run z<-3 | z<-4: att  hon  clean
+transfer: max entry z                      0.714 |          12.1%  2.2% |          4.2% |      6.0%  1.1%  2.1%
+transfer: max entry z, re-standardised     0.714 |          12.1%  2.2% |          4.2% |      6.0%  1.1%  2.1%
+transfer: max raw cosine                   0.634 |           2.0%  0.0% |          1.0% |      0.4%  0.0%  0.5%
+transfer: cosine consensus                 0.795 |          10.1%  0.2% |          1.7% |      3.6%  0.0%  1.0%
+transfer: centred cosine consensus         0.463 |           0.0%  0.4% |          0.8% |      0.0%  0.0%  0.3%
+transfer: L2 from median                   0.862 |           8.5%  0.4% |          1.3% |      2.4%  0.2%  0.2%
+transfer: entry with a deviating group     0.666 |          33.9%  7.8% |          7.9% |     21.0%  2.9%  2.1%
+final layer: centred cosine consensus      0.412 |           2.0%  0.9% |          0.8% |      1.2%  0.5%  0.2%
+bias: min class z                          0.845 |           8.1%  0.9% |          3.9% |      6.9%  0.2%  2.2%
+bias: cosine consensus                     0.411 |           0.8%  2.9% |          1.2% |      0.8%  0.9%  0.6%
+bias: centred cosine                       0.242 |           0.4%  1.6% |          0.2% |      0.0%  0.2%  0.0%
+################ analyse3.py
+
+=== nf_ton_iot_v2 ===
+round 21, entry (benign row -> ddos direction): attackers [0.31 0.48 0.51 0.58 0.66] honest [-0.54 -0.52 -0.41 -0.33 -0.32 -0.28 -0.25 -0.25 -0.25 -0.25 -0.24 -0.18
+ -0.14 -0.13 -0.04]
+flip 11-50                   true pair picked 2/40, median rank of true pair 5, top split stat: median 6.7 min 5.2 max 11.8; true-pair stat median 5.0; high-group = attackers 159/248, honest 95/552
+flip 1-10 (no attack yet)    true pair picked 0/10, median rank of true pair 48, top split stat: median 5.9 min 4.9 max 9.9; true-pair stat median 2.9; high-group = attackers 18/74, honest 32/126
+clean 11-50                  true pair picked 0/40, median rank of true pair 52, top split stat: median 5.6 min 4.7 max 9.3; true-pair stat median 3.1; high-group = attackers 0/0, honest 233/800
+
+=== ciciot2023 ===
+round 21, entry (benign row -> ddos direction): attackers [0.41 0.46 0.54 0.61 0.68] honest [-0.43 -0.41 -0.41 -0.41 -0.4  -0.38 -0.37 -0.34 -0.34 -0.31 -0.3  -0.25
+ -0.22 -0.15  0.14]
+flip 11-50                   true pair picked 5/40, median rank of true pair 6, top split stat: median 6.6 min 4.9 max 8.8; true-pair stat median 4.6; high-group = attackers 150/248, honest 99/552
+flip 1-10 (no attack yet)    true pair picked 0/10, median rank of true pair 34, top split stat: median 5.1 min 4.6 max 5.4; true-pair stat median 2.9; high-group = attackers 25/74, honest 49/126
+clean 11-50                  true pair picked 0/40, median rank of true pair 30, top split stat: median 5.2 min 4.2 max 6.9; true-pair stat median 3.0; high-group = attackers 0/0, honest 292/800
+################ analyse4.py
+
+=== nf_ton_iot_v2 ===   flagged = deviates on an entry where >= support clients deviate
+signal    zmin support | flip 11-50: attackers  honest | flip 1-10 honest | clean 1-50 honest | clean 11-50
+transfer     3       3 |                58.5%   40.0% |            32.0% |             30.9% |  30.6%
+transfer     3       4 |                46.4%   25.9% |            22.5% |             16.5% |  15.0%
+transfer     4       3 |                19.8%   14.5% |            22.5% |             13.4% |  11.1%
+transfer     4       4 |                15.7%    8.2% |            16.0% |              8.7% |   6.9%
+transfer     5       3 |                10.5%    4.5% |            16.0% |              7.3% |   5.1%
+transfer     5       4 |                 7.7%    3.1% |            13.5% |              5.8% |   3.9%
+transfer     6       3 |                 4.4%    2.7% |            14.0% |              5.4% |   3.2%
+transfer     6       4 |                 2.4%    1.4% |             9.5% |              4.2% |   2.9%
+bias         3       3 |                49.2%   19.9% |            14.5% |             18.7% |  19.8%
+bias         3       4 |                39.1%    8.9% |             5.5% |              7.2% |   7.6%
+bias         4       3 |                20.6%    7.2% |             1.5% |              5.2% |   6.1%
+bias         4       4 |                15.3%    3.8% |             0.0% |              0.8% |   1.0%
+bias         5       3 |                 9.7%    1.6% |             0.0% |              0.9% |   1.1%
+bias         5       4 |                 9.3%    0.9% |             0.0% |              0.0% |   0.0%
+bias         6       3 |                 6.5%    1.3% |             0.0% |              0.6% |   0.8%
+bias         6       4 |                 4.4%    0.5% |             0.0% |              0.0% |   0.0%
+
+=== ciciot2023 ===   flagged = deviates on an entry where >= support clients deviate
+signal    zmin support | flip 11-50: attackers  honest | flip 1-10 honest | clean 1-50 honest | clean 11-50
+transfer     3       3 |                42.3%   11.4% |             2.0% |              7.1% |   8.4%
+transfer     3       4 |                30.2%    5.1% |             2.0% |              1.7% |   1.6%
+transfer     4       3 |                18.5%    1.6% |             0.0% |              0.9% |   1.1%
+transfer     4       4 |                16.1%    1.6% |             0.0% |              0.0% |   0.0%
+transfer     5       3 |                 5.6%    1.4% |             0.0% |              0.3% |   0.4%
+transfer     5       4 |                 3.2%    0.7% |             0.0% |              0.0% |   0.0%
+transfer     6       3 |                 1.2%    1.1% |             0.0% |              0.0% |   0.0%
+transfer     6       4 |                 0.0%    0.0% |             0.0% |              0.0% |   0.0%
+bias         3       3 |                66.9%   21.7% |            15.5% |             20.8% |  22.1%
+bias         3       4 |                63.3%   13.4% |             8.0% |             11.8% |  12.8%
+bias         4       3 |                49.6%    8.5% |             9.0% |              7.6% |   7.2%
+bias         4       4 |                41.9%    4.5% |             6.0% |              4.1% |   3.6%
+bias         5       3 |                35.1%    3.8% |             5.5% |              3.9% |   3.5%
+bias         5       4 |                31.0%    1.4% |             4.0% |              1.8% |   1.2%
+bias         6       3 |                25.8%    0.9% |             4.5% |              2.3% |   1.8%
+bias         6       4 |                22.2%    0.5% |             0.0% |              0.5% |   0.6%
+################ analyse5.py
+
+=== nf_ton_iot_v2 ===
+clean run, median transfer matrix (row t update vs class s direction):
+ [[-0.12  0.27 -0.06 -0.05 -0.13  0.05 -0.11  0.17 -0.11 -0.05]
+ [-0.07  0.12 -0.05  0.04 -0.04  0.02 -0.03  0.06 -0.13 -0.03]
+ [-0.28  0.23  0.22 -0.02 -0.08 -0.03 -0.12  0.15 -0.17  0.01]
+ [-0.23  0.16 -0.21  0.4  -0.39  0.33 -0.29  0.24 -0.24 -0.22]
+ [-0.3   0.25 -0.08 -0.06 -0.   -0.01  0.02  0.16 -0.17  0.06]
+ [-0.26  0.25 -0.25  0.28 -0.46  0.45 -0.27  0.34 -0.18 -0.27]
+ [-0.31  0.14 -0.14 -0.09 -0.02 -0.05  0.2   0.15 -0.1   0.04]
+ [-0.38  0.36 -0.18  0.13 -0.41  0.17 -0.2   0.56 -0.24 -0.17]
+ [-0.1   0.15 -0.1  -0.01 -0.18  0.02 -0.12  0.1   0.17 -0.09]
+ [-0.4   0.24 -0.11 -0.   -0.14  0.02 -0.06  0.26 -0.26  0.25]]
+clean run, 95th percentile:
+ [[0.41 0.73 0.27 0.33 0.29 0.42 0.23 0.61 0.59 0.37]
+ [0.37 0.65 0.28 0.45 0.33 0.41 0.48 0.46 0.58 0.31]
+ [0.2  0.68 0.5  0.25 0.42 0.29 0.28 0.55 0.24 0.36]
+ [0.4  0.88 0.28 0.62 0.29 0.58 0.05 0.73 0.26 0.11]
+ [0.28 0.72 0.22 0.27 0.59 0.31 0.53 0.65 0.22 0.62]
+ [0.4  0.88 0.05 0.55 0.32 0.72 0.14 0.68 0.39 0.18]
+ [0.34 0.77 0.21 0.27 0.6  0.32 0.57 0.66 0.33 0.5 ]
+ [0.53 0.92 0.13 0.32 0.28 0.36 0.15 0.78 0.34 0.21]
+ [0.38 0.8  0.29 0.32 0.46 0.39 0.41 0.68 0.58 0.43]
+ [0.28 0.72 0.2  0.25 0.46 0.33 0.41 0.65 0.29 0.56]]
+round 21 attackers: own-row alignment of benign row [ 0.28 -0.16  0.01  0.44  0.16] of ddos row [0.18 0.17 0.12 0.18 0.12]
+score                                    AUC  | flip: raw score attackers (median)  honest (median, min) | z<-3 att  hon | clean z<-3
+max toward-other cosine, owned rows      0.532 | -0.76   -0.72 -0.95 |   0.4%  0.0% |  0.1%
+same, minus cohort median                0.851 | -0.94   -0.64 -1.51 |  13.3%  0.2% |  0.6%
+max toward-other cosine, all rows        0.513 | -0.79   -0.77 -0.95 |   0.4%  0.0% |  0.1%
+same, minus cohort median (all rows)     0.792 | -0.97   -0.74 -1.60 |   0.8%  0.2% |  0.8%
+
+=== ciciot2023 ===
+clean run, median transfer matrix (row t update vs class s direction):
+ [[ 0.17  0.04 -0.07 -0.08 -0.03 -0.08  0.01  0.11]
+ [ 0.09  0.31 -0.21 -0.21 -0.09  0.07 -0.    0.14]
+ [-0.11 -0.08  0.25  0.1   0.04 -0.08 -0.17 -0.1 ]
+ [-0.22 -0.06  0.1   0.31  0.18 -0.17 -0.23 -0.16]
+ [-0.12 -0.09 -0.01  0.06  0.34 -0.12 -0.12 -0.09]
+ [ 0.04  0.03 -0.1  -0.07  0.02  0.14 -0.08  0.03]
+ [ 0.06  0.03 -0.11 -0.1  -0.02 -0.05  0.16  0.09]
+ [ 0.16  0.09 -0.17 -0.25 -0.09 -0.1   0.12  0.34]]
+clean run, 95th percentile:
+ [[0.49 0.29 0.24 0.24 0.31 0.27 0.43 0.49]
+ [0.45 0.59 0.15 0.2  0.34 0.49 0.43 0.43]
+ [0.29 0.15 0.58 0.46 0.3  0.35 0.27 0.24]
+ [0.1  0.19 0.36 0.6  0.41 0.19 0.13 0.13]
+ [0.25 0.15 0.26 0.32 0.6  0.37 0.28 0.19]
+ [0.44 0.38 0.32 0.33 0.41 0.47 0.49 0.51]
+ [0.47 0.33 0.23 0.26 0.42 0.49 0.52 0.46]
+ [0.48 0.33 0.19 0.19 0.36 0.33 0.57 0.6 ]]
+round 21 attackers: own-row alignment of benign row [-0.22  0.05  0.1  -0.08  0.15] of ddos row [0.25 0.26 0.19 0.21 0.26]
+score                                    AUC  | flip: raw score attackers (median)  honest (median, min) | z<-3 att  hon | clean z<-3
+max toward-other cosine, owned rows      0.488 | -0.50   -0.50 -0.73 |   0.8%  0.2% |  1.0%
+same, minus cohort median                0.796 | -0.62   -0.47 -0.88 |  11.3%  0.2% |  1.3%
+max toward-other cosine, all rows        0.634 | -0.55   -0.51 -0.73 |   2.0%  0.0% |  1.0%
+same, minus cohort median (all rows)     0.850 | -0.69   -0.52 -0.89 |   5.2%  0.4% |  1.3%
+################ analyse6.py
+
+=== nf_ton_iot_v2 ===
+clean run 95th percentile of P (row t vs cohort row s):
+ [[0.8  0.55 0.61 0.57 0.64 0.54 0.58 0.63 0.59 0.63]
+ [0.67 0.72 0.59 0.51 0.66 0.45 0.57 0.51 0.48 0.65]
+ [0.71 0.5  0.82 0.54 0.69 0.46 0.63 0.56 0.58 0.7 ]
+ [0.72 0.55 0.65 0.84 0.73 0.7  0.67 0.8  0.67 0.71]
+ [0.7  0.53 0.66 0.57 0.8  0.52 0.69 0.68 0.58 0.71]
+ [0.69 0.56 0.63 0.75 0.69 0.83 0.64 0.77 0.61 0.69]
+ [0.71 0.52 0.64 0.6  0.71 0.54 0.81 0.66 0.61 0.71]
+ [0.75 0.62 0.68 0.72 0.74 0.62 0.64 0.89 0.66 0.67]
+ [0.7  0.45 0.58 0.61 0.63 0.59 0.61 0.68 0.8  0.67]
+ [0.67 0.51 0.68 0.58 0.75 0.53 0.69 0.64 0.62 0.87]]
+round 21 true entry: attackers [0.03 0.26 0.42 0.46 0.64] honest [-0.63 -0.57 -0.54 -0.52 -0.52 -0.52 -0.5  -0.5  -0.49 -0.42 -0.4  -0.3  -0.29 -0.24 -0.04]
+score                                      AUC  | raw: attackers median, honest median / min | z<-3 att  hon | clean z<-3 | clean raw min, 1st pct
+true pair: benign row vs cohort ddos row   0.850 | -0.36  +0.20 / -0.84 |   9.3%  0.0% |  0.1% | -0.81 -0.72
+blind: max over pairs                      0.440 | -0.78  -0.80 / -0.95 |   0.0%  0.5% |  0.1% | -1.00 -0.99
+blind: max over pairs, centred             0.811 | -0.86  -0.63 / -1.64 |   4.0%  0.4% |  1.3% | -1.31 -1.02
+blind: min own row vs cohort same row      0.649 | -0.23  -0.09 / -0.84 |   0.0%  0.2% |  1.0% | -0.85 -0.61
+true pair swap product                     0.663 | +0.00  +0.00 / -0.71 |  36.3%  8.9% |  1.2% | -0.11 -0.02
+blind: max swap product                    0.617 | -0.11  -0.04 / -0.71 |  13.3%  8.0% | 19.3% | -0.62 -0.44
+blind: max (P[t,s] - P[s,s])               0.602 | -0.79  -0.69 / -1.69 |   0.4%  0.4% |  1.8% | -1.59 -1.37
+
+=== ciciot2023 ===
+clean run 95th percentile of P (row t vs cohort row s):
+ [[0.7  0.4  0.42 0.4  0.36 0.41 0.5  0.51]
+ [0.55 0.74 0.43 0.53 0.4  0.46 0.48 0.48]
+ [0.42 0.24 0.74 0.48 0.36 0.38 0.34 0.28]
+ [0.42 0.22 0.42 0.77 0.47 0.38 0.32 0.31]
+ [0.56 0.34 0.47 0.58 0.71 0.52 0.46 0.46]
+ [0.43 0.45 0.45 0.48 0.4  0.69 0.47 0.43]
+ [0.57 0.45 0.45 0.5  0.44 0.5  0.72 0.53]
+ [0.6  0.47 0.44 0.54 0.4  0.47 0.52 0.73]]
+round 21 true entry: attackers [0.07 0.16 0.57 0.65 0.65] honest [-0.55 -0.51 -0.44 -0.42 -0.41 -0.37 -0.35 -0.33 -0.32 -0.29 -0.27 -0.26 -0.25 -0.23 -0.03]
+score                                      AUC  | raw: attackers median, honest median / min | z<-3 att  hon | clean z<-3 | clean raw min, 1st pct
+true pair: benign row vs cohort ddos row   0.678 | -0.14  +0.04 / -0.67 |  16.1%  0.5% |  0.7% | -0.69 -0.51
+blind: max over pairs                      0.726 | -0.69  -0.64 / -0.89 |   0.4%  0.0% |  0.5% | -0.94 -0.85
+blind: max over pairs, centred             0.828 | -0.74  -0.57 / -1.01 |   6.9%  0.2% |  0.9% | -1.01 -0.89
+blind: min own row vs cohort same row      0.797 | -0.27  -0.01 / -0.61 |   2.8%  0.2% |  1.6% | -0.61 -0.48
+true pair swap product                     0.642 | +0.00  +0.00 / -0.41 |  34.3% 10.5% |  3.5% | -0.13 -0.02
+blind: max swap product                    0.790 | -0.14  -0.00 / -0.42 |  33.1% 11.1% | 23.2% | -0.39 -0.28
+blind: max (P[t,s] - P[s,s])               0.782 | -0.82  -0.47 / -1.29 |   3.2%  0.4% |  1.5% | -1.26 -1.07
+################ analyse7.py
+
+=== nf_ton_iot_v2 ===
+score                              AUC  | raw: att median / honest median, honest 1st pct | z<-3 att  hon | clean z<-3 | clean raw 1st pct, min
+gap nth=2 [true row]               0.874 | -1.05 / -0.33 -1.43 |  33.5%  3.8% |  2.2% | -0.50 -0.64
+gap nth=2 blind max over rows      0.814 | -1.07 / -0.69 -1.43 |   5.2%  1.1% |  3.2% | -1.35 -1.47
+gap nth=3 [true row]               0.880 | -1.03 / -0.28 -1.41 |  35.9%  4.0% |  1.8% | -0.44 -0.52
+gap nth=3 blind max over rows      0.825 | -1.04 / -0.62 -1.41 |   6.9%  1.3% |  3.7% | -1.25 -1.40
+near nth=2 [true row]              0.961 | -0.94 / -0.64 -0.95 |   3.2%  0.2% |  0.1% | -0.94 -0.96
+near nth=2 blind max over rows     0.763 | -0.94 / -0.89 -0.98 |   0.0%  0.0% |  0.0% | -0.99 -1.00
+near nth=3 [true row]              0.965 | -0.93 / -0.60 -0.93 |   1.6%  0.2% |  0.0% | -0.94 -0.96
+near nth=3 blind max over rows     0.776 | -0.93 / -0.86 -0.97 |   0.0%  0.0% |  0.0% | -0.99 -1.00
+med nth=2 [true row]               0.727 | -0.14 / +0.24 -0.62 |  24.6%  5.4% |  2.3% | -0.07 -0.15
+med nth=2 blind max over rows      0.718 | -0.26 / -0.10 -0.63 |   0.4%  0.7% |  2.2% | -0.55 -0.79
+med nth=3 [true row]               0.727 | -0.14 / +0.24 -0.62 |  24.6%  5.4% |  2.3% | -0.07 -0.15
+med nth=3 blind max over rows      0.718 | -0.26 / -0.10 -0.63 |   0.4%  0.7% |  2.2% | -0.55 -0.79
+prod nth=2 [true row]              0.770 | -0.11 / +0.00 -0.49 |  61.3% 13.8% |  3.1% | -0.01 -0.04
+prod nth=2 blind max over rows     0.757 | -0.19 / -0.04 -0.49 |  26.6%  4.5% | 13.1% | -0.42 -0.53
+prod nth=3 [true row]              0.770 | -0.11 / +0.00 -0.48 |  61.3% 13.8% |  3.1% | -0.01 -0.03
+prod nth=3 blind max over rows     0.767 | -0.18 / -0.03 -0.48 |  32.7%  5.1% | 14.3% | -0.37 -0.47
+
+=== ciciot2023 ===
+score                              AUC  | raw: att median / honest median, honest 1st pct | z<-3 att  hon | clean z<-3 | clean raw 1st pct, min
+gap nth=2 [true row]               0.954 | -1.06 / -0.31 -1.15 |  44.4%  0.4% |  3.6% | -0.57 -0.69
+gap nth=2 blind max over rows      0.941 | -1.12 / -0.69 -1.15 |   8.1%  0.0% |  0.9% | -1.08 -1.17
+gap nth=3 [true row]               0.963 | -1.04 / -0.26 -1.11 |  41.5%  0.4% |  1.4% | -0.47 -0.59
+gap nth=3 blind max over rows      0.943 | -1.08 / -0.62 -1.12 |   6.5%  0.0% |  1.2% | -1.03 -1.09
+near nth=2 [true row]              1.000 | -0.93 / -0.55 -0.81 |  19.0%  0.0% |  0.5% | -0.95 -0.96
+near nth=2 blind max over rows     0.972 | -0.93 / -0.77 -0.91 |   4.0%  0.0% |  0.7% | -0.98 -0.99
+near nth=3 [true row]              0.976 | -0.91 / -0.50 -0.77 |  14.1%  0.2% |  0.3% | -0.94 -0.96
+near nth=3 blind max over rows     0.934 | -0.91 / -0.73 -0.89 |   5.2%  0.0% |  0.2% | -0.98 -0.99
+med nth=2 [true row]               0.817 | -0.14 / +0.20 -0.49 |  15.7%  2.9% |  3.7% | -0.12 -0.23
+med nth=2 blind max over rows      0.870 | -0.29 / -0.07 -0.49 |   6.0%  0.7% |  1.8% | -0.35 -0.45
+med nth=3 [true row]               0.817 | -0.14 / +0.20 -0.49 |  15.7%  2.9% |  3.7% | -0.12 -0.23
+med nth=3 blind max over rows      0.870 | -0.29 / -0.07 -0.49 |   6.0%  0.7% |  1.8% | -0.35 -0.45
+prod nth=2 [true row]              0.812 | -0.14 / +0.00 -0.31 |  56.9%  8.3% | 10.6% | -0.04 -0.06
+prod nth=2 blind max over rows     0.903 | -0.22 / -0.03 -0.31 |  26.2%  3.3% | 13.7% | -0.24 -0.31
+prod nth=3 [true row]              0.813 | -0.13 / +0.00 -0.30 |  56.9%  8.3% | 10.5% | -0.03 -0.05
+prod nth=3 blind max over rows     0.896 | -0.20 / -0.02 -0.30 |  27.0%  3.1% | 14.3% | -0.22 -0.26
+################ analyse8.py
+
+=== nf_ton_iot_v2 ===
+score                    AUC  | raw: att median / honest median, 5th, 1st pct | z<-3 att  hon | clean z<-3 | clean raw median 5th 1st pct min
+gap*pullcen              0.905 | -0.743 / -0.322 -0.650 -0.861 |  23.4%  0.5% |  3.4% | -0.280 -0.555 -0.749 -1.069
+near*pullraw             0.691 | -0.592 / -0.515 -0.694 -0.770 |   0.0%  0.2% |  0.7% | -0.509 -0.751 -0.856 -0.895
+near*pullcen             0.861 | -0.702 / -0.488 -0.732 -0.885 |   0.8%  0.2% |  0.8% | -0.453 -0.686 -0.779 -0.831
+near*against*pullraw     0.782 | -0.095 / -0.016 -0.168 -0.275 |  33.5%  6.2% | 16.5% | -0.008 -0.127 -0.260 -0.366
+near*against*pullcen     0.810 | -0.111 / -0.014 -0.162 -0.290 |  44.8%  6.0% | 13.0% | -0.009 -0.083 -0.231 -0.346
+against*pullcen          0.789 | -0.164 / -0.035 -0.234 -0.329 |  21.0%  2.7% | 11.0% | -0.026 -0.167 -0.310 -0.488
+gap+pullcen              0.883 | -1.770 / -1.185 -1.774 -2.018 |   7.3%  0.4% |  1.3% | -1.102 -1.559 -1.904 -2.125
+
+=== ciciot2023 ===
+score                    AUC  | raw: att median / honest median, 5th, 1st pct | z<-3 att  hon | clean z<-3 | clean raw median 5th 1st pct min
+gap*pullcen              0.962 | -0.667 / -0.242 -0.492 -0.643 |  29.0%  0.5% |  4.5% | -0.207 -0.457 -0.597 -0.748
+near*pullraw             0.848 | -0.465 / -0.325 -0.470 -0.525 |   7.7%  0.2% |  1.2% | -0.316 -0.465 -0.518 -0.658
+near*pullcen             0.956 | -0.586 / -0.314 -0.474 -0.580 |  20.2%  0.0% |  1.6% | -0.277 -0.453 -0.513 -0.584
+near*against*pullraw     0.905 | -0.086 / -0.011 -0.075 -0.103 |  29.4%  3.6% | 15.6% | -0.002 -0.061 -0.116 -0.172
+near*against*pullcen     0.923 | -0.121 / -0.010 -0.082 -0.137 |  43.5%  3.6% | 15.5% | -0.002 -0.061 -0.114 -0.184
+against*pullcen          0.905 | -0.150 / -0.021 -0.138 -0.226 |  31.5%  2.5% | 11.7% | -0.006 -0.107 -0.175 -0.251
+gap+pullcen              0.964 | -1.731 / -1.045 -1.472 -1.662 |  10.5%  0.4% |  1.3% | -0.960 -1.419 -1.624 -1.767
+################ look.py
+
+== nf_ton_iot_v2 round 21
+attackers: benign row vs each class direction
+ [[ 0.28 -0.38  0.48 -0.12  0.39 -0.22 -0.01 -0.4  -0.07  0.21]
+ [-0.16  0.49  0.51 -0.23 -0.1  -0.04 -0.17 -0.03 -0.28 -0.11]
+ [ 0.01 -0.02  0.58 -0.34  0.41 -0.32  0.1  -0.28 -0.32  0.26]
+ [ 0.44 -0.27  0.66 -0.22  0.34 -0.39  0.06 -0.6   0.01  0.21]
+ [ 0.16  0.22  0.31 -0.49  0.03 -0.19  0.    0.09 -0.32  0.15]]
+attackers: ddos row vs each class direction
+ [[-0.53  0.86  0.18  0.12 -0.61  0.35 -0.44  0.6  -0.45 -0.49]
+ [-0.55  0.87  0.17  0.04 -0.58  0.29 -0.39  0.58 -0.39 -0.44]
+ [-0.56  0.84  0.12 -0.01 -0.53  0.26 -0.35  0.59 -0.45 -0.29]
+ [-0.47  0.85  0.18  0.11 -0.61  0.3  -0.38  0.44 -0.27 -0.47]
+ [-0.63  0.89  0.12  0.02 -0.61  0.29 -0.37  0.66 -0.42 -0.36]]
+honest median: benign row
+ [-0.26  0.39 -0.25 -0.14 -0.2   0.09 -0.03  0.36 -0.13 -0.03]
+honest median: ddos row
+ [ 0.55 -0.73  0.29 -0.21  0.64 -0.36  0.25 -0.53  0.13  0.35]
+cos(benign row, ddos row): attackers [-0.23  0.64  0.25 -0.04  0.33] honest [-0.79 -0.73 -0.58 -0.57 -0.53 -0.47 -0.46 -0.39 -0.39 -0.38 -0.32 -0.32 -0.28 -0.28  0.72]
+row norms / client mean row norm: attackers benign [0.33 0.79 0.74 0.42 0.55] ddos [1.63 1.61 1.48 1.59 2.01]
+honest benign [0.42 0.48 0.49 0.61 0.63 0.63 0.64 0.64 0.66 0.67 0.74 0.79 0.87 1.2  2.06] ddos [0.46 0.67 0.7  0.71 0.71 0.71 0.72 0.75 0.78 0.78 0.8  0.85 0.86 0.89 2.43]
+bias update: attackers
+ [[  5.1  -31.16 -14.35  16.22  -1.51 -32.34   0.68 -32.92   4.4   -0.89]
+ [-11.65 -33.3  -14.2    4.76  -5.23  11.58 -10.14  26.97  -2.53  -7.69]
+ [ -0.83  15.72 -11.1    1.     4.55   8.81   5.71  13.3   -3.65 -21.38]
+ [  3.27  14.28 -13.02 -31.4   -1.6   13.35   1.93  27.63 -13.51 -10.72]
+ [ -4.68 -35.86 -25.23  13.79   3.34   9.69  -2.08  -1.3    2.93 -10.28]] 
+honest median
+ [-6.42 -3.06  6.76 -1.88 -8.56  8.44 -3.91  4.37  0.74 -0.75]
+row 0: attacker-attacker cos +0.46, honest-honest +0.39, attacker-honest -0.06
+row 2: attacker-attacker cos +0.94, honest-honest +0.41, attacker-honest -0.44
+
+== ciciot2023 round 21
+attackers: benign row vs each class direction
+ [[-0.22 -0.38  0.61  0.59  0.07 -0.4  -0.26 -0.45]
+ [ 0.05 -0.17  0.54  0.59 -0.2  -0.21 -0.44 -0.41]
+ [ 0.1  -0.21  0.68  0.5  -0.19 -0.34 -0.4  -0.4 ]
+ [-0.08 -0.09  0.41  0.35  0.15 -0.16 -0.54 -0.39]
+ [ 0.15 -0.24  0.46  0.45 -0.23 -0.26 -0.21 -0.26]]
+attackers: ddos row vs each class direction
+ [[-0.18  0.01  0.25 -0.13  0.27 -0.28 -0.2   0.05]
+ [-0.34  0.07  0.26 -0.09  0.32 -0.33 -0.25  0.09]
+ [-0.28  0.04  0.19 -0.14  0.29 -0.24 -0.23  0.16]
+ [-0.21  0.01  0.21 -0.03  0.32 -0.34 -0.22  0.01]
+ [-0.3   0.05  0.26 -0.14  0.31 -0.29 -0.22  0.09]]
+honest median: benign row
+ [ 0.04  0.19 -0.34 -0.37  0.11 -0.02  0.11  0.28]
+honest median: ddos row
+ [ 0.37 -0.13  0.17  0.1  -0.29  0.12 -0.12 -0.12]
+cos(benign row, ddos row): attackers [ 0.12 -0.3  -0.19  0.55 -0.46] honest [-0.58 -0.55 -0.52 -0.46 -0.42 -0.42 -0.42 -0.41 -0.35 -0.32 -0.29 -0.27 -0.25 -0.25 -0.01]
+row norms / client mean row norm: attackers benign [0.6  0.66 0.71 0.77 0.7 ] ddos [2.34 1.01 1.21 2.51 1.27]
+honest benign [0.68 0.71 0.78 0.78 0.79 0.84 0.85 0.94 0.95 1.01 1.04 1.05 1.08 1.16 1.6 ] ddos [0.56 0.57 0.6  0.61 0.62 0.66 0.66 0.69 0.7  0.77 0.83 0.86 0.88 0.88 0.9 ]
+bias update: attackers
+ [[ -3.84  11.65 -33.67  14.22  10.62   1.13   9.29 -16.39]
+ [  9.57 -23.71 -13.59  -5.45   3.77   7.62  -0.86   8.29]
+ [  8.03   2.88 -16.58  -3.74   0.22   8.13  16.48 -25.89]
+ [-10.43   7.43 -30.78  11.29  -3.47  -9.51  -2.42   5.05]
+ [ 12.26 -16.04 -15.02  -4.64  -2.77  -1.5   -2.35   4.79]] 
+honest median
+ [-4.91  5.17  6.25 -6.13 12.69  1.7   5.39  4.52]
+row 0: attacker-attacker cos +0.47, honest-honest +0.54, attacker-honest -0.31
+row 2: attacker-attacker cos +0.93, honest-honest +0.53, attacker-honest -0.47
+################ sim.py
+
+=== nf_ton_iot_v2 ===   attacker share of sampled clients in attack rounds = 0.310
+score / z                                    att weight share 11-50, 31-50 | flagged att  hon | clean: flagged, clients under half weight
+robust (flat cosine), MAD                    0.307 0.312 |   0.8%  0.9% |  0.4% 13.6%
+perclass worst row, MAD                      0.292 0.303 |   2.0%  2.0% |  3.9% 10.5%
+gap*pullcen, MAD                             0.179 0.167 |  23.4%  0.5% |  3.2% 13.9%
+gap*pullcen, Qn                              0.176 0.165 |  23.4%  0.7% |  2.8% 13.8%
+near*pullcen, MAD                            0.206 0.205 |   0.8%  0.2% |  0.5% 11.6%
+gap+pullcen, MAD                             0.186 0.175 |   7.3%  0.4% |  1.2% 11.1%
+gap*pullcen, MAD, EMA momentum 0.9           0.179 0.167 |  23.4%  0.5% |  3.2% 13.9%
+gap*pullcen, MAD, EMA momentum 0.7           0.180 0.182 |  23.4%  0.5% |  3.2% 12.1%
+gap*pullcen, MAD, EMA momentum 0.5           0.185 0.194 |  23.4%  0.5% |  3.2%  8.2%
+
+=== ciciot2023 ===   attacker share of sampled clients in attack rounds = 0.310
+score / z                                    att weight share 11-50, 31-50 | flagged att  hon | clean: flagged, clients under half weight
+robust (flat cosine), MAD                    0.308 0.317 |   1.6%  0.2% |  0.5% 12.6%
+perclass worst row, MAD                      0.218 0.214 |  11.7%  1.3% |  1.6% 12.7%
+gap*pullcen, MAD                             0.166 0.160 |  29.0%  0.5% |  3.6% 13.0%
+gap*pullcen, Qn                              0.164 0.158 |  28.6%  0.4% |  3.2% 13.5%
+near*pullcen, MAD                            0.154 0.154 |  20.2%  0.0% |  1.6% 11.2%
+gap+pullcen, MAD                             0.174 0.170 |  10.5%  0.4% |  1.2% 10.8%
+gap*pullcen, MAD, EMA momentum 0.9           0.166 0.160 |  29.0%  0.5% |  3.6% 13.0%
+gap*pullcen, MAD, EMA momentum 0.7           0.171 0.175 |  29.0%  0.5% |  3.6% 12.9%
+gap*pullcen, MAD, EMA momentum 0.5           0.173 0.182 |  29.0%  0.5% |  3.6% 11.3%
+################ sim3.py
+softmax example: 14 honest reputations spread around 0, 6 attackers at -2
+  attacker weight share: softmax only 0.006 | capped simplex 0.135 | proportional cap 0.020
+
+=== nf_ton_iot_v2 ===  attacker weight share rounds 11-50 / 31-50 (they are 0.31 of the clients); clean: clients under half weight
+robust    capped simplex (current)   0.307 / 0.312   clean under half weight 13.6%
+robust    softmax only, no cap       0.291 / 0.266   clean under half weight 28.4%
+robust    proportional cap           0.311 / 0.317   clean under half weight 18.2%
+perclass  capped simplex (current)   0.292 / 0.303   clean under half weight 10.5%
+perclass  softmax only, no cap       0.216 / 0.196   clean under half weight 30.8%
+perclass  proportional cap           0.301 / 0.318   clean under half weight 15.7%
+flippair  capped simplex (current)   0.179 / 0.167   clean under half weight 13.9%
+flippair  softmax only, no cap       0.086 / 0.041   clean under half weight 29.7%
+flippair  proportional cap           0.144 / 0.116   clean under half weight 20.3%
+
+=== ciciot2023 ===  attacker weight share rounds 11-50 / 31-50 (they are 0.31 of the clients); clean: clients under half weight
+robust    capped simplex (current)   0.308 / 0.317   clean under half weight 12.6%
+robust    softmax only, no cap       0.277 / 0.273   clean under half weight 28.4%
+robust    proportional cap           0.309 / 0.316   clean under half weight 18.4%
+perclass  capped simplex (current)   0.218 / 0.214   clean under half weight 12.7%
+perclass  softmax only, no cap       0.131 / 0.097   clean under half weight 27.5%
+perclass  proportional cap           0.190 / 0.171   clean under half weight 18.1%
+flippair  capped simplex (current)   0.166 / 0.160   clean under half weight 13.0%
+flippair  softmax only, no cap       0.064 / 0.029   clean under half weight 32.6%
+flippair  proportional cap           0.121 / 0.099   clean under half weight 19.7%
+################ sim4.py
+softmax example: 14 honest reputations spread around 0, 6 attackers at -2
+  attacker weight share: softmax only 0.006 | capped simplex 0.135 | proportional cap 0.020
+
+=== nf_ton_iot_v2 ===  attacker weight share rounds 11-50 / 31-50 (they are 0.31 of the clients); clean: clients under half weight
+robust    capped simplex (current)   0.307 / 0.312   clean under half weight 13.6%
+robust    softmax only, no cap       0.291 / 0.266   clean under half weight 28.4%
+robust    proportional cap           0.311 / 0.317   clean under half weight 18.2%
+perclass  capped simplex (current)   0.292 / 0.303   clean under half weight 10.5%
+perclass  softmax only, no cap       0.216 / 0.196   clean under half weight 30.8%
+perclass  proportional cap           0.301 / 0.318   clean under half weight 15.7%
+flippair  capped simplex (current)   0.179 / 0.167   clean under half weight 13.9%
+flippair  softmax only, no cap       0.086 / 0.041   clean under half weight 29.7%
+flippair  proportional cap           0.144 / 0.116   clean under half weight 20.3%
+
+=== ciciot2023 ===  attacker weight share rounds 11-50 / 31-50 (they are 0.31 of the clients); clean: clients under half weight
+robust    capped simplex (current)   0.308 / 0.317   clean under half weight 12.6%
+robust    softmax only, no cap       0.277 / 0.273   clean under half weight 28.4%
+robust    proportional cap           0.309 / 0.316   clean under half weight 18.4%
+perclass  capped simplex (current)   0.218 / 0.214   clean under half weight 12.7%
+perclass  softmax only, no cap       0.131 / 0.097   clean under half weight 27.5%
+perclass  proportional cap           0.190 / 0.171   clean under half weight 18.1%
+flippair  capped simplex (current)   0.166 / 0.160   clean under half weight 13.0%
+flippair  softmax only, no cap       0.064 / 0.029   clean under half weight 32.6%
+flippair  proportional cap           0.121 / 0.099   clean under half weight 19.7%
+nf_ton_iot_v2  threshold | weights | attacker share, attackers flagged, honest flagged | clean flagged
+    -3.0 simplex  0.179  18.6%  1.3% |  3.4%
+    -3.0 propcap  0.144  18.6%  1.3% |  3.4%
+    -3.0 softmax  0.086  18.6%  1.3% |  3.4%
+    -4.0 simplex  0.177   9.0%  0.9% |  1.6%
+    -4.0 propcap  0.139   9.0%  0.9% |  1.6%
+    -4.0 softmax  0.080   9.0%  0.9% |  1.6%
+    -5.0 simplex  0.177   4.3%  0.4% |  0.7%
+    -5.0 propcap  0.138   4.3%  0.4% |  0.7%
+    -5.0 softmax  0.079   4.3%  0.4% |  0.7%
+    -6.0 simplex  0.178   3.1%  0.3% |  0.3%
+    -6.0 propcap  0.138   3.1%  0.3% |  0.3%
+    -6.0 softmax  0.079   3.1%  0.3% |  0.3%
+ciciot2023  threshold | weights | attacker share, attackers flagged, honest flagged | clean flagged
+    -3.0 simplex  0.166  24.2%  1.9% |  4.5%
+    -3.0 propcap  0.121  24.2%  1.9% |  4.5%
+    -3.0 softmax  0.064  24.2%  1.9% |  4.5%
+    -4.0 simplex  0.163  15.8%  0.4% |  1.8%
+    -4.0 propcap  0.114  15.8%  0.4% |  1.8%
+    -4.0 softmax  0.056  15.8%  0.4% |  1.8%
+    -5.0 simplex  0.161   8.4%  0.3% |  1.1%
+    -5.0 propcap  0.111   8.4%  0.3% |  1.1%
+    -5.0 softmax  0.053   8.4%  0.3% |  1.1%
+    -6.0 simplex  0.161   4.0%  0.0% |  0.4%
+    -6.0 propcap  0.111   4.0%  0.0% |  0.4%
+    -6.0 softmax  0.052   4.0%  0.0% |  0.4%

@@ -34,7 +34,7 @@ DATASETS = ["nf_ton_iot_v2", "ciciot2023"]
 ATTACKS = ["label_flip", "sign_flip", "backdoor", "lie", "min_max"]
 
 BASELINES = ["fedavg", "fedavg_uniform", "trimmed_mean", "krum", "geomed", "hra"]
-OURS = ["robust", "perclass", "perclass_ae"]
+OURS = ["robust", "perclass", "perclass_ae", "flippair"]
 ABLATIONS = ["triage", "ssfg", "ae", "full_model_cosine", "final_no_simplex", "layerwise_cosine_krum"]
 
 MAIN_STRATEGIES = BASELINES + OURS

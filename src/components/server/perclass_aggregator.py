@@ -10,8 +10,10 @@ import numpy as np
 from src.configs.config import CONFIG
 from src.components.server.aggregator import (
     TrustAggregator,
+    cap_keeping_ratios,
     compute_layer_wise_cosine_similarity,
     compute_mad_scores,
+    temperature_scaled_softmax,
 )
 from src.components.server.ae_scorer import AEScorer, deviation_from_typical
 
@@ -69,3 +71,59 @@ class PerClassAEAggregator(PerClassAggregator):
     def after_scoring(self, flagged):
         # Train only after scoring, and only on the rows of unflagged clients.
         self.scorer.fit(self.deviations[~flagged].reshape(-1, self.deviations.shape[2]))
+
+
+def flip_pair_scores(rows: np.ndarray, global_rows: np.ndarray) -> np.ndarray:
+    """
+    rows[k, c] is client k's update of class row c; global_rows[c] is the global model's row c.
+    A client that relabels class s as class t leaves two marks, both about class s:
+
+      group: its row s is nearly identical to the other flippers' row s (they all push it the
+             same way) and points against what most clients do with that row;
+      pull:  another of its rows (row t) moves toward the direction of class s, because the
+             relabelled samples teach row t to recognise class s.
+
+    A client's score is the largest group x pull product over the classes s. Honest clients
+    can show one of the two marks (a class they do not hold, two classes that look alike),
+    but rarely both for the same class. Only directions are used, never update sizes.
+    The server is not told which classes are flipped. A flipper acting alone forms no group.
+    """
+    rows = np.asarray(rows, dtype=np.float64)
+    clients, classes, _ = rows.shape
+    unit = rows / (np.linalg.norm(rows, axis=2, keepdims=True) + 1e-12)
+
+    # group[k, s]: similarity to the second closest client, minus the median similarity to all others
+    group = np.zeros((clients, classes))
+    for s in range(classes):
+        sim = unit[:, s] @ unit[:, s].T
+        np.fill_diagonal(sim, np.nan)
+        second_closest = np.sort(sim, axis=1)[:, clients - 3]        # NaN (the client itself) is sorted last
+        group[:, s] = second_closest - np.nanmedian(sim, axis=1)
+
+    # toward[k, t, s]: does row t of client k move toward class s? (class s's direction is its
+    # global row minus the average row.) Taking away the round's median leaves what is unusual.
+    directions = global_rows - global_rows.mean(axis=0)
+    directions = directions / (np.linalg.norm(directions, axis=1, keepdims=True) + 1e-12)
+    toward = np.einsum("ktd,sd->kts", unit, directions)
+    toward = toward - np.median(toward, axis=0)
+    toward[:, np.arange(classes), np.arange(classes)] = -np.inf      # a row moving toward its own class is normal
+    pull = toward.max(axis=1)
+
+    evidence = (np.maximum(group, 0.0) * np.maximum(pull, 0.0)).max(axis=1)
+    return compute_mad_scores(-evidence[:, None])
+
+
+class FlipPairAggregator(TrustAggregator):
+    """
+    AL-CMT with the flip-pair score in place of the flat cosine score (strategy key "flippair"),
+    and a cap on the weights that does not hand weight back to distrusted clients.
+    """
+
+    name = "FlipPair"
+
+    def trust_weights(self, reputation):
+        return cap_keeping_ratios(temperature_scaled_softmax(reputation, self.temperature), self.cap_t)
+
+    def score_clients(self, updates):
+        rows = np.stack([u[-2] for u in updates])          # clients x classes x hidden units
+        return flip_pair_scores(rows, self.last_global_weights[-2])
