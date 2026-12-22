@@ -12,12 +12,12 @@ A final-year capstone and research project. 50 simulated IoT gateways train a sm
 - **Main metric:** macro F1, because the classes are imbalanced.
 
 ### The defence (AL-CMT), run every round on the server
-1. Clip each client update to the median size of the round.
-2. Take only the final classification layer and compare clients with cosine similarity.
+1. Take each client's update (its weights minus the global model) and clip it to the median size of the round.
+2. Take only the final classification layer of the update and compare clients with cosine similarity.
 3. Turn each client's similarity into a robust score (MAD z-score).
 4. Update a long-term reputation per client (exponential moving average).
 5. Turn reputations into weights (softmax), and cap any single client's weight (capped simplex).
-6. Average the full models with those weights.
+6. Add the weighted average of the clipped updates to the global model.
 
 Every other defence of ours changes only step 2-3, the scoring:
 - **Per-class** (`perclass`): scores each class row of the final layer separately and judges a client by its worst row. `perclass_ae` does the same with an autoencoder in place of cosine similarity.
@@ -92,7 +92,7 @@ src/components/     data, model, client (training + attacks), server (strategies
 src/pipelines/      data, centralized baseline, federated training, evaluation (summary table and plots)
 run_experiments.py  the experiment runner
 notebooks/          dataset overview, client split, results
-tests/              150 tests
+tests/              164 tests
 docs/               living docs at the top, research/ and archive/ below
 artifacts/          raw downloads, one folder per dataset, old results
 ```

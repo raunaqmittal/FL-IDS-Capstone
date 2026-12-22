@@ -43,8 +43,8 @@ class TriageAggregator(TrustAggregator):
         self.soft_threshold = CONFIG["defense"]["triage_soft_threshold"]
         self.svd_penalty = CONFIG["defense"]["triage_svd_penalty"]
 
-    def score_clients(self, weights):
-        layers = np.stack([extract_final_layer(w) for w in weights])
+    def score_clients(self, updates):
+        layers = np.stack([extract_final_layer(u) for u in updates])
         mad = compute_mad_scores(compute_layer_wise_cosine_similarity(layers))
         scores, suspicious = triage_scores(layers, mad, self.soft_threshold, self.svd_penalty)
         if len(suspicious) >= 2:

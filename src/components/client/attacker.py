@@ -101,12 +101,14 @@ def scale_gradient_to_norm(
 # ═══════════════════════════════════════════════════════
 # ATTACKS 4 and 5: Min-Max and Min-Sum (Shejwalkar & Houmansadr, NDSS 2021)
 # ═══════════════════════════════════════════════════════
-#   The colluding attackers pool their own honestly trained updates as an
-#   estimate of benign behaviour, then all send the same poisoned update:
-#       poisoned = mean - gamma * std
-#   gamma is the largest value that keeps the update inside the benign spread.
-#     Min-Max: distance to every benign update <= largest benign-to-benign distance
-#     Min-Sum: sum of squared distances        <= largest benign sum of squared distances
+#   The colluding attackers pool their own honestly trained models as an estimate of
+#   benign behaviour, then all send the same poisoned model. It pushes AGAINST the
+#   average update, as far as it can while still looking like a normal client:
+#       poisoned update = average update - gamma * average update
+#   (gamma = 1 cancels the round's progress, gamma = 2 reverses it.)
+#   gamma is the largest value that keeps the result inside the benign spread.
+#     Min-Max: distance to every benign model <= largest benign-to-benign distance
+#     Min-Sum: sum of squared distances      <= largest benign sum of squared distances
 
 def _flatten(updates: List[List[np.ndarray]]) -> np.ndarray:
     return np.stack([np.concatenate([a.flatten() for a in up]) for up in updates]).astype(np.float64)
@@ -120,25 +122,27 @@ def _unflatten(flat: np.ndarray, like: List[np.ndarray]) -> List[np.ndarray]:
     return result
 
 
-def _largest_gamma(flat: np.ndarray, within_limit) -> np.ndarray:
-    """Binary-search the largest gamma for which mean - gamma*std is still within the limit."""
-    mean, std = flat.mean(axis=0), flat.std(axis=0)
+def _against_the_average_update(flat: np.ndarray, global_flat: np.ndarray, within_limit) -> np.ndarray:
+    """Binary-search the largest gamma for which mean - gamma * (average update) is still within the limit."""
+    mean = flat.mean(axis=0)
+    average_update = mean - global_flat
     low, high = 0.0, 50.0
     for _ in range(30):
         gamma = (low + high) / 2.0
-        if within_limit(mean - gamma * std):
+        if within_limit(mean - gamma * average_update):
             low = gamma
         else:
             high = gamma
-    return mean - low * std
+    return mean - low * average_update
 
 
-def min_max_attack(all_updates: List[List[np.ndarray]]) -> List[np.ndarray]:
+def min_max_attack(all_updates: List[List[np.ndarray]], global_weights: List[np.ndarray]) -> List[np.ndarray]:
+    """all_updates: the colluders' honestly trained models. global_weights: the model they started from."""
     try:
         flat = _flatten(all_updates)
         limit = max(np.linalg.norm(flat - row, axis=1).max() for row in flat)
-        poisoned = _largest_gamma(
-            flat, lambda p: np.linalg.norm(flat - p, axis=1).max() <= limit
+        poisoned = _against_the_average_update(
+            flat, _flatten([global_weights])[0], lambda p: np.linalg.norm(flat - p, axis=1).max() <= limit
         )
         logging.info("[Attacker] Min-Max attack applied.")
         return _unflatten(poisoned, all_updates[0])
@@ -146,12 +150,12 @@ def min_max_attack(all_updates: List[List[np.ndarray]]) -> List[np.ndarray]:
         raise FLIDSException(e, sys)
 
 
-def min_sum_attack(all_updates: List[List[np.ndarray]]) -> List[np.ndarray]:
+def min_sum_attack(all_updates: List[List[np.ndarray]], global_weights: List[np.ndarray]) -> List[np.ndarray]:
     try:
         flat = _flatten(all_updates)
         limit = max(((flat - row) ** 2).sum() for row in flat)
-        poisoned = _largest_gamma(
-            flat, lambda p: ((flat - p) ** 2).sum() <= limit
+        poisoned = _against_the_average_update(
+            flat, _flatten([global_weights])[0], lambda p: ((flat - p) ** 2).sum() <= limit
         )
         logging.info("[Attacker] Min-Sum attack applied.")
         return _unflatten(poisoned, all_updates[0])

@@ -60,6 +60,10 @@ def summarise() -> pd.DataFrame:
             "accuracy": last["accuracy"].mean(),
             "fpr": last["fpr"].mean(), "asr": mean(last, "asr"),
             "attacked_class_recall": mean(last, "attacked_class_recall"),
+            # Under label flip this recall swings from round to round, so the last 5 rounds can
+            # look good or bad by luck: also report the mean over every round from the attack start.
+            "attacked_class_recall_attack_rounds": mean(
+                run["rounds"][run["rounds"]["round"] >= attack_start], "attacked_class_recall"),
             "aggregation_seconds": mean(run["rounds"], "aggregation_seconds"),      # over all rounds
             "precision": None, "recall": None,
             "attackers": 0, "attackers_caught": 0, "honest": 0, "honest_caught": 0,
@@ -75,13 +79,14 @@ def summarise() -> pd.DataFrame:
         rows.append(row)
 
     columns = ["strategy", "setting", "seeds", "macro_f1", "macro_f1_std", "accuracy", "precision", "recall",
-               "weighted_f1", "fpr", "attacked_class_recall", "asr", "attackers_flagged", "honest_flagged",
+               "weighted_f1", "fpr", "attacked_class_recall", "attacked_class_recall_attack_rounds", "asr",
+               "attackers_flagged", "honest_flagged",
                "aggregation_seconds"]
     if not rows:
         return pd.DataFrame(columns=columns)
 
-    measured = ["macro_f1", "accuracy", "precision", "recall", "weighted_f1", "fpr", "attacked_class_recall", "asr",
-                "aggregation_seconds"]
+    measured = ["macro_f1", "accuracy", "precision", "recall", "weighted_f1", "fpr", "attacked_class_recall",
+                "attacked_class_recall_attack_rounds", "asr", "aggregation_seconds"]
     frame = pd.DataFrame(rows).astype({name: float for name in measured})
     groups = frame.groupby(["strategy", "setting"])
     table = groups[measured].mean()

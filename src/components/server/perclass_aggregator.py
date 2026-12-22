@@ -38,8 +38,8 @@ class PerClassAggregator(TrustAggregator):
             for c in range(rows.shape[1])
         ])
 
-    def score_clients(self, weights):
-        rows = np.stack([w[-2] for w in weights])          # clients x classes x hidden units
+    def score_clients(self, updates):
+        rows = np.stack([u[-2] for u in updates])          # clients x classes x hidden units
         return worst_row_scores(self.row_scores(rows))
 
 

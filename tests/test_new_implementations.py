@@ -265,29 +265,48 @@ def _flat(p):
     return np.concatenate([a.flatten() for a in p])
 
 
+def _global(ups, step=0.3):
+    """The global model the colluders started from: their average model minus a common training step."""
+    return [np.mean([u[i] for u in ups], axis=0) - step for i in range(len(ups[0]))]
+
+
 class TestMinMaxAttack:
 
     def test_shapes_preserved(self):
         ups = _colluders()
-        result = min_max_attack(ups)
+        result = min_max_attack(ups, _global(ups))
         assert [r.shape for r in result] == [a.shape for a in ups[0]]
 
-    def test_moves_away_from_mean(self):
+    def test_pushes_against_the_average_update(self):
+        # The honest attackers' average update points one way; the poisoned update must go less far
+        # that way than the average does, or backwards.
         ups = _colluders()
-        mean = np.mean([_flat(u) for u in ups], axis=0)
-        assert np.linalg.norm(_flat(min_max_attack(ups)) - mean) > 1e-3
+        g = _flat(_global(ups))
+        mean_update = np.mean([_flat(u) for u in ups], axis=0) - g
+        poisoned_update = _flat(min_max_attack(ups, _global(ups))) - g
+        along = poisoned_update @ mean_update / np.linalg.norm(mean_update)
+        assert along < np.linalg.norm(mean_update) - 1e-3
+        # ...and it changes nothing sideways: it is the average update, scaled
+        assert np.allclose(poisoned_update, along * mean_update / np.linalg.norm(mean_update), atol=1e-5)
 
     def test_stays_within_benign_spread(self):
         # Min-Max rule: distance to any benign update <= largest benign-to-benign distance.
         ups = _colluders()
         flat = np.stack([_flat(u) for u in ups])
         limit = max(np.linalg.norm(a - b) for a in flat for b in flat)
-        poisoned = _flat(min_max_attack(ups))
+        poisoned = _flat(min_max_attack(ups, _global(ups)))
         assert max(np.linalg.norm(poisoned - f) for f in flat) <= limit * 1.01
+
+    def test_uses_all_the_room_the_rule_allows(self):
+        ups = _colluders()
+        flat = np.stack([_flat(u) for u in ups])
+        limit = max(np.linalg.norm(a - b) for a in flat for b in flat)
+        poisoned = _flat(min_max_attack(ups, _global(ups)))
+        assert max(np.linalg.norm(poisoned - f) for f in flat) >= limit * 0.99
 
     def test_identical_updates_return_the_mean(self):
         same = [[np.ones((3, 3), dtype=np.float32)]] * 3
-        assert np.allclose(min_max_attack(same)[0], 1.0)
+        assert np.allclose(min_max_attack(same, [np.zeros((3, 3), dtype=np.float32)])[0], 1.0)
 
 
 # ─── 7. min_sum_attack ────────────────────────────────────────────────────────
@@ -296,20 +315,20 @@ class TestMinSumAttack:
 
     def test_shapes_preserved(self):
         ups = _colluders()
-        assert [r.shape for r in min_sum_attack(ups)] == [a.shape for a in ups[0]]
+        assert [r.shape for r in min_sum_attack(ups, _global(ups))] == [a.shape for a in ups[0]]
 
     def test_stays_within_benign_sum_of_distances(self):
         ups = _colluders()
         flat = np.stack([_flat(u) for u in ups])
         limit = max(sum(np.sum((a - b) ** 2) for b in flat) for a in flat)
-        poisoned = _flat(min_sum_attack(ups))
+        poisoned = _flat(min_sum_attack(ups, _global(ups)))
         assert sum(np.sum((poisoned - f) ** 2) for f in flat) <= limit * 1.01
 
     def test_weaker_than_min_max(self):
         ups = _colluders()
         mean = np.mean([_flat(u) for u in ups], axis=0)
-        d_sum = np.linalg.norm(_flat(min_sum_attack(ups)) - mean)
-        d_max = np.linalg.norm(_flat(min_max_attack(ups)) - mean)
+        d_sum = np.linalg.norm(_flat(min_sum_attack(ups, _global(ups))) - mean)
+        d_max = np.linalg.norm(_flat(min_max_attack(ups, _global(ups))) - mean)
         assert 1e-3 < d_sum <= d_max
 
 

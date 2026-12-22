@@ -14,13 +14,13 @@ from src.components.server.aggregator import (
 class FullModelCosineAggregator(TrustAggregator):
     """
     Ablation 1 (key "full_model_cosine"): cosine similarity on the whole flattened model
-    instead of the final layer only.
+    update instead of the final layer only.
     """
 
     name = "FullModelCosine"
 
-    def score_clients(self, weights):
-        models = np.stack([np.concatenate([a.flatten() for a in w]) for w in weights])
+    def score_clients(self, updates):
+        models = np.stack([np.concatenate([a.flatten() for a in u]) for u in updates])
         return compute_mad_scores(compute_layer_wise_cosine_similarity(models))
 
 

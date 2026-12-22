@@ -10,13 +10,13 @@ Code: `src/components/server/aggregator.py`. The class `TrustAggregator` runs th
 
 | Step | Function | What it does | Why |
 |---|---|---|---|
-| 1 | `clip_to_median_norm` | Shrinks any update larger than the round's median size | Cosine similarity ignores size, so an attacker could otherwise send a huge update |
-| 2 | `extract_final_layer`, `compute_layer_wise_cosine_similarity` | Takes the final layer's weights and compares every pair of clients | Early layers differ between honest clients with different traffic; the final layer is where a label attack must show |
+| 1 | `clipped_updates` | Takes each client's update (its weights minus the global model it received) and shrinks any update larger than the round's median size | Cosine similarity ignores size, so an attacker could otherwise send a huge update |
+| 2 | `extract_final_layer`, `compute_layer_wise_cosine_similarity` | Takes the final layer of each update and compares every pair of clients | Early layers differ between honest clients with different traffic; the final layer is where a label attack must show |
 | 3 | `compute_mad_scores` | For each client: median similarity to the others, turned into a robust z-score | The median and MAD are not thrown off by a few extreme clients |
 | 4 | `update_ema` | Reputation = 0.9 x old reputation + 0.1 x new score. Scores below -3 count as -3 | Memory across rounds; the floor stops one bad round ruining a client |
 | 5 | `temperature_scaled_softmax` | Turns reputations into weights that sum to 1 | Soft weighting, not accept/reject |
 | 6 | `project_capped_simplex` | No client may exceed 1/(K - f), with f = 30% of K | Limits the damage any single client can do |
-| 7 | weighted average | Combines all layers of all models with those weights | Produces the new global model |
+| 7 | `apply_updates` | New global model = old global model + weighted average of the clipped updates | Produces the new global model |
 
 Settings are in `config.yaml` under `defense`.
 

@@ -30,7 +30,7 @@ class SSFGAggregator(TrustAggregator):
         super().__init__(initial_parameters)
         self.svd_keep_ratio = CONFIG["defense"]["svd_keep_ratio"]
 
-    def score_clients(self, weights):
-        final_layers = np.stack([extract_final_layer(w) for w in weights])
+    def score_clients(self, updates):
+        final_layers = np.stack([extract_final_layer(u) for u in updates])
         filtered = _spectral_filter(final_layers, self.svd_keep_ratio)
         return compute_mad_scores(compute_layer_wise_cosine_similarity(filtered))

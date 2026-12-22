@@ -89,8 +89,8 @@ class AEAggregator(TrustAggregator):
         self.train_epochs = CONFIG["defense"]["ae_train_epochs"]
         self.scorer = None
 
-    def score_clients(self, weights):
-        layers = np.stack([extract_final_layer(w) for w in weights])
+    def score_clients(self, updates):
+        layers = np.stack([extract_final_layer(u) for u in updates])
         self.deviations = deviation_from_typical(layers)
         if self.scorer is None:
             self.scorer = AEScorer(layers.shape[1], self.hidden_factor, self.train_epochs)

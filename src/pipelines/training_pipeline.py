@@ -96,7 +96,8 @@ def _make_client(cid: int, is_poisoned: bool, model_cfg: dict, fed_cfg: dict, at
     )
 
 
-def apply_colluding_attack(raw_results: list, malicious_ids: set, server_round: int, attack_cfg: dict) -> list:
+def apply_colluding_attack(raw_results: list, malicious_ids: set, server_round: int, attack_cfg: dict,
+                           global_params: list = None) -> list:
     """
     Min-Max, Min-Sum and LIE need several updates to work with. The sampled attackers
     train honestly, pool their updates, and all send the same poisoned update instead.
@@ -114,9 +115,9 @@ def apply_colluding_attack(raw_results: list, malicious_ids: set, server_round: 
     if attack == "lie":
         poisoned = lie_attack(updates, z_clip=float(attack_cfg.get("lie_z_clip", 2.0)))
     elif attack == "min_max":
-        poisoned = min_max_attack(updates)
+        poisoned = min_max_attack(updates, global_params)
     else:
-        poisoned = min_sum_attack(updates)
+        poisoned = min_sum_attack(updates, global_params)
 
     results = list(raw_results)
     for i in attackers:
@@ -195,6 +196,8 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust", seed
             logging.info(f"\n[Pipeline] ===== Round {server_round}/{num_rounds} =====")
 
             sampled_ids = rng.sample(range(num_clients), clients_per_round)
+            # Tell the strategy which global model the clients start from (it scores their updates).
+            strategy.configure_fit(server_round, ndarrays_to_parameters(global_params), None)
 
             fit_config = {
                 "server_round": server_round,
@@ -222,7 +225,7 @@ def run_experiment(results_suffix: str = "", strategy_name: str = "robust", seed
                 else:
                     logging.info(f"  [Client {cid}] loss={metrics['train_loss']:.4f} acc={metrics['train_accuracy']:.4f}")
 
-            raw_results = apply_colluding_attack(raw_results, malicious_ids, server_round, attack_cfg)
+            raw_results = apply_colluding_attack(raw_results, malicious_ids, server_round, attack_cfg, global_params)
 
             # Build Flower FitRes objects for aggregator
             flower_results = []

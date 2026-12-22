@@ -94,7 +94,7 @@ Client config keys: `device`, `local_epochs`, `lr`, `weight_decay`, `num_classes
 
 | File | Contents |
 |---|---|
-| `aggregator.py` | Shared helpers (`clip_to_median_norm`, `extract_final_layer`, `compute_layer_wise_cosine_similarity`, `compute_mad_scores`, `update_ema`, `temperature_scaled_softmax`, `project_capped_simplex`). `TrustAggregator`: the base class of all our defences; its `aggregate_fit()` runs clip, `score_clients()`, flag, EMA, `trust_weights()`, weighted average, and keeps `last_flagged` / `last_weights` for the detection log. `RobustFLIDSStrategy` (AL-CMT), which also has the constructor overrides, `telemetry_dir` and Flower sampling methods the Ray runner needs |
+| `aggregator.py` | Shared helpers (`clip_to_median_norm`, `extract_final_layer`, `compute_layer_wise_cosine_similarity`, `compute_mad_scores`, `update_ema`, `temperature_scaled_softmax`, `project_capped_simplex`). `clipped_updates()` (each client's weights minus the global model, clipped to the median update norm) and `apply_updates()` (old global model + weighted average of the updates). `TrustAggregator`: the base class of all our defences; its `aggregate_fit()` runs `clipped_updates()`, `score_clients()` on those updates, flag, EMA, `trust_weights()`, `apply_updates()`, and keeps `last_flagged` / `last_weights` for the detection log. `RobustFLIDSStrategy` (AL-CMT), which also has the constructor overrides, `telemetry_dir` and Flower sampling methods the Ray runner needs |
 | `triage_aggregator.py` | `triage_scores()` and `TriageAggregator` (MSFT) |
 | `ssfg_aggregator.py` | `_spectral_filter()` and `SSFGAggregator` |
 | `ablation_aggregators.py` | `FullModelCosineAggregator` (scores the whole model), `FinalLayerNoSimplexAggregator` (AL-CMT with `trust_weights()` returning the plain softmax) |
@@ -124,7 +124,7 @@ Client config keys: `device`, `local_epochs`, `lr`, `weight_decay`, `num_classes
 The two runners start, attack and score differently, so their numbers cannot be compared.
 
 ## 10. Tests
-`python -m pytest` runs 150 tests on synthetic data. `tests/conftest.py` holds shared fixtures and excludes the Ray runner. Only `test_labels.py` reads a real shard, read-only.
+`python -m pytest` runs 164 tests on synthetic data. `tests/conftest.py` holds shared fixtures and excludes the Ray runner. Only `test_labels.py` reads a real shard, read-only.
 
 ## 11. History
 - April to July 2026: built on CIC-IDS2017, then CSE-CIC-IDS2018.

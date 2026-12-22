@@ -6,7 +6,7 @@ from flwr.common import Parameters, ndarrays_to_parameters, parameters_to_ndarra
 from src.configs.config import CONFIG
 from src.logging.logger import logging
 from src.exception.exception import FLIDSException
-from src.components.server.aggregator import clip_to_median_norm
+from src.components.server.aggregator import clipped_updates, apply_updates
 from src.components.server.baselines import _geometric_median
 
 
@@ -46,11 +46,14 @@ class HRABaseline(fl.server.strategy.Strategy):
 
         self.clients_per_round = int(f["clients_per_round"])
         self.reputation: dict = {}
+        # The global model the clients start the round from; refreshed in configure_fit().
+        self.last_global_weights = parameters_to_ndarrays(initial_parameters)
 
     def initialize_parameters(self, client_manager):
         return self.initial_parameters
 
     def configure_fit(self, server_round, parameters, client_manager):
+        self.last_global_weights = parameters_to_ndarrays(parameters)
         return []
 
     def configure_evaluate(self, server_round, parameters, client_manager):
@@ -69,9 +72,10 @@ class HRABaseline(fl.server.strategy.Strategy):
                 return None, {}
 
             ids = [str(p.cid) for p, _ in results]
-            all_params = [parameters_to_ndarrays(r.parameters) for _, r in results]
-
-            all_params = clip_to_median_norm(all_params)
+            # Like our defences, HRA works on each client's update, clipped to the median update norm.
+            all_params = clipped_updates(
+                [parameters_to_ndarrays(r.parameters) for _, r in results], self.last_global_weights,
+            )
 
             flat = np.stack([np.concatenate([p.flatten() for p in params]) for params in all_params])
             gm = _geometric_median(flat)
@@ -97,10 +101,8 @@ class HRABaseline(fl.server.strategy.Strategy):
             self.last_flagged, self.last_weights = phis == 0.0, final_weights
             logging.info(f"[HRA] Round {server_round}: {flagged}/{len(ids)} fully penalised.")
 
-            agg = [
-                np.average(np.stack([p[i] for p in all_params]), axis=0, weights=final_weights)
-                for i in range(len(all_params[0]))
-            ]
+            agg = apply_updates(self.last_global_weights, all_params, final_weights)
+            self.last_global_weights = agg
 
             return ndarrays_to_parameters(agg), {
                 "round": server_round,

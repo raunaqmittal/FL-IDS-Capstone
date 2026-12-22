@@ -30,7 +30,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATASETS = ["nf_ton_iot_v2", "ciciot2023"]
-ATTACKS = ["label_flip", "sign_flip", "backdoor", "lie", "min_max", "min_sum"]
+# min_sum is not run: it is a weaker form of min_max and had no effect in the sanity check.
+ATTACKS = ["label_flip", "sign_flip", "backdoor", "lie", "min_max"]
 
 BASELINES = ["fedavg", "fedavg_uniform", "trimmed_mean", "krum", "geomed", "hra"]
 OURS = ["robust", "perclass", "perclass_ae"]

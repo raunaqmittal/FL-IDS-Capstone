@@ -21,7 +21,7 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 ### Research gaps and our answers
 | Gap | Answer |
 |---|---|
-| Honest non-IID clients look malicious | Score only the **final layer**, using cosine similarity + MAD |
+| Honest non-IID clients look malicious | Score only the **final layer** of each client's **update** (weights minus the global model), using cosine similarity + MAD |
 | One client can dominate the average | **Capped simplex** limits each client's weight |
 | Hard accept/reject bans noisy clients | **EMA reputation** + temperature softmax |
 
@@ -40,7 +40,7 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 
 `fedavg` weights clients by data size; our defences weight them equally, so compare defences against `fedavg_uniform`.
 
-All eight of our defences subclass `TrustAggregator` in `aggregator.py`, which runs the shared steps (clip, score, flag, EMA, weights, average). A defence only overrides `score_clients()`.
+All eight of our defences subclass `TrustAggregator` in `aggregator.py`, which runs the shared steps: take each client's update (weights minus the global model), clip it to the median update norm, score, flag, EMA, weights, then new global model = old global model + weighted average of the clipped updates. A defence only overrides `score_clients()`.
 
 ## Working rules
 
@@ -139,20 +139,21 @@ docs/
 ## Known issues (checked 2026-12-21)
 Remove an entry once it is fixed.
 
-1. **Results so far: clean runs and the attack sanity check only** (50 rounds, seed 42, `results/summary.csv` per dataset). No defence has been run under attack at 50 rounds. Centralized test macro F1: 0.722 (`nf_ton_iot_v2`), 0.686 (`ciciot2023`). The first 30-round runs are in `results/old_30_rounds/`; `artifacts/ids2018_old_results/` is from the old leaky setups.
-2. **Clean FL is below the centralized baseline, and our defences cost a little.** Clean macro F1 (last 5 rounds): `fedavg_uniform` 0.607 / 0.660, our defences 0.589-0.592 / 0.655-0.657 (`nf_ton_iot_v2` / `ciciot2023`). In clean runs our defences flag 7-15% of honest clients, HRA 26% and 39%.
-3. **Per-class scoring detects few real label flippers.** `perclass` flagged 12% of attackers and 6% of honest clients, `perclass_ae` 19% and 9% (`nf_ton_iot_v2`, 30% label flip, 30 rounds, one seed, counted from the run logs). It is implemented but not yet shown to work, so the main contribution is undecided. The old AL-CMT figure was about 2%.
-4. **Only three attacks hurt plain averaging** (`fedavg_uniform`, 30% attackers, seed 42). Label flip: attacked-class recall 0.93 to 0.65 and 0.80 to 0.55. Sign flip: macro F1 0.607 to 0.527 on `nf_ton_iot_v2`, 0.660 to 0.649 on `ciciot2023`. Backdoor: success rate 0.96 and 0.99 with macro F1 unchanged. LIE, Min-Max and Min-Sum changed macro F1 by 0.01 or less; they are built to slip past robust aggregators, so they still need a check against the defences before being dropped.
+1. **Results so far: clean runs and the attack sanity check only** (50 rounds, seed 42, `results/summary.csv` per dataset). No full defence-versus-attack table exists yet. Centralized test macro F1: 0.722 (`nf_ton_iot_v2`), 0.686 (`ciciot2023`). Older runs are records only: `results/old_weight_scoring/` (before defences scored updates), `results/old_30_rounds/`, and `artifacts/ids2018_old_results/` (old leaky setups).
+2. **Clean runs: the cosine defences now cost almost nothing.** Clean macro F1 (last 5 rounds, `nf_ton_iot_v2` / `ciciot2023`): `fedavg_uniform` 0.607 / 0.660, `robust` 0.604 / 0.658, `perclass` 0.602 / 0.658; they flag 0.4-3.5% of honest clients. The two autoencoder defences are lower on `nf_ton_iot_v2` (0.584-0.587) and still flag larger clients more often. Before defences scored updates, they flagged 7-15% of honest clients, mostly the largest ones.
+3. **Label flip is not defended yet.** At 30% attackers (seed 42, a before/after check kept outside the repo), `robust` flagged label flippers no more often than honest clients and gave them their full weight share; the attacked class's recall matched the undefended run. `perclass` showed a weak signal on `ciciot2023` only (attackers flagged 6.0% against 2.5% of honest clients, weight share 0.24 against 0.31). The main contribution is undecided until this is solved.
+4. **Attacks that hurt plain averaging** (`fedavg_uniform`, 30% attackers, seed 42). Label flip: attacked-class recall 0.93 to 0.65 and 0.80 to 0.55. Sign flip: macro F1 0.607 to 0.527 and 0.660 to 0.649. Min-Max (pushes against the average update): 0.607 to 0.564 and 0.660 to 0.651. Backdoor: success rate 0.96 and 0.99 with macro F1 unchanged. LIE has no clear effect on plain averaging and is kept only as a check against the defences. Min-Sum is no longer in the suites.
 5. **MSFT stage 2 only looks at clients that already failed stage 1,** so it cannot catch label flippers.
 6. **Rare classes in `nf_ton_iot_v2`:** backdoor has 65 client-training rows, held by 21 clients but only 2 with 10 rows or more; ransomware has 312, on 36 clients (13 with 10 or more). 94% of the raw rows were duplicates.
 7. **Some features are nearly constant** after clipping; a log transform on byte/packet counters is untested.
 8. **Each client's validation split (20% of its rows) is used only by the Ray runner.** Adding it to training was measured with a centralized model (8 epochs, 2 seeds, scored on `val_set.npz`): macro F1 changed by +0.018 and +0.003 on `nf_ton_iot_v2` and -0.003 and +0.001 on `ciciot2023`, which is within seed noise, so the split was kept.
 9. **The backdoor's norm rescaling is nearly a no-op:** it rescales the whole poisoned model to the norm of the global model, and the two are almost equal. It is a plain data-poisoning backdoor, not a boosted one. Triggers are set per dataset in `config.yaml`.
 10. **The Ray campaign scripts are untested on the new datasets** (Ray is not installed), and the three paper scripts still contain IDS2018 family lists.
-11. **Local clutter, git-ignored:** a 2.5 GB torch installer in the repo root (kept on purpose, it may be needed for a reinstall) and a `venv` that still points at the old folder `Videos\FL IDS` (it works only when commands are run from the repo root).
+11. **HRA flags almost every honest client** in clean runs (92% and 99%) now that it clips updates like our defences. Its closeness score is divided by the largest distance in the round, and after clipping most clients are about equally far from the median. Its clean macro F1 is 0.523 / 0.652. Whether this is a fair version of the competitor is an open decision.
+12. **Local clutter, git-ignored:** a 2.5 GB torch installer in the repo root (kept on purpose, it may be needed for a reinstall) and a `venv` that still points at the old folder `Videos\FL IDS` (it works only when commands are run from the repo root).
 
 ## Tests
-`python -m pytest` is safe and green (150 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
+`python -m pytest` is safe and green (164 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
 
 Every run of any `src` code creates a log file in `src/logs/`; delete the ones you create.
 

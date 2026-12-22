@@ -49,19 +49,23 @@ def _results(final_layers, base):
     return out
 
 
-def test_ae_strategy_scores_attackers_below_honest_clients(initial_params):
+def test_ae_strategy_scores_attackers_below_honest_clients():
     rng = np.random.default_rng(0)
     base = model_ndarrays()
-    strategy = AEAggregator(initial_parameters=initial_params)
+    strategy = AEAggregator(initial_parameters=ndarrays_to_parameters(base))
+    step = 0.05 * rng.standard_normal(base[-2].shape)
 
-    def honest():
-        return (base[-2] + 0.01 * rng.standard_normal(base[-2].shape)).astype(np.float32)
+    def layers(attackers: int):
+        # Every client starts from the global layer and moves roughly along `step`; an attacker moves the opposite way.
+        g = strategy.last_global_weights[-2]
+        noise = lambda: 0.2 * np.abs(step).mean() * rng.standard_normal(step.shape)
+        return [(g - step + noise()).astype(np.float32) for _ in range(attackers)] + [
+            (g + step + noise()).astype(np.float32) for _ in range(10 - attackers)
+        ]
 
     for server_round in range(1, 11):                       # clean warm-up rounds
-        strategy.aggregate_fit(server_round, _results([honest() for _ in range(10)], base), [])
-
-    layers = [-honest() for _ in range(3)] + [honest() for _ in range(7)]   # clients 0-2 flip the sign
-    aggregated, metrics = strategy.aggregate_fit(11, _results(layers, base), [])
+        strategy.aggregate_fit(server_round, _results(layers(0), strategy.last_global_weights), [])
+    aggregated, metrics = strategy.aggregate_fit(11, _results(layers(3), strategy.last_global_weights), [])   # clients 0-2 flip the sign
 
     assert [a.shape for a in parameters_to_ndarrays(aggregated)] == [a.shape for a in base]
     assert {"flagged", "min_trust", "max_trust"} <= set(metrics)

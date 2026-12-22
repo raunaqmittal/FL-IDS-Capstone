@@ -225,6 +225,13 @@ class GeoMedianBaseline(fl.server.strategy.Strategy):
         return None
 
 
+def cosine_krum_scores(vectors: np.ndarray, n_select: int) -> np.ndarray:
+    """Krum score per client with cosine distance: the sum of its n_select smallest distances to others."""
+    from src.components.server.aggregator import compute_layer_wise_cosine_similarity
+    distances = np.sort(1.0 - compute_layer_wise_cosine_similarity(vectors), axis=1)
+    return distances[:, 1: n_select + 1].sum(axis=1)       # column 0 is the client's distance to itself
+
+
 class LayerwiseCosineKrumBaseline(fl.server.strategy.Strategy):
     """
     Layerwise Cosine Krum (KBS 2025).
@@ -238,11 +245,14 @@ class LayerwiseCosineKrumBaseline(fl.server.strategy.Strategy):
         super().__init__()
         self.initial_parameters = initial_parameters
         self.num_byzantine = num_byzantine
+        # The global model the clients start the round from; refreshed in configure_fit().
+        self.last_global_weights = parameters_to_ndarrays(initial_parameters)
 
     def initialize_parameters(self, client_manager):
         return self.initial_parameters
 
     def configure_fit(self, server_round, parameters, client_manager):
+        self.last_global_weights = parameters_to_ndarrays(parameters)
         return []
 
     def configure_evaluate(self, server_round, parameters, client_manager):
@@ -252,22 +262,18 @@ class LayerwiseCosineKrumBaseline(fl.server.strategy.Strategy):
         if not results:
             return None, {}
 
-        from scipy.spatial.distance import cdist
         all_params = [parameters_to_ndarrays(fit_res.parameters) for _, fit_res in results]
-        K = len(all_params)
-        n_select = max(1, K - self.num_byzantine - 2)
+        n_select = max(1, len(all_params) - self.num_byzantine - 2)
         agg = []
 
-        for layer_idx in range(len(all_params[0])):
-            layer_vecs = np.stack([p[layer_idx].flatten() for p in all_params])
-            cos_dists = cdist(layer_vecs, layer_vecs, metric="cosine")
-            scores = np.zeros(K)
-            for i in range(K):
-                sorted_dists = np.sort(cos_dists[i])
-                scores[i] = sorted_dists[1: n_select + 1].sum()
-            best = int(np.argmin(scores))
+        for layer_idx, global_layer in enumerate(self.last_global_weights):
+            # Cosine distance between the clients' UPDATES of this layer (weights - global model),
+            # the same thing our defences compare. Whole layers would all look alike.
+            updates = np.stack([(p[layer_idx] - global_layer).flatten() for p in all_params])
+            best = int(np.argmin(cosine_krum_scores(updates, n_select)))
             agg.append(all_params[best][layer_idx])
 
+        self.last_global_weights = agg
         return ndarrays_to_parameters(agg), {}
 
     def aggregate_evaluate(self, server_round, results, failures):

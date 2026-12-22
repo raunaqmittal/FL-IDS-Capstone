@@ -10,7 +10,6 @@ from typing import Dict, List, Optional
 import flwr as fl
 import numpy as np
 from flwr.common import ndarrays_to_parameters, parameters_to_ndarrays
-from scipy.spatial.distance import pdist, squareform
 
 from src.configs.config import CONFIG
 from src.exception.exception import FLIDSException
@@ -26,7 +25,7 @@ def extract_final_layer(ndarrays: List[np.ndarray]) -> np.ndarray:
 
 def clip_to_median_norm(all_ndarrays: List[List[np.ndarray]]) -> List[List[np.ndarray]]:
     """
-    Shrink every client model whose L2 norm is above the cohort median down to the median
+    Shrink every client vector whose L2 norm is above the cohort median down to the median
     (FLAME, USENIX Security 2022). Cosine similarity only looks at direction, so without
     this step an attacker could win by sending a very large update.
     """
@@ -54,11 +53,35 @@ def clip_to_median_norm(all_ndarrays: List[List[np.ndarray]]) -> List[List[np.nd
     return clipped
 
 
+def clipped_updates(all_weights: List[List[np.ndarray]], global_weights: List[np.ndarray]) -> List[List[np.ndarray]]:
+    """
+    Each client's update: its weights minus the global model it started the round from,
+    clipped to the round's median update norm.
+
+    Defences look at the update, not the whole model. The global model is the same for
+    every client and much larger than the update, so whole models all look alike, and the
+    small differences mostly show how far a client moved (clients with more data move
+    further), not which way.
+    """
+    updates = [[w - g for w, g in zip(client, global_weights)] for client in all_weights]
+    return clip_to_median_norm(updates)
+
+
+def apply_updates(global_weights: List[np.ndarray], updates: List[List[np.ndarray]], alphas: np.ndarray) -> List[np.ndarray]:
+    """The new global model: w_next = w_prev + sum_i alpha_i * update_i."""
+    return [
+        (g + np.average(np.stack([u[i] for u in updates]), axis=0, weights=alphas)).astype(g.dtype)
+        for i, g in enumerate(global_weights)
+    ]
+
+
 def compute_layer_wise_cosine_similarity(vectors: np.ndarray) -> np.ndarray:
     """Cosine similarity between every pair of clients (one row of `vectors` per client)."""
-    similarities = 1.0 - squareform(pdist(vectors, metric="cosine"))
-    # A zero vector has no direction: count it as "not similar".
-    return np.nan_to_num(similarities, nan=0.0, posinf=1.0, neginf=-1.0)
+    vectors = np.asarray(vectors, dtype=np.float64)
+    norms = np.linalg.norm(vectors, axis=1)
+    # The small constant avoids dividing by zero when a client sends no change at all;
+    # such a client then counts as "not similar" to anyone.
+    return (vectors @ vectors.T) / (np.outer(norms, norms) + 1e-12)
 
 
 def compute_mad_scores(sim_matrix: np.ndarray) -> np.ndarray:
@@ -126,8 +149,9 @@ class TrustAggregator(fl.server.strategy.Strategy):
     """
     The steps all our defences share, in aggregate_fit():
 
-        clip to median norm -> score every client -> flag low scores
-        -> EMA reputation -> trust weights -> weighted average of the models
+        take each client's update (weights - global model) -> clip it to the median update norm
+        -> score every client -> flag low scores -> EMA reputation -> trust weights
+        -> new global model = old global model + weighted average of the clipped updates
 
     A defence is a subclass that says how clients are scored (score_clients).
     """
@@ -162,11 +186,16 @@ class TrustAggregator(fl.server.strategy.Strategy):
         self.cap_t = 1.0 / max(self.clients_per_round - assumed_malicious, 1)
 
         self.reputation: Dict[str, float] = {}
+        # The global model the clients start the round from; refreshed in configure_fit().
+        self.last_global_weights = parameters_to_ndarrays(initial_parameters)
 
     # ── the two things a defence can change ──
 
-    def score_clients(self, weights: List[List[np.ndarray]]) -> np.ndarray:
-        """One score per client, on the MAD scale: around 0 is normal, below mad_threshold is flagged."""
+    def score_clients(self, updates: List[List[np.ndarray]]) -> np.ndarray:
+        """
+        One score per client from its clipped update, on the MAD scale:
+        around 0 is normal, below mad_threshold is flagged.
+        """
         raise NotImplementedError
 
     def after_scoring(self, flagged: np.ndarray) -> None:
@@ -183,9 +212,11 @@ class TrustAggregator(fl.server.strategy.Strategy):
                 return None, {}
 
             ids = [str(proxy.cid) for proxy, _ in results]
-            weights = clip_to_median_norm([parameters_to_ndarrays(r.parameters) for _, r in results])
+            updates = clipped_updates(
+                [parameters_to_ndarrays(r.parameters) for _, r in results], self.last_global_weights,
+            )
 
-            scores = self.score_clients(weights)
+            scores = self.score_clients(updates)
             flagged = scores < self.mad_threshold
             self.after_scoring(flagged)
 
@@ -198,10 +229,8 @@ class TrustAggregator(fl.server.strategy.Strategy):
                 logging.warning(f"[{self.name}] Invalid trust weights: falling back to a plain average.")
                 final = np.ones(len(ids), dtype=np.float64) / len(ids)
 
-            aggregated = [
-                np.average(np.stack([w[i] for w in weights]), axis=0, weights=final)
-                for i in range(len(weights[0]))
-            ]
+            aggregated = apply_updates(self.last_global_weights, updates, final)
+            self.last_global_weights = aggregated
 
             # Kept for the detection log (who was flagged, and the weight each client got).
             self.last_scores, self.last_reputation = scores, reputation
@@ -227,6 +256,8 @@ class TrustAggregator(fl.server.strategy.Strategy):
         return self.initial_parameters
 
     def configure_fit(self, server_round, parameters, client_manager):
+        # Remember the global model exactly as it is sent out, to compute the updates later.
+        self.last_global_weights = parameters_to_ndarrays(parameters)
         return []
 
     def configure_evaluate(self, server_round, parameters, client_manager):
@@ -288,8 +319,8 @@ class RobustFLIDSStrategy(TrustAggregator):
                         "mad_score", "ema_reputation", "softmax_weight", "aggregation_weight",
                     ])
 
-    def score_clients(self, weights):
-        final_layers = np.stack([extract_final_layer(w) for w in weights])
+    def score_clients(self, updates):
+        final_layers = np.stack([extract_final_layer(u) for u in updates])
         return compute_mad_scores(compute_layer_wise_cosine_similarity(final_layers))
 
     def aggregate_fit(self, server_round, results, failures):
@@ -330,6 +361,9 @@ class RobustFLIDSStrategy(TrustAggregator):
         return parameters
 
     def configure_fit(self, server_round, parameters, client_manager):
+        super().configure_fit(server_round, parameters, client_manager)     # remembers the global model
+        if client_manager is None:          # the training pipeline samples the clients itself
+            return []
         config = {
             "server_round": server_round,
             "local_epochs": self.local_epochs,
