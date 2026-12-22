@@ -149,11 +149,12 @@ Remove an entry once it is fixed.
 8. **Each client's validation split (20% of its rows) is used only by the Ray runner.** Adding it to training was measured with a centralized model (8 epochs, 2 seeds, scored on `val_set.npz`): macro F1 changed by +0.018 and +0.003 on `nf_ton_iot_v2` and -0.003 and +0.001 on `ciciot2023`, which is within seed noise, so the split was kept.
 9. **The backdoor's norm rescaling is nearly a no-op:** it rescales the whole poisoned model to the norm of the global model, and the two are almost equal. It is a plain data-poisoning backdoor, not a boosted one. Triggers are set per dataset in `config.yaml`.
 10. **The Ray campaign scripts are untested on the new datasets** (Ray is not installed), and the three paper scripts still contain IDS2018 family lists.
-11. **HRA flags almost every honest client** in clean runs (92% and 99%) now that it clips updates like our defences. Its closeness score is divided by the largest distance in the round, and after clipping most clients are about equally far from the median. Its clean macro F1 is 0.523 / 0.652. Whether this is a fair version of the competitor is an open decision.
+11. **HRA keeps its original form:** it clips whole models, not updates, and averages weights directly. Clipping updates like our defences was tried and made it flag 92% and 99% of honest clients, so it was put back. In clean runs it still flags 26% / 39% of honest clients (its score is divided by the largest distance in the round, so someone is always penalised); clean macro F1 0.553 / 0.632.
 12. **Local clutter, git-ignored:** a 2.5 GB torch installer in the repo root (kept on purpose, it may be needed for a reinstall) and a `venv` that still points at the old folder `Videos\FL IDS` (it works only when commands are run from the repo root).
+13. **One run did not repeat exactly** (2026-12-22): a 50-round `hra` clean run gave slightly different client losses from round 1 (macro F1 0.547 against 0.553 on `nf_ton_iot_v2`); a second try and four 2-round tries matched the earlier run exactly. Cause unknown. If a fixed-seed check fails, repeat it once before blaming the code.
 
 ## Tests
-`python -m pytest` is safe and green (164 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
+`python -m pytest` is safe and green (163 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
 
 Every run of any `src` code creates a log file in `src/logs/`; delete the ones you create.
 

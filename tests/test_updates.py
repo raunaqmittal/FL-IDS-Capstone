@@ -7,7 +7,6 @@ from src.components.server import aggregator as agg
 from src.components.server.aggregator import RobustFLIDSStrategy
 from src.components.server.ablation_aggregators import FullModelCosineAggregator, FinalLayerNoSimplexAggregator
 from src.components.server.perclass_aggregator import PerClassAggregator
-from src.components.server.hra_aggregator import HRABaseline
 from src.components.server.baselines import LayerwiseCosineKrumBaseline, cosine_krum_scores
 from tests.conftest import Proxy, model_ndarrays
 
@@ -73,7 +72,7 @@ def test_layerwise_cosine_krum_compares_updates_not_whole_models():
     assert np.sum(moved * step[0]) > 0          # the new global model moved with the majority
 
 
-@pytest.mark.parametrize("strategy_class", COSINE_DEFENCES + [HRABaseline])
+@pytest.mark.parametrize("strategy_class", COSINE_DEFENCES)
 def test_an_update_ten_times_too_large_is_clipped_to_the_median_update_norm(strategy_class):
     rng = np.random.default_rng(3)
     g = _global()
