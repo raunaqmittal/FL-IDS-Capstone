@@ -133,3 +133,27 @@ def test_combined_strategy_is_registered_and_in_the_main_suite():
     from tests.conftest import model_ndarrays
     assert isinstance(_build_strategy("combined", ndarrays_to_parameters(model_ndarrays())), CombinedAggregator)
     assert "combined" in rx.OURS
+
+
+def test_combined_full_score_is_the_lower_of_the_whole_model_and_flip_pair_scores():
+    from flwr.common import ndarrays_to_parameters
+    from src.components.server.ablation_aggregators import FullModelCosineAggregator
+    from src.components.server.perclass_aggregator import CombinedFullAggregator, FlipPairAggregator
+    from tests.conftest import model_ndarrays
+    rng = np.random.default_rng(3)
+    model = model_ndarrays()
+    updates = [[0.01 * rng.standard_normal(a.shape) for a in model] for _ in range(10)]
+    params = ndarrays_to_parameters(model)
+    cosine = FullModelCosineAggregator(initial_parameters=params).score_clients(updates)
+    flip = FlipPairAggregator(initial_parameters=params).score_clients(updates)
+    assert np.allclose(CombinedFullAggregator(initial_parameters=params).score_clients(updates), np.minimum(cosine, flip))
+
+
+def test_combined_full_strategy_is_registered_and_in_the_main_suite():
+    import run_experiments as rx
+    from flwr.common import ndarrays_to_parameters
+    from src.pipelines.training_pipeline import _build_strategy
+    from src.components.server.perclass_aggregator import CombinedFullAggregator
+    from tests.conftest import model_ndarrays
+    assert isinstance(_build_strategy("combined_full", ndarrays_to_parameters(model_ndarrays())), CombinedFullAggregator)
+    assert "combined_full" in rx.OURS

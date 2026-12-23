@@ -11,7 +11,7 @@ A final-year capstone and research project. 50 simulated IoT gateways train a sm
 - **Attackers:** 10% to 50% of clients. Attacks: label flip, sign flip, backdoor, LIE, Min-Max and Min-Sum. Attackers behave honestly for the first 10 rounds.
 - **Main metric:** macro F1, because the classes are imbalanced.
 
-### The defence (AL-CMT), run every round on the server
+### The defence (RepCos), run every round on the server
 1. Take each client's update (its weights minus the global model) and clip it to the median size of the round.
 2. Take only the final classification layer of the update and compare clients with cosine similarity.
 3. Turn each client's similarity into a robust score (MAD z-score).
@@ -22,10 +22,11 @@ A final-year capstone and research project. 50 simulated IoT gateways train a sm
 Every other defence of ours changes only step 2-3, the scoring:
 - **Per-class** (`perclass`): scores each class row of the final layer separately and judges a client by its worst row. `perclass_ae` does the same with an autoencoder in place of cosine similarity.
 - **Flip-pair** (`flippair`): looks for the two marks a label flipper leaves on the final layer for the class it relabels: its row for that class sits in a tight group that goes against the other clients, and another of its rows is pulled toward that class.
+- **DuoTrust** (`combined_full`), **the main defence**: each client keeps the lower of two scores, the cosine score taken over the whole update (all layers) and the flip-pair score. The first sees attacks that change the whole update (sign flip, Min-Max), the second sees label flipping. `combined` is the earlier version, with the cosine over the final layer only.
 - **MSFT** (`triage`): clients with a low score get an extra penalty based on an SVD of their final-layer vectors.
 - **Autoencoder** (`ae`) and **SSFG** (`ssfg`): an autoencoder, or an SVD filter, in place of plain cosine similarity.
 
-Which of these is the paper's main contribution is decided by the experiments. Details and known weaknesses: [docs/approach_pipeline_analysis.md](docs/approach_pipeline_analysis.md).
+Details and known weaknesses: [docs/approach_pipeline_analysis.md](docs/approach_pipeline_analysis.md).
 
 ## Datasets
 
@@ -46,14 +47,15 @@ Choose a dataset with `data.dataset` in [src/configs/config.yaml](src/configs/co
 | `fedavg_uniform` | Plain averaging with equal weights. The fair no-defence comparison for our methods |
 | `trimmed_mean`, `krum`, `geomed`, `layerwise_cosine_krum` | Classical robust baselines |
 | `hra` | Hybrid Reputation Aggregation, a recent competitor |
-| `robust` | AL-CMT (ours) |
-| `perclass`, `perclass_ae` | Ours: AL-CMT scored per class row, with cosine similarity or an autoencoder |
-| `flippair` | Ours: AL-CMT with a score aimed at label flipping |
-| `combined` | Ours: each client keeps the lower of the AL-CMT score and the flip-pair score |
-| `triage` | MSFT (ours): AL-CMT plus the SVD penalty |
-| `ssfg` | Ours: AL-CMT with an SVD filter on all clients |
-| `ae` | Ours: AL-CMT with an autoencoder in place of cosine similarity |
-| `full_model_cosine`, `final_no_simplex` | Ablations of AL-CMT |
+| `robust` | RepCos (ours) |
+| `perclass`, `perclass_ae` | Ours: RepCos scored per class row, with cosine similarity or an autoencoder |
+| `flippair` | Ours: RepCos with a score aimed at label flipping |
+| `combined_full` | **DuoTrust (ours, main defence):** each client keeps the lower of the whole-update cosine score and the flip-pair score |
+| `combined` | Ours: the earlier version of DuoTrust, with the RepCos score in place of the whole-update score |
+| `triage` | MSFT (ours): RepCos plus the SVD penalty |
+| `ssfg` | Ours: RepCos with an SVD filter on all clients |
+| `ae` | Ours: RepCos with an autoencoder in place of cosine similarity |
+| `full_model_cosine`, `final_no_simplex` | Ablations of RepCos |
 
 ## Quick start (Windows)
 

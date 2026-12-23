@@ -75,7 +75,7 @@ def deviation_from_typical(vectors: np.ndarray) -> np.ndarray:
 
 class AEAggregator(TrustAggregator):
     """
-    Variant B (strategy key "ae"): AL-CMT with the cosine step replaced by an autoencoder.
+    Variant B (strategy key "ae"): RepCos with the cosine step replaced by an autoencoder.
 
     The autoencoder learns, round after round, what the final layers of trusted
     clients look like. A client it reconstructs badly gets a low score.

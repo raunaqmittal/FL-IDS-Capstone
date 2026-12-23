@@ -21,28 +21,37 @@ A final-year capstone and research paper: a **Federated Learning Intrusion Detec
 ### Research gaps and our answers
 | Gap | Answer |
 |---|---|
-| Honest non-IID clients look malicious | Score only the **final layer** of each client's **update** (weights minus the global model), using cosine similarity + MAD |
+| Honest non-IID clients look malicious | Score each client's **update** (weights minus the global model), not its weights, with cosine similarity + MAD |
+| Label flipping hides in two rows of the final layer | Read the final layer **one class row at a time** (the flip-pair score) and keep the lower of that and the whole-update cosine score (DuoTrust) |
 | One client can dominate the average | A **cap** limits each client's weight (`cap_keeping_ratios()`) |
 | Hard accept/reject bans noisy clients | **EMA reputation** + temperature softmax |
 
 ### Strategies
 | Key | What it is | File in `src/components/server/` |
 |---|---|---|
-| `robust` | AL-CMT (Variant A): clip, cosine, MAD, EMA, softmax, cap | `aggregator.py` |
-| `triage` | MSFT: AL-CMT + an SVD penalty for suspicious clients only (`triage_scores()`) | `triage_aggregator.py` |
+| `robust` | RepCos (Variant A): clip, cosine, MAD, EMA, softmax, cap | `aggregator.py` |
+| `triage` | MSFT: RepCos + an SVD penalty for suspicious clients only (`triage_scores()`) | `triage_aggregator.py` |
 | `ssfg` | Variant C: SVD filter on all clients | `ssfg_aggregator.py` |
-| `perclass` | AL-CMT with cosine + MAD scored per class row of the final layer; each client judged by its worst row | `perclass_aggregator.py` |
+| `perclass` | RepCos with cosine + MAD scored per class row of the final layer; each client judged by its worst row | `perclass_aggregator.py` |
 | `perclass_ae` | Same, with an autoencoder scoring each class row instead of cosine | `perclass_aggregator.py` |
-| `flippair` | **Best against label flip** (known issue 3): AL-CMT with the flip-pair score (`flip_pair_scores()`: a tight group against the majority on one class row, plus another row pulled toward that class) | `perclass_aggregator.py` |
-| `combined` | **Main contribution** (decided 2026-12-24): each client keeps the lower of the `robust` score and the `flippair` score, so one defence covers label flip, sign flip and Min-Max | `perclass_aggregator.py` |
-| `ae` | Variant B: AL-CMT with cosine replaced by autoencoder reconstruction error | `ae_scorer.py` |
+| `flippair` | **Best against label flip** (known issue 3): RepCos with the flip-pair score (`flip_pair_scores()`: a tight group against the majority on one class row, plus another row pulled toward that class) | `perclass_aggregator.py` |
+| `combined` | Earlier version of DuoTrust: the lower of the `robust` score (final-layer cosine) and the `flippair` score. Kept as an ablation | `perclass_aggregator.py` |
+| `combined_full` | **DuoTrust, the main contribution** (decided 2026-12-24): each client keeps the lower of the whole-update cosine score and the `flippair` score, so one defence covers label flip, sign flip and Min-Max. Better than `combined` under label flip on every seed, equal elsewhere (known issue 19) | `perclass_aggregator.py` |
+| `ae` | Variant B: RepCos with cosine replaced by autoencoder reconstruction error | `ae_scorer.py` |
 | `hra` | HRA 2026 competitor | `hra_aggregator.py` |
 | `fedavg`, `fedavg_uniform`, `trimmed_mean`, `krum`, `geomed`, `layerwise_cosine_krum` | Baselines | `baselines.py` |
-| `full_model_cosine`, `final_no_simplex` | Ablations of AL-CMT | `ablation_aggregators.py` |
+| `full_model_cosine`, `final_no_simplex` | Ablations of RepCos | `ablation_aggregators.py` |
+
+**Names (decided 2026-12-24).** Strategy keys never change, because result file names contain them. In docs, tables, plots and the paper use:
+
+| Key | Paper name |
+|---|---|
+| `robust` | **RepCos** (called AL-CMT before; that name is used by the journal paper, by the old docs in `docs/archive/` and `docs/research/`, and by the Ray campaign's paper scripts, which keep it) |
+| `combined_full` (the main contribution) | **DuoTrust** |
 
 `fedavg` weights clients by data size; our defences weight them equally, so compare defences against `fedavg_uniform`.
 
-All ten of our defences subclass `TrustAggregator` in `aggregator.py`, which runs the shared steps: take each client's update (weights minus the global model), clip it to the median update norm, score, flag, EMA, weights (softmax, then a cap that keeps weight ratios), then new global model = old global model + weighted average of the clipped updates. A defence only overrides `score_clients()` (`final_no_simplex` also overrides `trust_weights()`, to drop the cap).
+All eleven of our defences subclass `TrustAggregator` in `aggregator.py`, which runs the shared steps: take each client's update (weights minus the global model), clip it to the median update norm, score, flag, EMA, weights (softmax, then a cap that keeps weight ratios), then new global model = old global model + weighted average of the clipped updates. A defence only overrides `score_clients()` (`final_no_simplex` also overrides `trust_weights()`, to drop the cap).
 
 ## Working rules
 
@@ -159,11 +168,11 @@ Remove an entry once it is fixed.
 16. **The Gemini report's top suggestion did not work on real updates** (`docs/archive/false-positive-research.md`, Rank 1 triple-product score): AUC about 0.5 even with the true class pair given. One part of it is kept in `flippair` (a row moving toward another class's global row). Replacing MAD by the Qn scale changed flag rates by under 1 point. Tested offline on recorded updates of seed 42.
 17. **Backdoor is not defended by anything** (seed 42): success rate 0.96 / 0.99 undefended, `robust` 0.90 / 0.99, `flippair` 0.96 / 0.99, `combined` 0.94 / 0.99.
 18. **At 50% attackers no defence helps** (label flip, attacked-class recall, mean of seeds 42-44): undefended 0.42 / 0.20, `flippair` 0.43 / 0.17, `combined` 0.33 / 0.22, `robust` 0.30 / 0.18. Attackers are then about half of the sampled clients, so they are no longer the minority our scores look for. All our defences assume attackers are a minority; the cap is set for at most 30%. At 10% the three-seed recall is 0.91 / 0.76 undefended, 0.93 / 0.80 for `flippair` and 0.93 / 0.79 for `combined`.
-19. **The `full_model_cosine` ablation is as good as `combined`** (30% attackers, mean of seeds 42-44). Label-flip recall 0.89 / 0.68 against `combined` 0.88 / 0.69; sign flip macro F1 0.593 / 0.652 against 0.589 / 0.650; Min-Max 0.587 / 0.650 against 0.585 / 0.647; and it flags fewer honest clients (0.0-0.8% against 0.8-5.6%). It is `robust` with the cosine taken over the whole update instead of the final layer, so the claim that scoring only the final layer is better is not supported by these runs. Why (`analysis/label_flip_offline/full_layers.py`, seed 42): the final layer is 6% / 3% of the update, so the whole-model cosine is really a hidden-layer cosine, and under label flip the hidden layers separate attackers (AUC 0.76 / 0.79 without the final layer) while the flat final-layer cosine does not (0.49 / 0.38): a flipper changes two class rows and its other rows still agree with honest clients. The flip-pair score on the final layer is still the sharper detector (AUC 0.91 / 0.96, known issue 16's recordings). Its clean run has one seed (0.608 / 0.657). Pairing the flip-pair score with the whole-model score instead of the `robust` score was tested offline only (`pairing.py`): simulated attacker weight share under label flip 0.187 to 0.174 / 0.178 to 0.150, sign flip and Min-Max within 0.015, clean honest flags 3.8% to 4.0% / 4.6% to 5.1%. No real run of that pairing exists.
+19. **The `full_model_cosine` ablation is as good as `combined`** (30% attackers, mean of seeds 42-44). Label-flip recall 0.89 / 0.68 against `combined` 0.88 / 0.69; sign flip macro F1 0.593 / 0.652 against 0.589 / 0.650; Min-Max 0.587 / 0.650 against 0.585 / 0.647; and it flags fewer honest clients (0.0-0.8% against 0.8-5.6%). It is `robust` with the cosine taken over the whole update instead of the final layer, so the claim that scoring only the final layer is better is not supported by these runs. Why (`analysis/label_flip_offline/full_layers.py`, seed 42): the final layer is 6% / 3% of the update, so the whole-model cosine is really a hidden-layer cosine, and under label flip the hidden layers separate attackers (AUC 0.76 / 0.79 without the final layer) while the flat final-layer cosine does not (0.49 / 0.38): a flipper changes two class rows and its other rows still agree with honest clients. The flip-pair score on the final layer is still the sharper detector (AUC 0.91 / 0.96, known issue 16's recordings). Its clean run has one seed (0.608 / 0.657). Pairing the flip-pair score with the whole-model score instead of the `robust` score was tested offline only (`pairing.py`): simulated attacker weight share under label flip 0.187 to 0.174 / 0.178 to 0.150, sign flip and Min-Max within 0.015, clean honest flags 3.8% to 4.0% / 4.6% to 5.1%. The real runs agree: `combined_full` (three seeds) gives label-flip recall 0.90 / 0.72 against `combined` 0.88 / 0.69 and `flippair` 0.91 / 0.74, and is above `combined` on all six seed-and-dataset pairs; sign flip 0.588 / 0.651, Min-Max 0.586 / 0.648, clean 0.600 / 0.658, honest clients flagged 0.6% to 4.2%.
 20. **Competitors under attack** (30% attackers, macro F1, mean of seeds 42-44). Krum, trimmed mean, geometric median, `layerwise_cosine_krum` and `hra` are all below plain averaging under Min-Max (for example `nf_ton_iot_v2`: 0.575 undefended, trimmed mean 0.499, geometric median 0.465, `hra` 0.438, Krum 0.383) and at or below it under label flip and sign flip, except `layerwise_cosine_krum` under sign flip on `nf_ton_iot_v2` (0.574 against 0.561). Krum keeps label-flip recall on `ciciot2023` (0.75) but at a macro F1 of 0.598. The older variants `triage` and `ssfg` score like `robust`; `ae` and `perclass_ae` are below plain averaging.
 
 ## Tests
-`python -m pytest` is safe and green (177 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
+`python -m pytest` is safe and green (179 tests). Tests use synthetic data and `tmp_path`; only `test_labels.py` reads a real shard (read-only). Shared fixtures are in `tests/conftest.py`, which also excludes `test_50_client_simulation.py` (a CLI runner).
 
 Every run of any `src` code creates a log file in `src/logs/`; delete the ones you create.
 

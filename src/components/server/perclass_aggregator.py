@@ -1,8 +1,9 @@
-# perclass_aggregator.py — the main contribution: score every class row of the final layer.
+# perclass_aggregator.py — the defences that score every class row of the final layer,
+# ending with DuoTrust (the main contribution, at the bottom of the file).
 #
 # The final layer has one row of weights per traffic class. A label flipper changes
 # only the rows of the classes it relabels, so the change is hidden when the whole
-# layer is flattened into one vector (AL-CMT). Here every class row is scored on its
+# layer is flattened into one vector (RepCos). Here every class row is scored on its
 # own and each client is judged by its worst row (the idea behind LFighter).
 
 import numpy as np
@@ -28,7 +29,7 @@ def worst_row_scores(row_scores: np.ndarray) -> np.ndarray:
 
 
 class PerClassAggregator(TrustAggregator):
-    """AL-CMT with the cosine + MAD score computed per class row (strategy key "perclass")."""
+    """RepCos with the cosine + MAD score computed per class row (strategy key "perclass")."""
 
     name = "PerClass"
 
@@ -113,7 +114,7 @@ def flip_pair_scores(rows: np.ndarray, global_rows: np.ndarray) -> np.ndarray:
 
 
 class FlipPairAggregator(TrustAggregator):
-    """AL-CMT with the flip-pair score in place of the flat cosine score (strategy key "flippair")."""
+    """RepCos with the flip-pair score in place of the flat cosine score (strategy key "flippair")."""
 
     name = "FlipPair"
 
@@ -124,7 +125,7 @@ class FlipPairAggregator(TrustAggregator):
 
 class CombinedAggregator(TrustAggregator):
     """
-    The flat cosine score of AL-CMT and the flip-pair score, each client keeping the lower of
+    The flat cosine score of RepCos and the flip-pair score, each client keeping the lower of
     the two (strategy key "combined"). The cosine score sees attacks that change the whole
     update (sign flip, Min-Max); the flip-pair score sees label flipping.
     """
@@ -134,5 +135,21 @@ class CombinedAggregator(TrustAggregator):
     def score_clients(self, updates):
         final_layers = np.stack([extract_final_layer(u) for u in updates])
         cosine = compute_mad_scores(compute_layer_wise_cosine_similarity(final_layers))
+        rows = np.stack([u[-2] for u in updates])
+        return np.minimum(cosine, flip_pair_scores(rows, self.last_global_weights[-2]))
+
+
+class CombinedFullAggregator(TrustAggregator):
+    """
+    DuoTrust, the main defence (strategy key "combined_full"): like "combined", with the cosine
+    taken over the whole update instead of the final layer. The hidden layers also show label
+    flippers, so the two scores agree more often under label flip.
+    """
+
+    name = "DuoTrust"
+
+    def score_clients(self, updates):
+        whole_updates = np.stack([np.concatenate([a.flatten() for a in u]) for u in updates])
+        cosine = compute_mad_scores(compute_layer_wise_cosine_similarity(whole_updates))
         rows = np.stack([u[-2] for u in updates])
         return np.minimum(cosine, flip_pair_scores(rows, self.last_global_weights[-2]))

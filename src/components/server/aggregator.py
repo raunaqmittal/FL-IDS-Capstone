@@ -1,5 +1,5 @@
 # aggregator.py — the scoring helpers every defence shares, the base class that runs
-# the common steps, and AL-CMT (strategy key "robust").
+# the common steps, and RepCos (strategy key "robust").
 
 import csv
 import sys
@@ -293,18 +293,18 @@ class TrustAggregator(fl.server.strategy.Strategy):
         return None
 
 
-# ─── AL-CMT ───────────────────────────────────────────────────────────────────
+# ─── RepCos ───────────────────────────────────────────────────────────────────
 
 class RobustFLIDSStrategy(TrustAggregator):
     """
-    AL-CMT (strategy key "robust"): cosine similarity + MAD on the final layer.
+    RepCos (strategy key "robust"): cosine similarity + MAD on the final layer.
 
     The extra arguments and Flower methods below are only used by the Ray runner
     (tests/test_50_client_simulation.py), which lets Flower sample the clients and
     writes one client_detection.csv per run folder.
     """
 
-    name = "AL-CMT"
+    name = "RepCos"
 
     def __init__(
         self,

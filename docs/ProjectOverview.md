@@ -11,20 +11,21 @@ A Federated Learning intrusion detection system for IoT networks that stays accu
 - **Threat:** compromised gateways (Byzantine clients) that send poisoned updates: label flipping, sign flipping, backdoors, and crafted updates such as LIE and Min-Max.
 - **Tools:** PyTorch for the model, Flower for federated learning, NumPy and SciPy for the server-side maths.
 
-## The three problems we address
+## The four problems we address
 
 | Problem | Our answer |
 |---|---|
-| **Honest clients look malicious.** With non-IID data, honest gateways send different-looking updates, and whole-model comparisons flag them. | Compare only the **final classification layer**, with cosine similarity and a robust MAD score. |
+| **Honest clients look malicious.** With non-IID data, honest gateways send different-looking updates, and whole-model comparisons flag them. | Compare each client's **update** (its weights minus the global model), with cosine similarity and a robust MAD score. |
+| **Label flipping is hidden.** A flipper changes only two class rows of the final layer, so a score over the whole layer misses it. | Read the final layer **one class row at a time** (the flip-pair score). |
 | **One client can dominate.** A confident-looking attacker can take most of the weight in the average. | A **cap** limits each client to at most 1/(K - f) of the total; what it cuts off is shared among the others in proportion to their weight. |
 | **Hard accept/reject is brittle.** One odd round gets an honest client banned. | A **reputation** per client (exponential moving average) turned into soft weights. |
 
-The combined method is called **AL-CMT**. Four variants change only how clients are scored: per class row of the final layer (`perclass`, `perclass_ae`), with an SVD penalty for suspicious clients (**MSFT**), with an autoencoder (`ae`), or with an SVD filter (`ssfg`). How each step works: [approach_pipeline_analysis.md](approach_pipeline_analysis.md).
+The base method (cosine on the final layer) is called **RepCos**. The main defence, **DuoTrust** (key `combined_full`), keeps for each client the lower of the whole-update cosine score and the flip-pair score. Other variants change only how clients are scored: per class row of the final layer (`perclass`, `perclass_ae`), with an SVD penalty for suspicious clients (**MSFT**), with an autoencoder (`ae`), or with an SVD filter (`ssfg`). How each step works: [approach_pipeline_analysis.md](approach_pipeline_analysis.md).
 
 ## What is and is not new
 Each building block already exists in published work: final-layer scoring (LFighter), MAD with reputation (LASA, HRA and others), capped-simplex weights (FedLAW). We do not claim them as inventions.
 
-Our contribution is the combination, running with **no data on the server**, aimed at two problems of IoT intrusion detection: label flipping hidden by class imbalance, and honest non-IID clients being wrongly flagged. Per-class scoring is the candidate answer to the first problem. Whether it becomes the main contribution depends on the experiments: a first check found it flags few real label flippers.
+Our contribution is the combination, running with **no data on the server**, aimed at two problems of IoT intrusion detection: label flipping hidden by class imbalance, and honest non-IID clients being wrongly flagged. What is ours: the flip-pair score, the pairing of it with a whole-update score (DuoTrust), and the weight cap that keeps ratios. Results are in `CLAUDE.md`, known issues 3, 15 and 19.
 
 ## Rules we keep
 - All defence logic runs on the server and sees only model weights.

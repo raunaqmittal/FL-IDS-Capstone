@@ -68,7 +68,7 @@ attack:
 
 # ─── Defense Pipeline (Server-Side) ──────────────────────────────
 defense:
-  # Gap 1: final-layer cosine similarity + MAD anomaly scoring (AL-CMT)
+  # Gap 1: final-layer cosine similarity + MAD anomaly scoring (RepCos)
   mad_threshold: -3.0         # Flag client as adversarial if MAD Z-score < -3.0
 
   # Gap 2: Capped Simplex Projection  O(K log K)

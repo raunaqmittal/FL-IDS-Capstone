@@ -34,7 +34,7 @@ DATASETS = ["nf_ton_iot_v2", "ciciot2023"]
 ATTACKS = ["label_flip", "sign_flip", "backdoor", "lie", "min_max"]
 
 BASELINES = ["fedavg", "fedavg_uniform", "trimmed_mean", "krum", "geomed", "hra"]
-OURS = ["robust", "perclass", "perclass_ae", "flippair", "combined"]
+OURS = ["robust", "perclass", "perclass_ae", "flippair", "combined", "combined_full"]
 ABLATIONS = ["triage", "ssfg", "ae", "full_model_cosine", "final_no_simplex", "layerwise_cosine_krum"]
 
 MAIN_STRATEGIES = BASELINES + OURS
@@ -48,7 +48,7 @@ SUITES = {
 }
 
 # Sensitivity studies: change ONE setting at a time, at 30% attackers.
-SENSITIVITY_STRATEGIES = ["fedavg_uniform", "robust", "perclass"]
+SENSITIVITY_STRATEGIES = ["fedavg_uniform", "robust", "combined_full"]
 ALPHAS = [0.1, 0.3, 1.0]                 # how non-IID the client split is (default 0.5)
 DEFENCE_SETTINGS = {                     # config key: (short tag, values to try); defaults 0.9, 2.0, -3.0
     "ema_momentum": ("ema", [0.5, 0.8, 0.95]),

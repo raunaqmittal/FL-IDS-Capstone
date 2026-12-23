@@ -1,4 +1,4 @@
-# Ablations of AL-CMT: each one changes exactly one step, to show that step matters.
+# Ablations of RepCos: each one changes exactly one step, to show that step matters.
 
 import numpy as np
 
@@ -26,7 +26,7 @@ class FullModelCosineAggregator(TrustAggregator):
 
 class FinalLayerNoSimplexAggregator(RobustFLIDSStrategy):
     """
-    Ablation 2 (key "final_no_simplex"): AL-CMT without the capped simplex, so nothing
+    Ablation 2 (key "final_no_simplex"): RepCos without the capped simplex, so nothing
     limits the weight a single client can get.
     """
 

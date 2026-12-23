@@ -32,7 +32,7 @@ class TriageAggregator(TrustAggregator):
     """
     MSFT, Multi-Stage Final-Layer Triage (strategy key "triage").
 
-    Stage 1: the AL-CMT score (cosine + MAD on the final layer) for all clients.
+    Stage 1: the RepCos score (cosine + MAD on the final layer) for all clients.
     Stage 2: an extra SVD penalty for the suspicious clients only (score < soft threshold).
     """
 

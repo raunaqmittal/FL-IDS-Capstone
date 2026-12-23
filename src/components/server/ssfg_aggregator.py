@@ -20,7 +20,7 @@ def _spectral_filter(vectors: np.ndarray, keep_ratio: float = 0.9) -> np.ndarray
 
 class SSFGAggregator(TrustAggregator):
     """
-    Variant C (strategy key "ssfg"): AL-CMT, but the stacked final layers of all
+    Variant C (strategy key "ssfg"): RepCos, but the stacked final layers of all
     clients go through an SVD filter before the cosine similarity is computed.
     """
 
