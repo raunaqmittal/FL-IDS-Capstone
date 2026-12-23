@@ -173,7 +173,7 @@ class TrustAggregator(fl.server.strategy.Strategy):
     The steps all our defences share, in aggregate_fit():
 
         take each client's update (weights - global model) -> clip it to the median update norm
-        -> score every client -> flag low scores -> EMA reputation -> trust weights
+        -> score every client -> flag low scores -> EMA reputation -> trust weights (softmax, then a cap)
         -> new global model = old global model + weighted average of the clipped updates
 
     A defence is a subclass that says how clients are scored (score_clients).
@@ -225,7 +225,7 @@ class TrustAggregator(fl.server.strategy.Strategy):
         """Called once the flags are known (the autoencoder defences train here)."""
 
     def trust_weights(self, reputation: np.ndarray) -> np.ndarray:
-        return project_capped_simplex(temperature_scaled_softmax(reputation, self.temperature), self.cap_t)
+        return cap_keeping_ratios(temperature_scaled_softmax(reputation, self.temperature), self.cap_t)
 
     # ── the shared pipeline ──
 

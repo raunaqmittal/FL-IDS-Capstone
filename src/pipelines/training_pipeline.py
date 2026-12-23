@@ -140,9 +140,10 @@ def _build_strategy(strategy_name: str, initial_parameters):
     elif strategy_name == "ae":
         from src.components.server.ae_scorer import AEAggregator
         return AEAggregator(initial_parameters=initial_parameters)
-    elif strategy_name in ("perclass", "perclass_ae", "flippair"):
-        from src.components.server.perclass_aggregator import PerClassAggregator, PerClassAEAggregator, FlipPairAggregator
-        cls = {"perclass": PerClassAggregator, "perclass_ae": PerClassAEAggregator, "flippair": FlipPairAggregator}[strategy_name]
+    elif strategy_name in ("perclass", "perclass_ae", "flippair", "combined"):
+        from src.components.server import perclass_aggregator as pc
+        cls = {"perclass": pc.PerClassAggregator, "perclass_ae": pc.PerClassAEAggregator,
+               "flippair": pc.FlipPairAggregator, "combined": pc.CombinedAggregator}[strategy_name]
         return cls(initial_parameters=initial_parameters)
     else:
         return get_baseline_strategy(strategy_name, initial_parameters)

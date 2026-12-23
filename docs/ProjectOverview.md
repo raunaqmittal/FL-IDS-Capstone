@@ -16,7 +16,7 @@ A Federated Learning intrusion detection system for IoT networks that stays accu
 | Problem | Our answer |
 |---|---|
 | **Honest clients look malicious.** With non-IID data, honest gateways send different-looking updates, and whole-model comparisons flag them. | Compare only the **final classification layer**, with cosine similarity and a robust MAD score. |
-| **One client can dominate.** A confident-looking attacker can take most of the weight in the average. | A **capped simplex** limits each client to at most 1/(K - f) of the total. |
+| **One client can dominate.** A confident-looking attacker can take most of the weight in the average. | A **cap** limits each client to at most 1/(K - f) of the total; what it cuts off is shared among the others in proportion to their weight. |
 | **Hard accept/reject is brittle.** One odd round gets an honest client banned. | A **reputation** per client (exponential moving average) turned into soft weights. |
 
 The combined method is called **AL-CMT**. Four variants change only how clients are scored: per class row of the final layer (`perclass`, `perclass_ae`), with an SVD penalty for suspicious clients (**MSFT**), with an autoencoder (`ae`), or with an SVD filter (`ssfg`). How each step works: [approach_pipeline_analysis.md](approach_pipeline_analysis.md).

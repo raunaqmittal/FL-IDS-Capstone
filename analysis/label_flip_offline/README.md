@@ -15,6 +15,7 @@ score was then computed on these recordings. `results_seed42.txt` is the full ou
 | `analyse2.py` - `analyse6.py` | Ways to find the flipped pair without being told: per-entry z-scores, group rules, owned rows, cohort anchors |
 | `look.py` | Raw view of one attack round: how attackers' and honest clients' rows move |
 | `analyse7.py`, `analyse8.py` | The "tight group against the majority" mark, and its product with the "pulled toward the class" mark (`gap*pullcen` is what became `flip_pair_scores()`) |
+| `combined.py` | The lower of the `robust` and flip-pair scores on recordings of label flip, sign flip, Min-Max and a clean run (what became `combined`), and four other ways to combine them: each one that helps label flip loses the same on sign flip |
 | `sim.py`, `sim3.py`, `sim4.py`, `capfn.py` | Each score fed through the real EMA, softmax and cap: attacker weight share, and the capped simplex against a cap that keeps ratios |
 
 Run one with: `python analysis/label_flip_offline/analyse.py <folder with the recordings>`

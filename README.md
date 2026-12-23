@@ -16,7 +16,7 @@ A final-year capstone and research project. 50 simulated IoT gateways train a sm
 2. Take only the final classification layer of the update and compare clients with cosine similarity.
 3. Turn each client's similarity into a robust score (MAD z-score).
 4. Update a long-term reputation per client (exponential moving average).
-5. Turn reputations into weights (softmax), and cap any single client's weight (capped simplex).
+5. Turn reputations into weights (softmax), and cap any single client's weight. What the cap cuts off is shared among the other clients in proportion to their weight.
 6. Add the weighted average of the clipped updates to the global model.
 
 Every other defence of ours changes only step 2-3, the scoring:
@@ -48,7 +48,8 @@ Choose a dataset with `data.dataset` in [src/configs/config.yaml](src/configs/co
 | `hra` | Hybrid Reputation Aggregation, a recent competitor |
 | `robust` | AL-CMT (ours) |
 | `perclass`, `perclass_ae` | Ours: AL-CMT scored per class row, with cosine similarity or an autoencoder |
-| `flippair` | Ours: AL-CMT with a score aimed at label flipping, and a weight cap that keeps weight ratios |
+| `flippair` | Ours: AL-CMT with a score aimed at label flipping |
+| `combined` | Ours: each client keeps the lower of the AL-CMT score and the flip-pair score |
 | `triage` | MSFT (ours): AL-CMT plus the SVD penalty |
 | `ssfg` | Ours: AL-CMT with an SVD filter on all clients |
 | `ae` | Ours: AL-CMT with an autoencoder in place of cosine similarity |

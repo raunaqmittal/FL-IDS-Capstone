@@ -10,10 +10,9 @@ import numpy as np
 from src.configs.config import CONFIG
 from src.components.server.aggregator import (
     TrustAggregator,
-    cap_keeping_ratios,
     compute_layer_wise_cosine_similarity,
     compute_mad_scores,
-    temperature_scaled_softmax,
+    extract_final_layer,
 )
 from src.components.server.ae_scorer import AEScorer, deviation_from_typical
 
@@ -114,16 +113,26 @@ def flip_pair_scores(rows: np.ndarray, global_rows: np.ndarray) -> np.ndarray:
 
 
 class FlipPairAggregator(TrustAggregator):
-    """
-    AL-CMT with the flip-pair score in place of the flat cosine score (strategy key "flippair"),
-    and a cap on the weights that does not hand weight back to distrusted clients.
-    """
+    """AL-CMT with the flip-pair score in place of the flat cosine score (strategy key "flippair")."""
 
     name = "FlipPair"
-
-    def trust_weights(self, reputation):
-        return cap_keeping_ratios(temperature_scaled_softmax(reputation, self.temperature), self.cap_t)
 
     def score_clients(self, updates):
         rows = np.stack([u[-2] for u in updates])          # clients x classes x hidden units
         return flip_pair_scores(rows, self.last_global_weights[-2])
+
+
+class CombinedAggregator(TrustAggregator):
+    """
+    The flat cosine score of AL-CMT and the flip-pair score, each client keeping the lower of
+    the two (strategy key "combined"). The cosine score sees attacks that change the whole
+    update (sign flip, Min-Max); the flip-pair score sees label flipping.
+    """
+
+    name = "Combined"
+
+    def score_clients(self, updates):
+        final_layers = np.stack([extract_final_layer(u) for u in updates])
+        cosine = compute_mad_scores(compute_layer_wise_cosine_similarity(final_layers))
+        rows = np.stack([u[-2] for u in updates])
+        return np.minimum(cosine, flip_pair_scores(rows, self.last_global_weights[-2]))

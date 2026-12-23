@@ -97,3 +97,39 @@ def test_cap_keeping_ratios_holds_when_every_other_weight_is_zero():
     assert np.isclose(weights.sum(), 1.0)
     assert weights.max() <= 1 / 14 + 1e-9
     assert np.allclose(weights[1:], weights[1])                # the rest is shared equally
+
+
+# ─── shared cap, and the combined defence ─────────────────────────────────────
+
+def test_every_defence_uses_the_ratio_keeping_cap():
+    from flwr.common import ndarrays_to_parameters
+    from src.components.server.aggregator import RobustFLIDSStrategy, cap_keeping_ratios, temperature_scaled_softmax
+    from tests.conftest import model_ndarrays
+    strategy = RobustFLIDSStrategy(initial_parameters=ndarrays_to_parameters(model_ndarrays()))
+    reputation = np.concatenate([np.linspace(-0.6, 0.6, 14), np.full(6, -2.0)])
+    expected = cap_keeping_ratios(temperature_scaled_softmax(reputation, strategy.temperature), strategy.cap_t)
+    assert np.allclose(strategy.trust_weights(reputation), expected)
+
+
+def test_combined_score_is_the_lower_of_the_two_scores():
+    from flwr.common import ndarrays_to_parameters
+    from src.components.server.aggregator import RobustFLIDSStrategy
+    from src.components.server.perclass_aggregator import CombinedAggregator, FlipPairAggregator
+    from tests.conftest import model_ndarrays
+    rng = np.random.default_rng(3)
+    model = model_ndarrays()
+    updates = [[0.01 * rng.standard_normal(a.shape) for a in model] for _ in range(10)]
+    params = ndarrays_to_parameters(model)
+    cosine = RobustFLIDSStrategy(initial_parameters=params).score_clients(updates)
+    flip = FlipPairAggregator(initial_parameters=params).score_clients(updates)
+    assert np.allclose(CombinedAggregator(initial_parameters=params).score_clients(updates), np.minimum(cosine, flip))
+
+
+def test_combined_strategy_is_registered_and_in_the_main_suite():
+    import run_experiments as rx
+    from flwr.common import ndarrays_to_parameters
+    from src.pipelines.training_pipeline import _build_strategy
+    from src.components.server.perclass_aggregator import CombinedAggregator
+    from tests.conftest import model_ndarrays
+    assert isinstance(_build_strategy("combined", ndarrays_to_parameters(model_ndarrays())), CombinedAggregator)
+    assert "combined" in rx.OURS

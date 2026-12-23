@@ -15,7 +15,7 @@ Code: `src/components/server/aggregator.py`. The class `TrustAggregator` runs th
 | 3 | `compute_mad_scores` | For each client: median similarity to the others, turned into a robust z-score | The median and MAD are not thrown off by a few extreme clients |
 | 4 | `update_ema` | Reputation = 0.9 x old reputation + 0.1 x new score. Scores below -3 count as -3 | Memory across rounds; the floor stops one bad round ruining a client |
 | 5 | `temperature_scaled_softmax` | Turns reputations into weights that sum to 1 | Soft weighting, not accept/reject |
-| 6 | `project_capped_simplex` | No client may exceed 1/(K - f), with f = 30% of K | Limits the damage any single client can do |
+| 6 | `cap_keeping_ratios` | No client may exceed 1/(K - f), with f = 30% of K; the weight cut off is shared among the others in proportion to their weight | Limits the damage any single client can do |
 | 7 | `apply_updates` | New global model = old global model + weighted average of the clipped updates | Produces the new global model |
 
 Settings are in `config.yaml` under `defense`.
@@ -27,7 +27,8 @@ After step 3, clients scoring below -2 are "suspicious". If there are at least t
 
 ## 4. Other strategies
 - `perclass` (`perclass_aggregator.py`): the final layer has one row of weights per traffic class. Steps 2-3 are run on each class row separately, each client keeps its worst row score, and those are put back on the MAD scale (`worst_row_scores()`). Aimed at label flipping, which changes only a few rows.
-- `flippair` (`perclass_aggregator.py`): for every class s, a client's group mark (its row s is almost the same as its second closest client's row s, and unlike the typical client's) is multiplied by its pull mark (another of its rows moves toward class s's global row more than is usual this round). The largest product over the classes is the client's evidence; MAD turns it into a score. Its weights use `cap_keeping_ratios()`, which shares what the cap cuts off in proportion to each client's weight.
+- `flippair` (`perclass_aggregator.py`): for every class s, a client's group mark (its row s is almost the same as its second closest client's row s, and unlike the typical client's) is multiplied by its pull mark (another of its rows moves toward class s's global row more than is usual this round). The largest product over the classes is the client's evidence; MAD turns it into a score.
+- `combined` (`perclass_aggregator.py`): each client keeps the lower of its AL-CMT score and its flip-pair score. The cosine score sees attacks that change the whole update (sign flip, Min-Max); the flip-pair score sees label flipping.
 - `perclass_ae`: the same, but an autoencoder scores each row by how badly it reconstructs it. The autoencoder trains a little every round on the rows of unflagged clients, after scoring.
 - `ae` (`ae_scorer.py`): AL-CMT with the autoencoder scoring the whole final layer instead of cosine similarity.
 - `ssfg`: AL-CMT with an SVD filter applied to all clients' final layers before step 2.
@@ -39,8 +40,8 @@ Our defences give every client the same starting weight, while `fedavg` weights 
 
 ## 5. Known weaknesses
 
-1. **Label flipping is barely detected.** In a first check on `nf_ton_iot_v2` (30% attackers, 30 rounds, one seed, files in `results/old_30_rounds/`), `perclass` flagged 12% of attackers and 6% of honest clients, and `perclass_ae` 19% and 9%. In the old runs AL-CMT flagged about 2% of label-flipping clients. Likely reason: a flip changes only two rows of the final layer (the attacked class and the benign class). Flattening all rows into one vector hides that change among the unaffected rows.
-2. **Honest clients get flagged.** About 10% of honest clients were flagged in clean rounds in the old runs, because clients holding rare classes send unusual but honest updates.
+1. **Label flipping was not detected by AL-CMT or `perclass`; `flippair` and `combined` now recover most of the damage.** A flip changes only two rows of the final layer (the attacked class and the benign class), and flattening all rows into one vector hides that. Current numbers are in `CLAUDE.md`, known issue 3; the offline tests behind the flip-pair score are in `analysis/label_flip_offline/`.
+2. **Honest clients get flagged.** After the change to scoring updates, AL-CMT flags about 0.5% of honest clients in clean runs; `perclass`, `flippair` and `combined` flag 1.4-4.4%, because they take the worst of several class scores. Clean macro F1 is not affected.
 3. **MSFT looks in the wrong place for label flippers.** Its SVD stage only examines clients that already failed step 3. Label flippers pass step 3.
 4. **The reputation floor limits MSFT.** Any score below -3 counts as -3, so the extra penalty only matters for clients scoring between -2 and -3.
 5. **Only the final layer is checked.** An attacker who knows this could poison hidden layers and keep the final layer clean.
