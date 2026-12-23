@@ -471,3 +471,69 @@ robust only below -1       | 0.133 0.908  29.8%  0.7% | 0.165 0.785   8.9%  0.7%
 robust only below -3       | 0.120 0.955  29.8%  0.7% | 0.204 0.703   8.9%  0.7% | 0.162 0.823  24.6%  6.2% |  4.1%
 min(robust + 1, flippair)  | 0.126 0.946  29.4%  0.5% | 0.195 0.778   2.4%  0.7% | 0.151 0.855  19.8%  5.6% |  3.8%
 sum of the negatives       | 0.144 0.876  39.9%  1.1% | 0.145 0.839  25.0%  1.8% | 0.129 0.847  34.3%  7.1% |  8.5%
+
+################ full_layers.py (recordings made by dump_full.py, seed 42; L0-L11 are the three hidden blocks: weights, bias, LayerNorm weight, LayerNorm bias; L12 and L13 are the final layer weights and bias)
+
+=== nf_ton_iot_v2 ===  label flip, 30% attackers, rounds 11-50 (attackers are 0.31 of the clients)
+layers used for the cosine         size  norm-share |  AUC  att-share att-fl hon-fl | cos hon-hon att-att hon-att
+whole model (full_model_cosine)    51658      1.000 | 0.726  0.229   14.5%  0.4% |     0.066   0.267  -0.005
+final layer weights (robust)         640      0.062 | 0.494  0.320    0.4%  0.7% |     0.232   0.376   0.138
+whole model without final layer    51008      0.937 | 0.761  0.213   14.5%  0.4% |     0.057   0.259  -0.014
+only L0                             8704      0.163 | 0.646  0.263   10.5%  0.0% |     0.104   0.328   0.017
+only L1                              256      0.003 | 0.758  0.205   12.5%  0.4% |     0.079   0.422  -0.072
+only L2                              256      0.004 | 0.644  0.270    7.3%  0.5% |     0.122   0.369   0.013
+only L3                              256      0.004 | 0.623  0.291    5.2%  0.4% |     0.260   0.416   0.140
+only L4                            32768      0.582 | 0.755  0.207   15.3%  0.9% |     0.037   0.226  -0.020
+only L5                              128      0.001 | 0.478  0.306    2.8%  0.9% |     0.163   0.403   0.081
+only L6                              128      0.002 | 0.709  0.232    8.9%  0.4% |     0.109   0.365  -0.044
+only L7                              128      0.001 | 0.713  0.255    7.7%  0.2% |     0.331   0.413   0.142
+only L8                             8192      0.174 | 0.733  0.199   14.9%  0.7% |     0.062   0.287  -0.031
+only L9                               64      0.001 | 0.532  0.308    1.6%  1.3% |     0.152   0.462   0.027
+only L10                              64      0.002 | 0.601  0.268    5.6%  0.9% |     0.114   0.305  -0.041
+only L11                              64      0.001 | 0.677  0.253   11.7%  1.3% |     0.298   0.378   0.069
+only L12                             640      0.062 | 0.494  0.320    0.4%  0.7% |     0.232   0.376   0.138
+only L13                              10      0.001 | 0.529  0.301    1.2%  2.2% |     0.127   0.206   0.049
+
+=== ciciot2023 ===  label flip, 30% attackers, rounds 11-50 (attackers are 0.31 of the clients)
+layers used for the cosine         size  norm-share |  AUC  att-share att-fl hon-fl | cos hon-hon att-att hon-att
+whole model (full_model_cosine)    52296      1.000 | 0.772  0.198   13.3%  0.9% |     0.043   0.315  -0.028
+final layer weights (robust)         512      0.030 | 0.375  0.368    0.0%  0.5% |     0.153   0.444   0.066
+whole model without final layer    51776      0.970 | 0.788  0.184   14.1%  0.2% |     0.040   0.310  -0.031
+only L0                             9472      0.161 | 0.778  0.205   16.1%  0.5% |     0.057   0.337  -0.025
+only L1                              256      0.003 | 0.595  0.251    8.1%  1.4% |     0.051   0.414  -0.045
+only L2                              256      0.004 | 0.791  0.209   11.3%  0.4% |     0.106   0.332  -0.035
+only L3                              256      0.004 | 0.708  0.247    6.0%  0.4% |     0.237   0.406   0.090
+only L4                            32768      0.607 | 0.775  0.180   14.9%  0.4% |     0.029   0.275  -0.030
+only L5                              128      0.001 | 0.617  0.251    6.9%  0.5% |     0.116   0.501  -0.026
+only L6                              128      0.002 | 0.689  0.220   10.1%  0.2% |     0.102   0.462  -0.046
+only L7                              128      0.001 | 0.714  0.231   11.7%  0.2% |     0.245   0.430   0.025
+only L8                             8192      0.183 | 0.683  0.233    6.0%  1.4% |     0.054   0.378  -0.041
+only L9                               64      0.001 | 0.594  0.262    2.0%  1.1% |     0.133   0.511  -0.053
+only L10                              64      0.002 | 0.685  0.204    4.0%  1.3% |     0.181   0.504  -0.081
+only L11                              64      0.001 | 0.432  0.314    0.8%  1.3% |     0.098   0.507  -0.040
+only L12                             512      0.030 | 0.375  0.368    0.0%  0.5% |     0.153   0.444   0.066
+only L13                               8      0.000 | 0.334  0.373    0.8%  2.9% |     0.040   0.349  -0.036
+
+################ pairing.py (recordings made by dump_pair.py under full_model_cosine, seed 42)
+
+=== nf_ton_iot_v2 ===  (attackers are 0.31 of the clients; weight share simulated with the real EMA, softmax and cap)
+score                              |                 label flip |                  sign flip |                    min-max | clean
+                                   | share   AUC  att-fl hon-fl | share   AUC  att-fl hon-fl | share   AUC  att-fl hon-fl | hon-fl
+robust (final layer)               | 0.320 0.494   0.4%  0.7% | 0.105 0.975  23.8%  0.0% | 0.095 0.975  50.8%  0.0% |  1.0%
+whole model                        | 0.229 0.726  14.5%  0.4% | 0.119 0.960  22.6%  0.2% | 0.106 0.961  52.8%  0.5% |  1.0%
+hidden layers only                 | 0.213 0.761  14.5%  0.4% | 0.127 0.947  14.5%  0.0% | 0.110 0.959  50.4%  0.5% |  0.2%
+flippair                           | 0.150 0.893  14.1%  0.2% | 0.200 0.783   6.0%  0.7% | 0.139 0.861  25.8%  2.7% |  3.2%
+min(robust, flippair) = combined   | 0.187 0.802  14.5%  0.9% | 0.120 0.917  29.0%  0.7% | 0.102 0.889  57.7%  2.7% |  3.8%
+min(whole model, flippair)         | 0.174 0.842  23.0%  0.5% | 0.133 0.906  26.2%  0.9% | 0.116 0.882  57.7%  3.3% |  4.0%
+min(hidden layers, flippair)       | 0.169 0.845  23.0%  0.5% | 0.142 0.895  18.5%  0.7% | 0.119 0.880  55.2%  3.3% |  3.5%
+
+=== ciciot2023 ===  (attackers are 0.31 of the clients; weight share simulated with the real EMA, softmax and cap)
+score                              |                 label flip |                  sign flip |                    min-max | clean
+                                   | share   AUC  att-fl hon-fl | share   AUC  att-fl hon-fl | share   AUC  att-fl hon-fl | hon-fl
+robust (final layer)               | 0.368 0.375   0.0%  0.5% | 0.127 0.886   6.5%  0.0% | 0.109 0.900  17.7%  1.1% |  0.6%
+whole model                        | 0.198 0.772  13.3%  0.9% | 0.134 0.881   6.9%  0.0% | 0.116 0.903  17.7%  0.9% |  1.0%
+hidden layers only                 | 0.184 0.788  14.1%  0.2% | 0.131 0.874   6.5%  0.0% | 0.118 0.901  22.6%  1.1% |  1.1%
+flippair                           | 0.134 0.943  19.8%  0.4% | 0.236 0.679   4.0%  1.6% | 0.150 0.862  20.2%  4.3% |  4.1%
+min(robust, flippair) = combined   | 0.178 0.817  19.8%  0.9% | 0.168 0.805   9.3%  1.6% | 0.139 0.847  24.6%  4.7% |  4.6%
+min(whole model, flippair)         | 0.150 0.899  23.8%  1.3% | 0.167 0.820  10.1%  1.6% | 0.141 0.853  24.6%  4.7% |  5.1%
+min(hidden layers, flippair)       | 0.146 0.903  25.0%  0.5% | 0.167 0.817   9.7%  1.6% | 0.143 0.851  27.0%  4.9% |  5.2%
