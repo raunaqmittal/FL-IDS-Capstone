@@ -18,6 +18,7 @@ score was then computed on these recordings. `results_seed42.txt` is the full ou
 | `combined.py` | The lower of the `robust` and flip-pair scores on recordings of label flip, sign flip, Min-Max and a clean run (what became `combined`), and four other ways to combine them: each one that helps label flip loses the same on sign flip |
 | `dump_full.py`, `full_layers.py` | Why `full_model_cosine` finds label flippers: records every layer's update (about 190 MB per dataset), then scores each layer alone. The hidden layers separate attackers, the final layer does not |
 | `dump_pair.py`, `pairing.py` | The flip-pair score paired with the whole-model cosine instead of the final-layer cosine, on label flip, sign flip, Min-Max and a clean run: attackers' weight share under label flip drops a little further (0.187 to 0.174, 0.178 to 0.150), sign flip and Min-Max change by 0.015 or less |
+| `lfighter_check.py` | Why the LFighter baseline does not defend: replays its three steps on the `dump.py` recordings. Its pair selection picks the flipped pair in 0 of 40 rounds; given the true pair its k-means drops 94% / 100% of attackers |
 | `sim.py`, `sim3.py`, `sim4.py`, `capfn.py` | Each score fed through the real EMA, softmax and cap: attacker weight share, and the capped simplex against a cap that keeps ratios |
 
 Run one with: `python analysis/label_flip_offline/analyse.py <folder with the recordings>`

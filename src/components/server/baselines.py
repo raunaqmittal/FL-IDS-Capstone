@@ -153,6 +153,8 @@ def get_baseline_strategy(name: str, initial_parameters=None) -> fl.server.strat
     elif name == "hra":
         from src.components.server.hra_aggregator import HRABaseline
         return HRABaseline(initial_parameters)
+    elif name == "lfighter":
+        return LFighterBaseline(initial_parameters)
     elif name == "layerwise_cosine_krum":
         num_byzantine = int(defense_cfg["max_byzantine_fraction"] * fed_cfg["clients_per_round"])
         return LayerwiseCosineKrumBaseline(initial_parameters, num_byzantine=num_byzantine)
@@ -279,6 +281,67 @@ class LayerwiseCosineKrumBaseline(fl.server.strategy.Strategy):
     def aggregate_evaluate(self, server_round, results, failures):
         return None, {}
 
+
+    def evaluate(self, server_round, parameters):
+        return None
+
+
+def cluster_dissimilarity(cluster: np.ndarray, num_clients: int) -> float:
+    """LFighter's cluster score: how unlike each other its members are, times the cluster's share of clients."""
+    from src.components.server.aggregator import compute_layer_wise_cosine_similarity
+    similarity = compute_layer_wise_cosine_similarity(cluster) - np.eye(len(cluster))
+    return len(cluster) / num_clients * (1 - similarity.min(axis=1).mean())
+
+
+class LFighterBaseline(fl.server.strategy.Strategy):
+    """
+    LFighter (Jebreel et al., Neural Networks 2024), a defence built for label flipping.
+    Follows the authors' code (github.com/NajeebJebreel/LFighter, src/aggregation.py):
+    1. take each client's update of the final layer;
+    2. pick the two class rows that changed most, summed over clients (the likely flipped pair);
+    3. split the clients into two groups with k-means on those two rows;
+    4. keep the group whose members differ more from each other (attackers send near-identical
+       updates) and average its models with equal weights. The other group is dropped.
+    """
+
+    def __init__(self, initial_parameters: Parameters):
+        super().__init__()
+        self.initial_parameters = initial_parameters
+        # The global model the clients start the round from; refreshed in configure_fit().
+        self.last_global_weights = parameters_to_ndarrays(initial_parameters)
+
+    def initialize_parameters(self, client_manager):
+        return self.initial_parameters
+
+    def configure_fit(self, server_round, parameters, client_manager):
+        self.last_global_weights = parameters_to_ndarrays(parameters)
+        return []
+
+    def configure_evaluate(self, server_round, parameters, client_manager):
+        return []
+
+    def aggregate_fit(self, server_round, results, failures):
+        if not results:
+            return None, {}
+        from sklearn.cluster import KMeans
+
+        all_params = [parameters_to_ndarrays(fit_res.parameters) for _, fit_res in results]
+        rows = np.stack([p[-2] - self.last_global_weights[-2] for p in all_params])     # clients x classes x 64
+        bias = np.stack([p[-1] - self.last_global_weights[-1] for p in all_params])     # clients x classes
+        change = np.linalg.norm(rows, axis=-1).sum(axis=0) + np.abs(bias).sum(axis=0)   # one value per class
+        pair = np.argsort(change)[-2:]
+        data = rows[:, pair].reshape(len(all_params), -1)
+
+        labels = KMeans(n_clusters=2, random_state=0, n_init=10).fit(data).labels_
+        scores = [cluster_dissimilarity(data[labels == c], len(data)) for c in (0, 1)]
+        good = 1 if scores[0] < scores[1] else 0
+        kept = [p for p, label in zip(all_params, labels) if label == good]
+
+        aggregated = [np.mean([p[i] for p in kept], axis=0) for i in range(len(kept[0]))]
+        return ndarrays_to_parameters(aggregated), {}
+
+    def aggregate_evaluate(self, server_round, results, failures):
+        return None, {}
 
     def evaluate(self, server_round, parameters):
         return None

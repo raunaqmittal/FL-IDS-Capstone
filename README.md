@@ -45,6 +45,7 @@ Choose a dataset with `data.dataset` in [src/configs/config.yaml](src/configs/co
 | `fedavg` | Plain averaging, weighted by client data size |
 | `fedavg_uniform` | Plain averaging with equal weights. The fair no-defence comparison for our methods |
 | `trimmed_mean`, `krum`, `geomed`, `layerwise_cosine_krum` | Classical robust baselines |
+| `lfighter` | LFighter, a published defence against label flipping |
 | `hra` | Hybrid Reputation Aggregation, a recent competitor |
 | `combined_full` | **DuoTrust (ours, main defence):** each client keeps the lower of the whole-update cosine score and the flip-pair score |
 | `full_model_cosine`, `flippair` | Ablations: DuoTrust with one of its two scores only |

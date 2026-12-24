@@ -537,3 +537,37 @@ flippair                           | 0.134 0.943  19.8%  0.4% | 0.236 0.679   4.
 min(robust, flippair) = combined   | 0.178 0.817  19.8%  0.9% | 0.168 0.805   9.3%  1.6% | 0.139 0.847  24.6%  4.7% |  4.6%
 min(whole model, flippair)         | 0.150 0.899  23.8%  1.3% | 0.167 0.820  10.1%  1.6% | 0.141 0.853  24.6%  4.7% |  5.1%
 min(hidden layers, flippair)       | 0.146 0.903  25.0%  0.5% | 0.167 0.817   9.7%  1.6% | 0.143 0.851  27.0%  4.9% |  5.2%
+
+===== lfighter_check.py: why LFighter does not defend (label flip 30%, seed 42) =====
+nf_ton_iot_v2
+  flip, rounds 11-50, LFighter as published
+    class pair = (benign, ddos) in 0/40 rounds; most used pairs: [((1, 7), 30), ((1, 2), 6), ((1, 3), 3)]
+    k-means separates attackers from honest (<=1 mistake) in 0/40 rounds
+    most honest clients are in the kept group in 33/40 rounds
+    attackers dropped: 104/248 = 42%
+    honest dropped:    146/552 = 26%;  clients dropped per round: 6.2 of 20
+  flip, rounds 11-50, given the true class pair
+    class pair = (benign, ddos) in 40/40 rounds; most used pairs: [((0, 2), 40)]
+    k-means separates attackers from honest (<=1 mistake) in 31/40 rounds
+    most honest clients are in the kept group in 40/40 rounds
+    attackers dropped: 233/248 = 94%
+    honest dropped:    26/552 = 5%;  clients dropped per round: 6.5 of 20
+  clean, rounds 11-50, LFighter as published
+    class pair = (benign, ddos) in 0/40 rounds; most used pairs: [((1, 7), 33), ((1, 3), 3), ((5, 7), 2)]
+    honest dropped:    277/800 = 35%;  clients dropped per round: 6.9 of 20
+ciciot2023
+  flip, rounds 11-50, LFighter as published
+    class pair = (benign, ddos) in 0/40 rounds; most used pairs: [((1, 4), 12), ((4, 7), 11), ((4, 6), 6)]
+    k-means separates attackers from honest (<=1 mistake) in 6/40 rounds
+    most honest clients are in the kept group in 34/40 rounds
+    attackers dropped: 115/248 = 46%
+    honest dropped:    155/552 = 28%;  clients dropped per round: 6.8 of 20
+  flip, rounds 11-50, given the true class pair
+    class pair = (benign, ddos) in 40/40 rounds; most used pairs: [((0, 2), 40)]
+    k-means separates attackers from honest (<=1 mistake) in 40/40 rounds
+    most honest clients are in the kept group in 40/40 rounds
+    attackers dropped: 247/248 = 100%
+    honest dropped:    0/552 = 0%;  clients dropped per round: 6.2 of 20
+  clean, rounds 11-50, LFighter as published
+    class pair = (benign, ddos) in 0/40 rounds; most used pairs: [((4, 7), 19), ((1, 4), 15), ((4, 6), 4)]
+    honest dropped:    241/800 = 30%;  clients dropped per round: 6.0 of 20

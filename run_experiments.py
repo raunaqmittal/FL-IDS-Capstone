@@ -33,7 +33,7 @@ DATASETS = ["nf_ton_iot_v2", "ciciot2023"]
 # min_sum is not run: it is a weaker form of min_max and had no effect in the sanity check.
 ATTACKS = ["label_flip", "sign_flip", "backdoor", "lie", "min_max"]
 
-BASELINES = ["fedavg", "fedavg_uniform", "trimmed_mean", "krum", "geomed", "hra"]
+BASELINES = ["fedavg", "fedavg_uniform", "trimmed_mean", "krum", "geomed", "hra", "lfighter"]
 OURS = ["robust", "perclass", "perclass_ae", "flippair", "combined", "combined_full"]
 ABLATIONS = ["triage", "ssfg", "ae", "full_model_cosine", "final_no_simplex", "layerwise_cosine_krum"]
 

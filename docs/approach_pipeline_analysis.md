@@ -35,7 +35,7 @@ After step 3, clients scoring below -2 are "suspicious". If there are at least t
 - `ssfg`: RepCos with an SVD filter applied to all clients' final layers before step 2.
 - `full_model_cosine`: RepCos scoring the whole model. It turned out as good as RepCos under sign flip and Min-Max and much better under label flip (`CLAUDE.md`, known issue 19), which is why DuoTrust uses it.
 - `final_no_simplex`: RepCos without step 6. Ablation for the cap.
-- Baselines: `fedavg`, `fedavg_uniform`, `trimmed_mean`, `krum`, `geomed`, `layerwise_cosine_krum`, `hra`.
+- Baselines: `fedavg`, `fedavg_uniform`, `trimmed_mean`, `krum`, `geomed`, `layerwise_cosine_krum`, `hra`, `lfighter`.
 
 Our defences give every client the same starting weight, while `fedavg` weights by data size. Compare our defences against `fedavg_uniform`, otherwise the comparison mixes two effects.
 
