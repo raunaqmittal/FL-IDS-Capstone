@@ -18,7 +18,7 @@ from src.configs.config import CONFIG
 from src.configs.paths import RESULTS_DIR, PLOTS_DIR
 from src.logging.logger import logging
 
-PAPER_NAMES = {"robust": "RepCos", "combined_full": "DuoTrust"}   # plot labels; other strategies keep their key
+PAPER_NAMES = {"robust": "final-layer cosine only", "combined_full": "DuoTrust"}   # plot labels; other strategies keep their key
 LAST_ROUNDS = 5     # a run's score is the mean of its last 5 rounds: single rounds are noisy
 RUN_NAME = re.compile(
     r"round_results_(?P<strategy>.+)_(?P<setting>(?:clean|(?:label_flip|sign_flip|backdoor|lie|min_max|min_sum)_\d+pct)"

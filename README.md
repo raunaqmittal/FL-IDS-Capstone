@@ -11,18 +11,17 @@ A final-year capstone and research project. 50 simulated IoT gateways train a sm
 - **Attackers:** 10% to 50% of clients. Attacks: label flip, sign flip, backdoor, LIE, Min-Max and Min-Sum. Attackers behave honestly for the first 10 rounds.
 - **Main metric:** macro F1, because the classes are imbalanced.
 
-### The defence (RepCos), run every round on the server
+### The defence (DuoTrust), run every round on the server
 1. Take each client's update (its weights minus the global model) and clip it to the median size of the round.
-2. Take only the final classification layer of the update and compare clients with cosine similarity.
-3. Turn each client's similarity into a robust score (MAD z-score).
+2. Score each client twice. Cosine score: compare the whole updates with cosine similarity and turn each client's similarity into a robust score (MAD z-score). Flip-pair score: read the final classification layer one class row at a time and look for the two marks a label flipper leaves (a tight group against the other clients on one row, and another row pulled toward that class).
+3. Keep the lower of the two scores for each client.
 4. Update a long-term reputation per client (exponential moving average).
 5. Turn reputations into weights (softmax), and cap any single client's weight. What the cap cuts off is shared among the other clients in proportion to their weight.
 6. Add the weighted average of the clipped updates to the global model.
 
-Every other defence of ours changes only step 2-3, the scoring:
+The other strategies of ours are ablations and earlier versions that change only steps 2-3, the scoring:
 - **Per-class** (`perclass`): scores each class row of the final layer separately and judges a client by its worst row. `perclass_ae` does the same with an autoencoder in place of cosine similarity.
-- **Flip-pair** (`flippair`): looks for the two marks a label flipper leaves on the final layer for the class it relabels: its row for that class sits in a tight group that goes against the other clients, and another of its rows is pulled toward that class.
-- **DuoTrust** (`combined_full`), **the main defence**: each client keeps the lower of two scores, the cosine score taken over the whole update (all layers) and the flip-pair score. The first sees attacks that change the whole update (sign flip, Min-Max), the second sees label flipping. `combined` is the earlier version, with the cosine over the final layer only.
+- **One score only:** `full_model_cosine` (the cosine score alone), `flippair` (the flip-pair score alone), `robust` (the cosine score on the final layer only). `combined` uses both scores with the cosine on the final layer only.
 - **MSFT** (`triage`): clients with a low score get an extra penalty based on an SVD of their final-layer vectors.
 - **Autoencoder** (`ae`) and **SSFG** (`ssfg`): an autoencoder, or an SVD filter, in place of plain cosine similarity.
 
@@ -47,15 +46,13 @@ Choose a dataset with `data.dataset` in [src/configs/config.yaml](src/configs/co
 | `fedavg_uniform` | Plain averaging with equal weights. The fair no-defence comparison for our methods |
 | `trimmed_mean`, `krum`, `geomed`, `layerwise_cosine_krum` | Classical robust baselines |
 | `hra` | Hybrid Reputation Aggregation, a recent competitor |
-| `robust` | RepCos (ours) |
-| `perclass`, `perclass_ae` | Ours: RepCos scored per class row, with cosine similarity or an autoencoder |
-| `flippair` | Ours: RepCos with a score aimed at label flipping |
 | `combined_full` | **DuoTrust (ours, main defence):** each client keeps the lower of the whole-update cosine score and the flip-pair score |
-| `combined` | Ours: the earlier version of DuoTrust, with the RepCos score in place of the whole-update score |
-| `triage` | MSFT (ours): RepCos plus the SVD penalty |
-| `ssfg` | Ours: RepCos with an SVD filter on all clients |
-| `ae` | Ours: RepCos with an autoencoder in place of cosine similarity |
-| `full_model_cosine`, `final_no_simplex` | Ablations of RepCos |
+| `full_model_cosine`, `flippair` | Ablations: DuoTrust with one of its two scores only |
+| `robust`, `combined` | Ablations: the cosine score taken on the final layer only, alone and with the flip-pair score |
+| `final_no_simplex` | Ablation: no weight cap (final-layer cosine score) |
+| `perclass`, `perclass_ae` | Earlier versions: each class row scored with cosine similarity or an autoencoder, each client judged by its worst row |
+| `triage` | Earlier version (MSFT): an SVD penalty for suspicious clients |
+| `ssfg`, `ae` | Earlier versions: an SVD filter, or an autoencoder in place of cosine similarity |
 
 ## Quick start (Windows)
 

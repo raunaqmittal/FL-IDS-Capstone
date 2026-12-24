@@ -48,7 +48,7 @@ SUITES = {
 }
 
 # Sensitivity studies: change ONE setting at a time, at 30% attackers.
-SENSITIVITY_STRATEGIES = ["fedavg_uniform", "robust", "combined_full"]
+SENSITIVITY_STRATEGIES = ["fedavg_uniform", "combined_full"]
 ALPHAS = [0.1, 0.3, 1.0]                 # how non-IID the client split is (default 0.5)
 DEFENCE_SETTINGS = {                     # config key: (short tag, values to try); defaults 0.9, 2.0, -3.0
     "ema_momentum": ("ema", [0.5, 0.8, 0.95]),

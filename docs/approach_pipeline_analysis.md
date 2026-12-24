@@ -5,7 +5,7 @@
 ## 1. The pipeline in one paragraph
 Each round the server receives 20 client models. It never trusts them equally. It limits how large any update can be, scores each client by how well its final layer agrees with the others, remembers that score over time, and gives low-scoring clients less weight in the average. No client can take more than a fixed share.
 
-## 2. Steps (RepCos, strategy key `robust`)
+## 2. Steps (shown for the final-layer cosine score, strategy key `robust`, called RepCos in this repo; DuoTrust replaces steps 2-3, see section 4)
 Code: `src/components/server/aggregator.py`. The class `TrustAggregator` runs these steps for every one of our defences; each defence only supplies its own scoring (steps 2-3).
 
 | Step | Function | What it does | Why |
