@@ -238,9 +238,10 @@ class LayerwiseCosineKrumBaseline(fl.server.strategy.Strategy):
     """
     Layerwise Cosine Krum (KBS 2025).
 
-    Applies Krum selection per-layer using Cosine distance instead of
-    Euclidean. Consistently achieves +6-13% accuracy over standard Krum
-    under label-flip attacks (e.g., 94.6% vs 82.8% on CIFAR-10).
+    Garcia-Marquez et al., arXiv 2503.21244. For each layer (each parameter array) on its own:
+    Krum with cosine distance picks one client's update, which is then clipped to the median
+    norm of that layer's updates. Checked against the authors' code
+    (github.com/ari-dasci/S-layerwise_cosine_aggregation, aggregators.py).
     """
 
     def __init__(self, initial_parameters: Parameters, num_byzantine: int):
@@ -273,7 +274,12 @@ class LayerwiseCosineKrumBaseline(fl.server.strategy.Strategy):
             # the same thing our defences compare. Whole layers would all look alike.
             updates = np.stack([(p[layer_idx] - global_layer).flatten() for p in all_params])
             best = int(np.argmin(cosine_krum_scores(updates, n_select)))
-            agg.append(all_params[best][layer_idx])
+            # Cosine distance ignores size, so the chosen update can be a very large one. Like the
+            # authors' code (clip_by_norm), shrink it to the median norm of this layer's updates.
+            norms = np.linalg.norm(updates, axis=1)
+            scale = min(1.0, np.median(norms) / (norms[best] + 1e-12))
+            chosen = (all_params[best][layer_idx] - global_layer) * scale
+            agg.append((global_layer + chosen).astype(global_layer.dtype))
 
         self.last_global_weights = agg
         return ndarrays_to_parameters(agg), {}

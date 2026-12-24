@@ -112,3 +112,19 @@ First runs on the new datasets, 30 rounds. Replaced when runs were lengthened to
 | `robust_label_flip_30pct_s42` | 50 | 0.634 | 0.735 | 0.549 | - | 0.2% | 1.6% |
 | `ssfg_clean_s42` | 50 | 0.658 | 0.757 | 0.802 | - | 0.5% | - |
 | `triage_clean_s42` | 50 | 0.658 | 0.757 | 0.805 | - | 3.2% | - |
+
+## Layerwise cosine Krum without clipping (replaced 2026-12-24)
+
+The baseline did not clip the chosen layer update to the median layer norm, which the paper and the authors' code do.
+It was fixed and rerun; these are the earlier results (mean of seeds 42-44, last 10 rounds, from `summary.csv`). Their files were removed.
+
+| Dataset | Setting | Macro F1 | Macro F1 spread | Attacked-class recall |
+|---|---|---|---|---|
+| `nf_ton_iot_v2` | `clean` | 0.575 | 0.011 | 0.937 |
+| `nf_ton_iot_v2` | `label_flip_30pct` | 0.491 | 0.020 | 0.480 |
+| `nf_ton_iot_v2` | `min_max_30pct` | 0.510 | 0.019 | 0.892 |
+| `nf_ton_iot_v2` | `sign_flip_30pct` | 0.574 | 0.021 | 0.936 |
+| `ciciot2023` | `clean` | 0.617 | 0.004 | 0.758 |
+| `ciciot2023` | `label_flip_30pct` | 0.565 | 0.027 | 0.424 |
+| `ciciot2023` | `min_max_30pct` | 0.602 | 0.012 | 0.692 |
+| `ciciot2023` | `sign_flip_30pct` | 0.616 | 0.004 | 0.758 |

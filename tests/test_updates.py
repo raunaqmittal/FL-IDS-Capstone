@@ -106,3 +106,16 @@ def test_cosine_similarity_survives_a_client_that_did_not_move():
     sim = agg.compute_layer_wise_cosine_similarity(vectors)
     assert np.isfinite(sim).all()
     assert np.isclose(sim[0, 1], 1.0) and sim[0, 2] == 0.0
+
+
+def test_layerwise_cosine_krum_clips_the_chosen_layer_to_the_median_layer_norm():
+    # All eight clients move the same way, so client 0 is chosen for every layer, but it moved
+    # ten times further than the others. The paper clips what is chosen to the median norm of that layer.
+    rng = np.random.default_rng(4)
+    g = _global()
+    step = [0.01 * rng.standard_normal(a.shape) for a in g]
+    updates = [[10 * s for s in step]] + [[s for s in step] for _ in range(7)]
+    strategy = LayerwiseCosineKrumBaseline(ndarrays_to_parameters(g), num_byzantine=2)
+    new_global = parameters_to_ndarrays(strategy.aggregate_fit(1, _results(g, updates), [])[0])
+    for new, old, s in zip(new_global, g, step):
+        assert np.allclose(new - old, s, atol=1e-9)
